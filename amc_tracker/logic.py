@@ -11,7 +11,7 @@ import calendar
 from datetime import date
 
 # A contract counts as "Expiring" when this many days or fewer are left.
-EXPIRING_DAYS = 90
+EXPIRING_DAYS = 60
 # A warranty counts as "Expiring" (and is mailed) inside this many days.
 WARRANTY_DAYS = 60
 # After the first reminder (at remind_before_days) a contract is mailed again at these days left.

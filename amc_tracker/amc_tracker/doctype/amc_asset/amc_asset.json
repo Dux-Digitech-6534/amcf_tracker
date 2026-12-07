@@ -1,6 +1,7 @@
 {
  "actions": [],
  "allow_rename": 0,
+ "autoname": "AST-.###",
  "creation": "2026-11-18 10:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
@@ -21,7 +22,9 @@
   "purchase_section",
   "supplier",
   "purchase_order",
+  "purchase_order_no",
   "purchase_invoice",
+  "purchase_invoice_no",
   "purchase_col",
   "purchase_date",
   "installation_date",
@@ -53,24 +56,24 @@
   {
    "fieldname": "asset_name",
    "fieldtype": "Data",
+   "in_list_view": 1,
    "label": "Asset name",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "asset_type",
    "fieldtype": "Select",
-   "label": "Asset type",
-   "reqd": 1,
-   "options": "Lift / Elevator\nRO / Water Treatment\nDG Set\nHVAC / AC\nFire Fighting\nCCTV / Security\nElectrical / Transformer\nUPS / Inverter\nPumps\nIT / Networking\nLab Equipment\nOther",
    "in_list_view": 1,
-   "in_standard_filter": 1
+   "in_standard_filter": 1,
+   "label": "Asset type",
+   "options": "Lift / Elevator\nRO / Water Treatment\nDG Set\nHVAC / AC\nFire Fighting\nCCTV / Security\nElectrical / Transformer\nUPS / Inverter\nPumps\nIT / Networking\nLab Equipment\nOther",
+   "reqd": 1
   },
   {
+   "depends_on": "eval:doc.asset_type=='Other'",
    "fieldname": "asset_type_other",
    "fieldtype": "Data",
    "label": "Other asset type",
-   "depends_on": "eval:doc.asset_type=='Other'",
    "mandatory_depends_on": "eval:doc.asset_type=='Other'"
   },
   {
@@ -100,11 +103,11 @@
   {
    "fieldname": "campus",
    "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "Campus",
    "options": "Company",
-   "reqd": 1,
-   "in_list_view": 1,
-   "in_standard_filter": 1
+   "reqd": 1
   },
   {
    "fieldname": "site_building",
@@ -117,13 +120,13 @@
    "label": "Exact location"
   },
   {
+   "default": "In use",
    "fieldname": "asset_status",
    "fieldtype": "Select",
-   "label": "Asset status",
-   "options": "In use\nStandby\nUnder repair\nRetired",
-   "default": "In use",
    "in_list_view": 1,
-   "in_standard_filter": 1
+   "in_standard_filter": 1,
+   "label": "Asset status",
+   "options": "In use\nStandby\nUnder repair\nRetired"
   },
   {
    "fieldname": "purchase_section",
@@ -133,8 +136,8 @@
   {
    "fieldname": "supplier",
    "fieldtype": "Link",
-   "label": "Supplier",
-   "options": "Supplier"
+   "label": "Supplier / Vendor",
+   "options": "AMC Vendor"
   },
   {
    "fieldname": "purchase_order",
@@ -143,10 +146,20 @@
    "options": "Purchase Order"
   },
   {
+   "fieldname": "purchase_order_no",
+   "fieldtype": "Data",
+   "label": "Purchase Order No. (as per records)"
+  },
+  {
    "fieldname": "purchase_invoice",
    "fieldtype": "Link",
    "label": "Purchase Invoice",
    "options": "Purchase Invoice"
+  },
+  {
+   "fieldname": "purchase_invoice_no",
+   "fieldtype": "Data",
+   "label": "Purchase Invoice No. (as per records)"
   },
   {
    "fieldname": "purchase_col",
@@ -173,11 +186,11 @@
    "label": "Expected life (years)"
   },
   {
+   "description": "Optional link to the Asset record in ERPNext",
    "fieldname": "erpnext_asset",
    "fieldtype": "Link",
    "label": "ERPNext Asset",
-   "options": "Asset",
-   "description": "Optional link to the Asset record in ERPNext"
+   "options": "Asset"
   },
   {
    "fieldname": "warranty_section",
@@ -216,36 +229,36 @@
   {
    "fieldname": "warranty_status",
    "fieldtype": "Select",
+   "in_standard_filter": 1,
    "label": "Warranty status",
-   "options": "\nUnder warranty\nExpiring\nExpired\nNot recorded",
-   "read_only": 1,
    "no_copy": 1,
-   "in_standard_filter": 1
+   "options": "\nUnder warranty\nExpiring\nExpired\nNot recorded",
+   "read_only": 1
   },
   {
    "fieldname": "current_amc",
    "fieldtype": "Link",
    "label": "Current AMC",
+   "no_copy": 1,
    "options": "AMC Contract",
-   "read_only": 1,
-   "no_copy": 1
+   "read_only": 1
   },
   {
    "fieldname": "amc_status",
    "fieldtype": "Select",
-   "label": "AMC status",
-   "options": "\nActive\nExpiring\nExpired\nNo AMC\nUpcoming",
-   "read_only": 1,
-   "no_copy": 1,
    "in_list_view": 1,
-   "in_standard_filter": 1
+   "in_standard_filter": 1,
+   "label": "AMC status",
+   "no_copy": 1,
+   "options": "\nActive\nExpiring\nExpired\nNo AMC\nUpcoming",
+   "read_only": 1
   },
   {
    "fieldname": "amc_days_left",
    "fieldtype": "Int",
    "label": "AMC days left",
-   "read_only": 1,
-   "no_copy": 1
+   "no_copy": 1,
+   "read_only": 1
   },
   {
    "fieldname": "computed_col",
@@ -255,22 +268,22 @@
    "fieldname": "last_visit_date",
    "fieldtype": "Date",
    "label": "Last visit date",
-   "read_only": 1,
-   "no_copy": 1
+   "no_copy": 1,
+   "read_only": 1
   },
   {
    "fieldname": "next_visit_date",
    "fieldtype": "Date",
    "label": "Next visit date",
-   "read_only": 1,
-   "no_copy": 1
+   "no_copy": 1,
+   "read_only": 1
   },
   {
    "fieldname": "total_cost_of_ownership",
    "fieldtype": "Currency",
    "label": "Total cost of ownership",
-   "read_only": 1,
-   "no_copy": 1
+   "no_copy": 1,
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 0,
@@ -288,50 +301,49 @@
  "owner": "Administrator",
  "permissions": [
   {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
    "role": "System Manager",
-   "read": 1,
-   "write": 1,
-   "create": 1,
-   "delete": 1,
-   "report": 1,
-   "export": 1,
-   "print": 1,
-   "email": 1,
-   "share": 1
+   "share": 1,
+   "write": 1
   },
   {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
    "role": "AMC Manager",
-   "read": 1,
-   "write": 1,
-   "create": 1,
-   "delete": 1,
-   "report": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
    "export": 1,
    "print": 1,
-   "email": 1,
-   "share": 1
-  },
-  {
-   "role": "Maintenance User",
    "read": 1,
    "report": 1,
-   "export": 1,
-   "print": 1
+   "role": "Maintenance User"
   },
   {
-   "role": "Campus Viewer",
+   "export": 1,
+   "print": 1,
    "read": 1,
    "report": 1,
-   "export": 1,
-   "print": 1
+   "role": "Campus Viewer"
   }
  ],
+ "search_fields": "asset_name,asset_type,campus,serial_no",
+ "show_title_field_in_link": 1,
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": [],
- "autoname": "AST-.###",
- "track_changes": 1,
  "title_field": "asset_name",
- "show_title_field_in_link": 1,
- "search_fields": "asset_name,asset_type,campus,serial_no"
+ "track_changes": 1
 }

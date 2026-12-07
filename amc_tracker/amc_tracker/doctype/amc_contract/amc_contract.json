@@ -1,12 +1,14 @@
 {
  "actions": [],
  "allow_rename": 0,
+ "autoname": "AMC-.YYYY.-.####",
  "creation": "2026-11-18 10:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
   "vendor_section",
   "work_order",
+  "work_order_no",
   "vendor",
   "vendor_contact",
   "vendor_col",
@@ -53,43 +55,49 @@
    "label": "Work order and vendor"
   },
   {
+   "description": "Picking a work order fills the vendor, dates and amount; they stay editable.",
    "fieldname": "work_order",
    "fieldtype": "Link",
    "label": "Work Order Contract",
-   "options": "Work Order Contract",
-   "description": "Picking a work order fills the vendor, dates and amount; they stay editable."
+   "options": "Work Order Contract"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "work_order_no",
+   "fieldtype": "Data",
+   "label": "Work Order No. (as per records)"
   },
   {
    "fieldname": "vendor",
    "fieldtype": "Link",
-   "label": "Vendor",
-   "options": "Supplier",
-   "reqd": 1,
    "in_list_view": 1,
-   "in_standard_filter": 1
+   "in_standard_filter": 1,
+   "label": "Vendor",
+   "options": "AMC Vendor",
+   "reqd": 1
   },
   {
+   "allow_on_submit": 1,
    "fieldname": "vendor_contact",
    "fieldtype": "Data",
-   "label": "Vendor contact",
-   "allow_on_submit": 1
+   "label": "Vendor contact"
   },
   {
    "fieldname": "vendor_col",
    "fieldtype": "Column Break"
   },
   {
+   "allow_on_submit": 1,
    "fieldname": "vendor_phone",
    "fieldtype": "Data",
-   "label": "Vendor phone",
-   "allow_on_submit": 1
+   "label": "Vendor phone"
   },
   {
+   "allow_on_submit": 1,
    "fieldname": "vendor_email",
    "fieldtype": "Data",
    "label": "Vendor email",
-   "options": "Email",
-   "allow_on_submit": 1
+   "options": "Email"
   },
   {
    "fieldname": "quotation_ref",
@@ -122,10 +130,10 @@
   {
    "fieldname": "assets_summary",
    "fieldtype": "Small Text",
+   "in_list_view": 1,
    "label": "Assets (summary)",
-   "read_only": 1,
    "no_copy": 1,
-   "in_list_view": 1
+   "read_only": 1
   },
   {
    "fieldname": "period_section",
@@ -135,23 +143,23 @@
   {
    "fieldname": "start_date",
    "fieldtype": "Date",
+   "in_list_view": 1,
    "label": "Start date",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "end_date",
    "fieldtype": "Date",
+   "in_list_view": 1,
    "label": "End date",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
+   "allow_on_submit": 1,
+   "default": "60",
    "fieldname": "remind_before_days",
    "fieldtype": "Int",
-   "label": "Remind before (days)",
-   "default": "60",
-   "allow_on_submit": 1
+   "label": "Remind before (days)"
   },
   {
    "fieldname": "yearly_escalation_percent",
@@ -169,18 +177,18 @@
    "reqd": 1
   },
   {
+   "default": "18",
    "fieldname": "gst_percent",
    "fieldtype": "Percent",
-   "label": "GST %",
-   "default": "18"
+   "label": "GST %"
   },
   {
    "fieldname": "total_incl_gst",
    "fieldtype": "Currency",
+   "in_list_view": 1,
    "label": "Total incl. GST",
-   "read_only": 1,
    "no_copy": 1,
-   "in_list_view": 1
+   "read_only": 1
   },
   {
    "fieldname": "payment_terms",
@@ -229,10 +237,10 @@
    "label": "Exclusions"
   },
   {
+   "allow_on_submit": 1,
    "fieldname": "notes",
    "fieldtype": "Text",
-   "label": "Notes",
-   "allow_on_submit": 1
+   "label": "Notes"
   },
   {
    "fieldname": "renewal_section",
@@ -240,13 +248,13 @@
    "label": "Renewal and status"
   },
   {
+   "allow_on_submit": 1,
+   "default": "Not started",
    "fieldname": "renewal_status",
    "fieldtype": "Select",
+   "in_standard_filter": 1,
    "label": "Renewal status",
-   "options": "Not started\nQuotation requested\nQuotation received\nWO issued\nRenewed\nNot renewing",
-   "default": "Not started",
-   "allow_on_submit": 1,
-   "in_standard_filter": 1
+   "options": "Not started\nQuotation requested\nQuotation received\nWO issued\nRenewed\nNot renewing"
   },
   {
    "fieldname": "previous_contract",
@@ -255,48 +263,49 @@
    "options": "AMC Contract"
   },
   {
+   "allow_on_submit": 1,
    "fieldname": "next_contract",
    "fieldtype": "Link",
    "label": "Next contract",
-   "options": "AMC Contract",
-   "read_only": 1,
    "no_copy": 1,
-   "allow_on_submit": 1
+   "options": "AMC Contract",
+   "read_only": 1
   },
   {
    "fieldname": "renewal_col",
    "fieldtype": "Column Break"
   },
   {
+   "allow_on_submit": 1,
    "fieldname": "contract_status",
    "fieldtype": "Select",
-   "label": "Contract status",
-   "options": "\nUpcoming\nActive\nExpiring\nExpired",
-   "read_only": 1,
-   "no_copy": 1,
-   "allow_on_submit": 1,
    "in_list_view": 1,
-   "in_standard_filter": 1
+   "in_standard_filter": 1,
+   "label": "Contract status",
+   "no_copy": 1,
+   "options": "\nUpcoming\nActive\nExpiring\nExpired",
+   "read_only": 1
   },
   {
+   "allow_on_submit": 1,
    "fieldname": "days_left",
    "fieldtype": "Int",
    "label": "Days left",
-   "read_only": 1,
    "no_copy": 1,
-   "allow_on_submit": 1
+   "read_only": 1
   },
   {
    "fieldname": "amended_from",
    "fieldtype": "Link",
    "label": "Amended From",
-   "options": "AMC Contract",
-   "read_only": 1,
    "no_copy": 1,
-   "print_hide": 1
+   "options": "AMC Contract",
+   "print_hide": 1,
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 0,
+ "is_submittable": 1,
  "links": [
   {
    "group": "Maintenance",
@@ -311,56 +320,54 @@
  "owner": "Administrator",
  "permissions": [
   {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
    "role": "System Manager",
+   "share": 1,
    "submit": 1,
-   "cancel": 1,
-   "amend": 1,
-   "read": 1,
-   "write": 1,
-   "create": 1,
-   "delete": 1,
-   "report": 1,
-   "export": 1,
-   "print": 1,
-   "email": 1,
-   "share": 1
+   "write": 1
   },
   {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
    "role": "AMC Manager",
+   "share": 1,
    "submit": 1,
-   "cancel": 1,
-   "amend": 1,
-   "read": 1,
-   "write": 1,
-   "create": 1,
-   "delete": 1,
-   "report": 1,
+   "write": 1
+  },
+  {
    "export": 1,
    "print": 1,
-   "email": 1,
-   "share": 1
-  },
-  {
-   "role": "Maintenance User",
    "read": 1,
    "report": 1,
-   "export": 1,
-   "print": 1
+   "role": "Maintenance User"
   },
   {
-   "role": "Campus Viewer",
+   "export": 1,
+   "print": 1,
    "read": 1,
    "report": 1,
-   "export": 1,
-   "print": 1
+   "role": "Campus Viewer"
   }
  ],
+ "search_fields": "vendor,work_order,assets_summary",
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": [],
- "autoname": "AMC-.YYYY.-.####",
- "is_submittable": 1,
- "track_changes": 1,
  "title_field": "vendor",
- "search_fields": "vendor,work_order,assets_summary"
+ "track_changes": 1
 }

@@ -25,3 +25,8 @@ env/
 
 # Node
 node_modules/
+
+# Local backups made while patching
+*.bak
+*.bak-*
+*.bak_*

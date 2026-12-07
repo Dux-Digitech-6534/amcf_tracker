@@ -32,9 +32,9 @@ class TestStatusBoundaries(unittest.TestCase):
 		self.assertEqual(self.status(30), ("Expiring", 30))
 		self.assertEqual(self.status(31), ("Expiring", 31))
 
-	def test_ninety_days(self):
-		self.assertEqual(self.status(90), ("Expiring", 90))
-		self.assertEqual(self.status(91), ("Active", 91))
+	def test_sixty_days(self):
+		self.assertEqual(self.status(60), ("Expiring", 60))
+		self.assertEqual(self.status(61), ("Active", 61))
 
 	def test_upcoming(self):
 		self.assertEqual(logic.contract_status(d(5), d(400), TODAY), ("Upcoming", 400))

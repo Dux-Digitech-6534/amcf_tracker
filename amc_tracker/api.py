@@ -19,7 +19,8 @@ from amc_tracker import logic
 from amc_tracker.amc_tracker.doctype.amc_contract import amc_contract as contract_mod
 
 ASSET, CONTRACT, VISIT = "AMC Asset", "AMC Contract", "AMC Visit"
-KIND = {"asset": ASSET, "contract": CONTRACT, "visit": VISIT}
+VENDOR = "AMC Vendor"
+KIND = {"asset": ASSET, "contract": CONTRACT, "visit": VISIT, "vendor": VENDOR}
 STATUSES = ("Not started", "Quotation requested", "Quotation received", "WO issued", "Renewed", "Not renewing")
 
 
@@ -74,6 +75,9 @@ def _masters():
 		"suppliers": _safe(
 			lambda: frappe.get_list("Supplier", filters={"disabled": 0}, pluck="name", order_by="name asc", limit_page_length=0), []
 		),
+		"vendors": _safe(
+			lambda: frappe.get_list(VENDOR, filters={"disabled": 0}, pluck="name", order_by="name asc", limit_page_length=0), []
+		),
 		"work_orders": _safe(
 			lambda: [
 				{
@@ -110,6 +114,9 @@ def _boot():
 	assets = frappe.get_list(ASSET, fields=["*"], order_by="name asc", limit_page_length=0)
 	contracts = frappe.get_list(CONTRACT, fields=["*"], filters={"docstatus": ["<", 2]}, order_by="name asc", limit_page_length=0)
 	visits = frappe.get_list(VISIT, fields=["*"], order_by="planned_date asc", limit_page_length=0)
+	vendors = _safe(lambda: frappe.get_list(VENDOR, fields=["*"], order_by="vendor_name asc", limit_page_length=0), [])
+	for v in vendors:
+		v["id"] = v.name
 
 	names = [c.name for c in contracts]
 	rows = {}
@@ -159,6 +166,7 @@ def _boot():
 		"assets": out_assets,
 		"contracts": out_contracts,
 		"visits": visits,
+		"vendors": vendors,
 	}
 
 
