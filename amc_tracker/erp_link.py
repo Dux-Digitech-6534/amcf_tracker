@@ -58,6 +58,9 @@ def setup():
 				},
 			]
 		},
+		# skip re-validating the whole Purchase Order doctype: a site's own PO setup (for example a
+		# naming_series default missing from its options) must not stop these three fields
+		ignore_validate=True,
 		update=True,
 	)
 	frappe.clear_cache(doctype=PO)
