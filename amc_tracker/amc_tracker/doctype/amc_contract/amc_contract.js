@@ -24,25 +24,4 @@ frappe.ui.form.on("AMC Contract", {
 			}, __("Actions"));
 		}
 	},
-	work_order(frm) {
-		if (!frm.doc.work_order) return;
-		frappe.db
-			.get_value("Work Order Contract", frm.doc.work_order, [
-				"supplier",
-				"scheduled_start_date",
-				"scheduled_completion_date",
-				"total_amount",
-				"total_tax_amount",
-			])
-			.then((r) => {
-				const wo = r.message || {};
-				frm.set_value("vendor", wo.supplier);
-				frm.set_value("start_date", wo.scheduled_start_date);
-				frm.set_value("end_date", wo.scheduled_completion_date);
-				frm.set_value("value_excl_gst", wo.total_amount);
-				if (wo.total_amount && wo.total_tax_amount) {
-					frm.set_value("gst_percent", Math.round((wo.total_tax_amount / wo.total_amount) * 10000) / 100);
-				}
-			});
-	},
 });

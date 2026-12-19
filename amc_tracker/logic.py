@@ -40,7 +40,18 @@ DEFAULT_PREFIX = "AST"
 
 
 def prefix_for(asset_type):
-	return ASSET_TYPE_PREFIX.get(asset_type or "", DEFAULT_PREFIX)
+	"""Prefix ab AMC Asset Type master se aata hai; master na ho to yahi purani list."""
+	if not asset_type:
+		return DEFAULT_PREFIX
+	try:
+		import frappe
+
+		prefix = frappe.db.get_value("AMC Asset Type", asset_type, "id_prefix")
+		if prefix:
+			return prefix
+	except Exception:
+		pass
+	return ASSET_TYPE_PREFIX.get(asset_type, DEFAULT_PREFIX)
 
 
 def add_months(d, n):

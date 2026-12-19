@@ -1,6 +1,7 @@
 {
  "actions": [],
  "allow_rename": 0,
+ "autoname": "VIS-.YYYY.-.#####",
  "creation": "2026-11-18 10:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
@@ -24,7 +25,13 @@
   "work_done",
   "parts_replaced",
   "readings_remarks",
-  "next_action"
+  "next_action",
+  "approval_section",
+  "approval_status",
+  "approved_by",
+  "approval_col",
+  "approved_on",
+  "approval_remarks"
  ],
  "fields": [
   {
@@ -35,34 +42,34 @@
   {
    "fieldname": "asset",
    "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "Asset",
    "options": "AMC Asset",
-   "reqd": 1,
-   "in_list_view": 1,
-   "in_standard_filter": 1
+   "reqd": 1
   },
   {
+   "description": "Only contracts that cover the asset. Leave empty for a paid one-off visit.",
    "fieldname": "amc_contract",
    "fieldtype": "Link",
    "label": "AMC Contract",
-   "options": "AMC Contract",
-   "description": "Only contracts that cover the asset. Leave empty for a paid one-off visit."
+   "options": "AMC Contract"
   },
   {
+   "default": "Preventive",
    "fieldname": "visit_type",
    "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "Visit type",
    "options": "Preventive\nBreakdown\nInspection\nMembrane cleaning\nInstallation\nOther",
-   "default": "Preventive",
-   "reqd": 1,
-   "in_list_view": 1,
-   "in_standard_filter": 1
+   "reqd": 1
   },
   {
+   "depends_on": "eval:doc.visit_type=='Other'",
    "fieldname": "visit_type_other",
    "fieldtype": "Data",
    "label": "Other visit type",
-   "depends_on": "eval:doc.visit_type=='Other'",
    "mandatory_depends_on": "eval:doc.visit_type=='Other'"
   },
   {
@@ -70,21 +77,21 @@
    "fieldtype": "Column Break"
   },
   {
+   "default": "Planned",
    "fieldname": "status",
    "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "Status",
    "options": "Planned\nDone\nMissed\nCancelled",
-   "default": "Planned",
-   "reqd": 1,
-   "in_list_view": 1,
-   "in_standard_filter": 1
+   "reqd": 1
   },
   {
    "fieldname": "planned_date",
    "fieldtype": "Date",
+   "in_list_view": 1,
    "label": "Planned date",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "done_date",
@@ -94,10 +101,10 @@
   {
    "fieldname": "is_overdue",
    "fieldtype": "Check",
+   "in_standard_filter": 1,
    "label": "Overdue",
-   "read_only": 1,
    "no_copy": 1,
-   "in_standard_filter": 1
+   "read_only": 1
   },
   {
    "fieldname": "work_section",
@@ -139,15 +146,55 @@
    "label": "Parts replaced"
   },
   {
+   "description": "For example TDS, pH, hour meter",
    "fieldname": "readings_remarks",
    "fieldtype": "Text",
-   "label": "Readings / remarks",
-   "description": "For example TDS, pH, hour meter"
+   "label": "Readings / remarks"
   },
   {
    "fieldname": "next_action",
    "fieldtype": "Text",
    "label": "Next action"
+  },
+  {
+   "fieldname": "approval_section",
+   "fieldtype": "Section Break",
+   "label": "Approval"
+  },
+  {
+   "default": "Pending approval",
+   "fieldname": "approval_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Approval status",
+   "no_copy": 1,
+   "options": "Pending approval\nApproved\nRejected"
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Approved by",
+   "no_copy": 1,
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "approval_col",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "approved_on",
+   "fieldtype": "Datetime",
+   "label": "Approved on",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "approval_remarks",
+   "fieldtype": "Small Text",
+   "label": "Approval remarks",
+   "no_copy": 1
   }
  ],
  "index_web_pages_for_search": 0,
@@ -159,50 +206,61 @@
  "owner": "Administrator",
  "permissions": [
   {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
    "role": "System Manager",
-   "read": 1,
-   "write": 1,
-   "create": 1,
-   "delete": 1,
-   "report": 1,
-   "export": 1,
-   "print": 1,
-   "email": 1,
-   "share": 1
+   "share": 1,
+   "write": 1
   },
   {
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Admin Office AO",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
    "role": "AMC Manager",
-   "read": 1,
-   "write": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
    "create": 1,
-   "delete": 1,
-   "report": 1,
    "export": 1,
    "print": 1,
-   "email": 1,
-   "share": 1
-  },
-  {
+   "read": 1,
+   "report": 1,
    "role": "Maintenance User",
-   "read": 1,
-   "write": 1,
-   "create": 1,
-   "report": 1,
-   "export": 1,
-   "print": 1
+   "write": 1
   },
   {
-   "role": "Campus Viewer",
+   "export": 1,
+   "print": 1,
    "read": 1,
    "report": 1,
-   "export": 1,
-   "print": 1
+   "role": "Campus Viewer"
   }
  ],
+ "search_fields": "asset,visit_type,engineer",
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": [],
- "autoname": "VIS-.YYYY.-.#####",
- "track_changes": 1,
- "search_fields": "asset,visit_type,engineer"
+ "track_changes": 1
 }

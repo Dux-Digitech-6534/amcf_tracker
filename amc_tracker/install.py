@@ -4,7 +4,7 @@
 import frappe
 
 # "Maintenance User" is the standard ERPNext role and already exists.
-ROLES = ("AMC Manager", "Campus Viewer")
+ROLES = ("AMC Manager", "Campus Viewer", "Admin Office AO")
 
 
 def before_install():
@@ -13,6 +13,23 @@ def before_install():
 
 def after_install():
 	ensure_roles()
+	ensure_asset_types()
+
+
+def ensure_asset_types():
+	"""Asset type master ko pehli baar bhar do. Dobara chalane par kuch nahi badlega."""
+	from amc_tracker import logic
+
+	for type_name, prefix in logic.ASSET_TYPE_PREFIX.items():
+		if not frappe.db.exists("AMC Asset Type", type_name):
+			frappe.get_doc(
+				{"doctype": "AMC Asset Type", "type_name": type_name, "id_prefix": prefix}
+			).insert(ignore_permissions=True)
+	for type_name in ("Lab Equipment", "Other"):
+		if not frappe.db.exists("AMC Asset Type", type_name):
+			frappe.get_doc(
+				{"doctype": "AMC Asset Type", "type_name": type_name, "id_prefix": logic.DEFAULT_PREFIX}
+			).insert(ignore_permissions=True)
 
 
 def ensure_roles():

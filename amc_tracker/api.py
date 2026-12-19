@@ -13,15 +13,33 @@ import json
 
 import frappe
 from frappe import _
-from frappe.utils import getdate, nowdate, strip_html_tags
+from frappe.utils import getdate, now, nowdate, strip_html_tags
 
 from amc_tracker import logic
 from amc_tracker.amc_tracker.doctype.amc_contract import amc_contract as contract_mod
 
 ASSET, CONTRACT, VISIT = "AMC Asset", "AMC Contract", "AMC Visit"
 VENDOR = "AMC Vendor"
-KIND = {"asset": ASSET, "contract": CONTRACT, "visit": VISIT, "vendor": VENDOR}
+CONTRACT_ASSET = "AMC Contract Asset"
+ASSET_TYPE = "AMC Asset Type"
+KIND = {
+	"asset": ASSET,
+	"contract": CONTRACT,
+	"visit": VISIT,
+	"vendor": VENDOR,
+	"assettype": ASSET_TYPE,
+}
+# kind -> (child table ka fieldname, uske fields)
+CHILD_TABLE = {"contract": ("assets", ("asset",))}
 STATUSES = ("Not started", "Quotation requested", "Quotation received", "WO issued", "Renewed", "Not renewing")
+AO_ROLE = "Admin Office AO"
+VISIT_APPROVAL = ("Pending approval", "Approved", "Rejected")
+
+
+def _can_approve():
+	"""Only the Admin Office AO approves. System Manager is kept so the site is never locked out."""
+	roles = set(frappe.get_roles())
+	return AO_ROLE in roles or "System Manager" in roles
 
 
 def guarded(fn):
@@ -44,8 +62,11 @@ def _perm(doctype):
 	for letter, ptype in (("r", "read"), ("c", "create"), ("u", "write"), ("d", "delete")):
 		if frappe.has_permission(doctype, ptype):
 			letters += letter
-	if doctype == CONTRACT and frappe.has_permission(doctype, "submit"):
-		letters += "s"
+	if frappe.get_meta(doctype).is_submittable:
+		if frappe.has_permission(doctype, "submit"):
+			letters += "s"
+		if frappe.has_permission(doctype, "cancel"):
+			letters += "x"
 	return letters
 
 
@@ -67,46 +88,50 @@ def _safe(fn, default):
 		return default
 
 
+def _campuses():
+	"""Campus dropdown.
+
+	ERPNext ki poori Company list nahi: sirf wo company jo AMC Tracker me pehle se chal rahi hai.
+	frappe.get_all permission nahi dekhta, isliye jis user ko Company padhne ka haq nahi
+	(jaise Admin Office AO) uske liye bhi list khaali nahi hoti.
+	"""
+	used = set()
+	for dt, fld in ((ASSET, "campus"), (CONTRACT_ASSET, "campus")):
+		try:
+			used.update(frappe.get_all(dt, pluck=fld, distinct=True, limit_page_length=0) or [])
+		except Exception:
+			pass
+	names = sorted(n for n in used if n)
+	if names:
+		return names
+	# naye server par abhi koi asset nahi hai -> pehla chunne ke liye saari company do
+	return frappe.get_all("Company", pluck="name", order_by="name asc", limit_page_length=0)
+
+
 def _masters():
-	asset_options = frappe.get_meta(ASSET).get_field("asset_type").options or ""
 	return {
-		"asset_types": [o for o in asset_options.split("\n") if o],
-		"companies": _safe(lambda: frappe.get_list("Company", pluck="name", order_by="name asc", limit_page_length=0), []),
+		"asset_types": _safe(
+			lambda: frappe.get_list(
+				"AMC Asset Type", filters={"disabled": 0}, pluck="name", order_by="name asc", limit_page_length=0
+			),
+			[],
+		),
+		"asset_type_rows": _safe(
+			lambda: frappe.get_list(
+				"AMC Asset Type",
+				fields=["name", "id_prefix", "disabled", "description"],
+				order_by="name asc",
+				limit_page_length=0,
+			),
+			[],
+		),
+		"companies": _safe(_campuses, []),
 		"suppliers": _safe(
 			lambda: frappe.get_list("Supplier", filters={"disabled": 0}, pluck="name", order_by="name asc", limit_page_length=0), []
 		),
 		"vendors": _safe(
 			lambda: frappe.get_list(VENDOR, filters={"disabled": 0}, pluck="name", order_by="name asc", limit_page_length=0), []
 		),
-		"work_orders": _safe(
-			lambda: [
-				{
-					"name": w.name,
-					"party": w.supplier,
-					"employer": w.company,
-					"scope": w.work_title,
-					"start": w.scheduled_start_date,
-					"end": w.scheduled_completion_date,
-					"excl": w.total_amount,
-					"tax": w.total_tax_amount,
-				}
-				for w in frappe.get_list(
-					"Work Order Contract",
-					filters={"docstatus": 1},
-					fields=["name", "supplier", "company", "work_title", "scheduled_start_date", "scheduled_completion_date", "total_amount", "total_tax_amount"],
-					order_by="creation desc",
-					limit_page_length=500,
-				)
-			],
-			[],
-		),
-		"purchase_orders": _safe(
-			lambda: frappe.get_list("Purchase Order", filters={"docstatus": 1}, pluck="name", order_by="modified desc", limit_page_length=300), []
-		),
-		"purchase_invoices": _safe(
-			lambda: frappe.get_list("Purchase Invoice", filters={"docstatus": 1}, pluck="name", order_by="modified desc", limit_page_length=300), []
-		),
-		"erp_assets": _safe(lambda: frappe.get_list("Asset", pluck="name", order_by="modified desc", limit_page_length=300), []),
 	}
 
 
@@ -158,6 +183,8 @@ def _boot():
 		"user": {"name": frappe.session.user, "full_name": frappe.db.get_value("User", frappe.session.user, "full_name")},
 		"perms": {k: _perm(dt) for k, dt in KIND.items()},
 		"after_submit": sorted(_after_submit_fields()),
+		"can_approve": _can_approve(),
+		"visit_approval": list(VISIT_APPROVAL),
 		"series": logic.ASSET_TYPE_PREFIX,
 		"default_prefix": logic.DEFAULT_PREFIX,
 		"expiring_days": logic.EXPIRING_DAYS,
@@ -167,7 +194,32 @@ def _boot():
 		"contracts": out_contracts,
 		"visits": visits,
 		"vendors": vendors,
+		"asset_types": _asset_type_rows(),
+		"work": _work(out_assets),
 	}
+
+
+def _work(assets):
+	"""Asset page "Work done": submitted ERP Purchase Orders that tag these assets.
+
+	If anything fails the page still loads; Work done is just left empty.
+	"""
+	try:
+		from amc_tracker import erp_link
+
+		return erp_link.work_rows([a.name for a in assets])
+	except Exception:
+		frappe.log_error(title="AMC Tracker: Work done rows")
+		return []
+
+
+def _asset_type_rows():
+	rows = _safe(lambda: frappe.get_list(ASSET_TYPE, fields=["*"], order_by="name asc", limit_page_length=0), [])
+	for r in rows:
+		r["id"] = r.name
+	return rows
+
+
 
 
 @frappe.whitelist()
@@ -176,12 +228,14 @@ def bootstrap():
 	return _boot()
 
 
-def _clean_rows(rows):
+def _clean_rows(rows, fields):
 	out = []
 	for r in rows or []:
-		asset = r.get("asset") if isinstance(r, dict) else r
-		if asset:
-			out.append({"asset": asset})
+		if not isinstance(r, dict):
+			r = {fields[0]: r}
+		row = {k: (None if r.get(k) in ("", None) else r.get(k)) for k in fields}
+		if any(row.get(k) is not None for k in fields):
+			out.append(row)
 	return out
 
 
@@ -190,7 +244,8 @@ def _save(kind, data):
 	data = json.loads(data) if isinstance(data, str) else dict(data or {})
 	name = data.get("name") or data.get("id")
 	values = {k: (None if v == "" else v) for k, v in data.items() if k in _writable(doctype)}
-	rows = _clean_rows(data.get("assets")) if kind == "contract" and "assets" in data else None
+	table, tfields = CHILD_TABLE.get(kind, (None, None))
+	rows = _clean_rows(data.get(table), tfields) if table and table in data else None
 	if name:
 		doc = frappe.get_doc(doctype, name)
 		doc.check_permission("write")
@@ -199,16 +254,16 @@ def _save(kind, data):
 			values = {k: v for k, v in values.items() if k in _after_submit_fields()}
 			rows = None
 		doc.update(values)
-		if rows is not None:
-			doc.set("assets", [])
+		if rows is not None and table:
+			doc.set(table, [])
 			for r in rows:
-				doc.append("assets", r)
+				doc.append(table, r)
 		doc.save()
 	else:
 		doc = frappe.new_doc(doctype)
 		doc.update(values)
 		for r in rows or []:
-			doc.append("assets", r)
+			doc.append(table, r)
 		doc.insert()
 	return doc
 
@@ -251,13 +306,63 @@ def submit_contract(name):
 
 @frappe.whitelist()
 @guarded
+def submit_record(kind, name):
+	doc = frappe.get_doc(KIND[kind], name)
+	doc.check_permission("submit")
+	doc.submit()
+	return {"ok": True, "name": doc.name, "boot": _boot()}
+
+
+@frappe.whitelist()
+@guarded
+def cancel_record(kind, name):
+	doc = frappe.get_doc(KIND[kind], name)
+	doc.check_permission("cancel")
+	doc.cancel()
+	return {"ok": True, "name": doc.name, "boot": _boot()}
+
+
+@frappe.whitelist()
+@guarded
+def cancel_contract(name):
+	doc = frappe.get_doc(CONTRACT, name)
+	doc.check_permission("cancel")
+	doc.cancel()
+	return {"ok": True, "name": doc.name, "boot": _boot()}
+
+
+@frappe.whitelist()
+@guarded
+def set_visit_approval(name, status, remarks=None):
+	if status not in VISIT_APPROVAL:
+		frappe.throw(_("Unknown approval status."))
+	if status != "Pending approval" and not _can_approve():
+		frappe.throw(_("Only the Admin Office AO can approve or reject a service visit."))
+	remarks = (remarks or "").strip()
+	if status == "Rejected" and not remarks:
+		frappe.throw(_("Please write why this visit is being rejected."))
+	doc = frappe.get_doc(VISIT, name)
+	doc.check_permission("write")
+	if status == "Approved" and not doc.done_date:
+		frappe.throw(_("Fill the Done date before approving this visit."))
+	doc.approval_status = status
+	doc.approved_by = frappe.session.user if status != "Pending approval" else None
+	doc.approved_on = now() if status != "Pending approval" else None
+	if remarks:
+		doc.approval_remarks = remarks
+	doc.save()
+	return {"ok": True, "boot": _boot()}
+
+
+@frappe.whitelist()
+@guarded
 def set_renewal_status(name, status):
 	if status not in STATUSES:
 		frappe.throw(_("Unknown renewal status."))
 	doc = frappe.get_doc(CONTRACT, name)
 	doc.check_permission("write")
-	doc.renewal_status = status
-	doc.save()
+	# approved contract ka koi field form se nahi badalta; renewal status sirf is button se
+	frappe.db.set_value(CONTRACT, name, "renewal_status", status, update_modified=False)
 	return {"ok": True, "boot": _boot()}
 
 
@@ -276,11 +381,8 @@ def remove_file(name):
 @frappe.whitelist()
 @guarded
 def link_info(doctype, name):
-	"""Values the form copies from a Work Order Contract, Purchase Order or Purchase Invoice."""
+	"""Values the form copies from an AMC Work Order."""
 	fields = {
-		"Work Order Contract": ["supplier", "company", "work_title", "scheduled_start_date", "scheduled_completion_date", "total_amount", "total_tax_amount"],
-		"Purchase Order": ["supplier", "transaction_date", "grand_total"],
-		"Purchase Invoice": ["supplier", "posting_date", "grand_total"],
 	}
 	if doctype not in fields:
 		frappe.throw(_("Not allowed."))

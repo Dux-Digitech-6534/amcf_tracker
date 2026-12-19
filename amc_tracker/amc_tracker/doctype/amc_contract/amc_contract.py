@@ -19,32 +19,11 @@ RENEWAL_COPY = (
 
 class AMCContract(Document):
 	def validate(self):
-		self.fill_from_work_order()
 		self.validate_period()
 		self.validate_assets()
 		self.validate_numbers()
 		self.compute()
 
-	def fill_from_work_order(self):
-		"""Work Order Contract fills the contractor, dates and amount where those are still empty."""
-		if not self.work_order:
-			return
-		wo = frappe.db.get_value(
-			"Work Order Contract",
-			self.work_order,
-			["supplier", "scheduled_start_date", "scheduled_completion_date", "total_amount"],
-			as_dict=True,
-		)
-		if not wo:
-			return
-		if not self.vendor:
-			self.vendor = wo.get("supplier")
-		if not self.start_date:
-			self.start_date = wo.get("scheduled_start_date")
-		if not self.end_date:
-			self.end_date = wo.get("scheduled_completion_date")
-		if not flt(self.value_excl_gst):
-			self.value_excl_gst = wo.get("total_amount")
 
 	def validate_period(self):
 		if self.start_date and self.end_date and getdate(self.end_date) <= getdate(self.start_date):

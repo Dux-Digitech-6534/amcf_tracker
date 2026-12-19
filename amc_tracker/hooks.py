@@ -23,3 +23,14 @@ has_permission = {
 scheduler_events = {
 	"daily": ["amc_tracker.tasks.daily"],
 }
+
+# ERP link: "Choose Asset" on the Purchase Order (tag a repair / service PO with AMC Assets),
+# and "Work done" on the AMC Tracker asset page (amc_tracker.erp_link)
+doctype_js = {"Purchase Order": "public/js/purchase_order_asset.js"}
+doc_events = {
+	"Purchase Order": {
+		"validate": "amc_tracker.erp_link.validate_po_assets",
+		"before_update_after_submit": "amc_tracker.erp_link.validate_po_assets",
+	},
+}
+after_migrate = ["amc_tracker.erp_link.setup"]

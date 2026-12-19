@@ -5,8 +5,8 @@
 
 (function () {
 const API_BASE = "amc_tracker.api.";
-const AMC_CSS = "/* The desk's own chrome is hidden only while this page is open (body.amc-active) and its markup exists. */\nbody.amc-active:has(.amc-app) .navbar,body.amc-active:has(.amc-app) .page-head,body.amc-active:has(.amc-app) .layout-side-section,\nbody.amc-active:has(.amc-app) .body-sidebar-container{display:none!important}\nbody.amc-active:has(.amc-app) .page-container,body.amc-active:has(.amc-app) .layout-main-section-wrapper,body.amc-active:has(.amc-app) .layout-main-section,\nbody.amc-active:has(.amc-app) .page-body,body.amc-active:has(.amc-app) .page-wrapper,body.amc-active:has(.amc-app) .layout-main,\nbody.amc-active:has(.amc-app) .page-content{margin:0!important;padding:0!important;max-width:none!important;width:100%!important}\n.amc-app .amc-state{padding:60px 24px;text-align:center;color:#8A93A3}\n.amc-app.amc-shell{position:fixed;inset:0;z-index:1000;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}\n.amc-app.amc-shell[hidden]{display:none!important}\nbody.amc-active:has(.amc-shell:not([hidden])){overflow:hidden}\n/* the desk's Bootstrap also styles .nav, .card, .modal and .btn: undo what this page does not want */\n.amc-app .nav{display:block;flex-wrap:nowrap;padding-left:0;margin-bottom:0}\n.amc-app .card{display:block;min-width:0;word-wrap:normal;position:static}\n.amc-app .modal{position:relative;top:auto;left:auto;z-index:auto;height:auto;overflow:visible;outline:0}\n.amc-app .btn{height:auto;white-space:nowrap;text-align:center;vertical-align:middle}\n.amc-app input[type=checkbox]{-webkit-appearance:auto;appearance:auto;background:none;border:0;box-shadow:none;width:18px;height:18px;min-height:0;padding:0;margin:0;accent-color:var(--brand);vertical-align:middle}\n.amc-app{\n  --bg:#F3F4F7;--panel:#FFFFFF;--ink:#1A2030;--ink2:#586273;--muted:#8A93A3;--line:#E7E9EE;--line2:#DCDFE6;--soft:#FAFAFC;--hover:rgba(92,77,230,.045);\n  --brand:#5C4DE6;--brand-deep:#4A3CD0;--brand-ink:#fff;--brand-soft:rgba(92,77,230,.10);--teal:#0E9C8B;--teal-soft:rgba(14,156,139,.12);\n  --nav:#FFFFFF;--nav-active:rgba(92,77,230,.10);\n  --ok:#15916A;--ok-soft:rgba(21,145,106,.10);--warn:#B0741A;--warn-soft:rgba(176,116,26,.11);--bad:#C8475E;--bad-soft:rgba(200,71,94,.09);\n  --shadow:0 6px 26px rgba(22,28,46,.07);--pop:0 10px 34px rgba(22,28,46,.10);--inset:inset 0 1px 0 rgba(255,255,255,.6);--glow:0 6px 18px rgba(109,94,246,.40);\n  --grad-line:linear-gradient(90deg,rgba(92,77,230,.6) 0%,rgba(79,159,216,.6) 55%,rgba(14,156,139,.6) 100%);\n  --ambient:radial-gradient(120% 64% at 50% -16%,rgba(92,77,230,.06),transparent 60%),radial-gradient(80% 50% at 88% 6%,rgba(14,156,139,.045),transparent 55%);\n  --font:'Geist','Geist Variable',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;\n  --spring:cubic-bezier(.22,1,.36,1);--ease:cubic-bezier(.4,0,.2,1);\n  --exp:#6B7280;--exp-soft:rgba(107,114,128,.13);\n  color-scheme:light;\n}\n@media (prefers-color-scheme:dark){html:not([data-theme=\"light\"]) .amc-app{\n    --bg:#0A0D13;--panel:#161A25;--ink:#E8EAF1;--ink2:#9AA3B7;--muted:#9AA3B7;--line:#232938;--line2:#2C3344;--soft:#141926;--hover:rgba(109,94,246,.06);\n    --brand:#6D5EF6;--brand-deep:#5B4DE0;--brand-soft:rgba(109,94,246,.14);--teal:#2DD4BF;--teal-soft:rgba(45,212,191,.14);--nav:#11151E;--nav-active:rgba(109,94,246,.14);\n    --ok:#34D39A;--ok-soft:rgba(52,211,154,.10);--warn:#E0A85C;--warn-soft:rgba(224,168,92,.11);--bad:#E8738A;--bad-soft:rgba(232,115,138,.10);\n    --shadow:0 18px 50px rgba(0,0,0,.42);--pop:0 14px 40px rgba(0,0,0,.40);--inset:inset 0 1px 0 rgba(255,255,255,.045);\n    --grad-line:linear-gradient(90deg,rgba(109,94,246,.6) 0%,rgba(79,159,216,.6) 55%,rgba(45,212,191,.6) 100%);\n    --ambient:radial-gradient(120% 70% at 50% -12%,rgba(109,94,246,.16),transparent 60%),radial-gradient(90% 60% at 88% 8%,rgba(45,212,191,.07),transparent 55%);\n    --exp:#9AA3B7;--exp-soft:rgba(154,163,183,.14);color-scheme:dark;\n  }\n}\nhtml[data-theme=\"dark\"] .amc-app{\n  --bg:#0A0D13;--panel:#161A25;--ink:#E8EAF1;--ink2:#9AA3B7;--muted:#9AA3B7;--line:#232938;--line2:#2C3344;--soft:#141926;--hover:rgba(109,94,246,.06);\n  --brand:#6D5EF6;--brand-deep:#5B4DE0;--brand-soft:rgba(109,94,246,.14);--teal:#2DD4BF;--teal-soft:rgba(45,212,191,.14);--nav:#11151E;--nav-active:rgba(109,94,246,.14);\n  --ok:#34D39A;--ok-soft:rgba(52,211,154,.10);--warn:#E0A85C;--warn-soft:rgba(224,168,92,.11);--bad:#E8738A;--bad-soft:rgba(232,115,138,.10);\n  --shadow:0 18px 50px rgba(0,0,0,.42);--pop:0 14px 40px rgba(0,0,0,.40);--inset:inset 0 1px 0 rgba(255,255,255,.045);\n  --grad-line:linear-gradient(90deg,rgba(109,94,246,.6) 0%,rgba(79,159,216,.6) 55%,rgba(45,212,191,.6) 100%);\n  --ambient:radial-gradient(120% 70% at 50% -12%,rgba(109,94,246,.16),transparent 60%),radial-gradient(90% 60% at 88% 8%,rgba(45,212,191,.07),transparent 55%);\n  --exp:#9AA3B7;--exp-soft:rgba(154,163,183,.14);color-scheme:dark;\n}\n.amc-app *{box-sizing:border-box}\n.amc-app [hidden]{display:none!important}\n.amc-app h1,.amc-app h2,.amc-app h3,.amc-app h4{margin:0;font-weight:600;letter-spacing:-.01em}\n.amc-app a{color:var(--brand)}\n.amc-app button{font:inherit;color:inherit}\n.amc-app :focus-visible{outline:2px solid var(--brand);outline-offset:2px}\n.amc-app ::selection{background:var(--brand-soft)}\n.amc-app ::-webkit-scrollbar{width:10px;height:10px}\n.amc-app ::-webkit-scrollbar-thumb{background:var(--line2);border-radius:10px;border:2px solid transparent;background-clip:content-box}\n.amc-app .app{min-height:100vh}\n.amc-app .side{position:fixed;inset:0 auto 0 0;width:248px;background:var(--nav);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:30;transition:transform .25s var(--spring)}\n.amc-app .brand{display:flex;align-items:center;gap:11px;padding:16px 16px 14px;border-bottom:1px solid var(--line)}\n.amc-app .logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(150deg,var(--brand),var(--brand-deep));box-shadow:var(--glow);display:grid;place-items:center;color:#fff;flex:none}\n.amc-app .logo svg{width:20px;height:20px}\n.amc-app .brand b{display:block;font-weight:600;letter-spacing:-.01em;font-size:15px;line-height:1.2}\n.amc-app .brand small{display:block;color:var(--muted);font-size:11.5px;margin-top:1px}\n.amc-app .nav{padding:10px 10px 20px;overflow-y:auto;flex:1}\n.amc-app .grp{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;padding:14px 10px 6px}\n.amc-app .nav a,.amc-app .nav .par{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;border-radius:12px;background:none;font-size:13.5px;font-weight:500;color:var(--ink2);text-decoration:none;text-align:left;cursor:pointer;transition:background .18s var(--ease),color .18s var(--ease),transform .25s var(--spring)}\n.amc-app .nav a:hover,.amc-app .nav .par:hover{background:var(--brand-soft);color:var(--ink)}\n.amc-app .nav a:hover{transform:translateX(3px)}\n.amc-app .nav a.on{background:var(--nav-active);color:var(--brand);font-weight:600}\n.amc-app .nav .par.on{color:var(--brand)}\n.amc-app .nav svg{width:17px;height:17px;flex:none}\n.amc-app .nav .par>svg:last-child{margin-left:auto;width:15px;height:15px;opacity:.6;transition:transform .2s var(--ease)}\n.amc-app .nav .par.open>svg:last-child{transform:rotate(180deg)}\n.amc-app .nav a.sub{padding-left:37px;position:relative}\n.amc-app .nav a.sub::before{content:\"\";position:absolute;left:19px;top:0;bottom:0;border-left:1px solid var(--line2)}\n.amc-app .nav a.sub.shut{display:none}\n.amc-app .nav .cnt{margin-left:auto;background:var(--bad);color:#fff;border-radius:999px;font-size:10.5px;font-weight:600;padding:1px 7px;font-family:var(--mono)}\n.amc-app .main{margin-left:248px;padding:20px 28px 80px;max-width:1500px}\n.amc-app .top{display:flex;align-items:center;gap:14px;margin-bottom:20px;flex-wrap:wrap}\n.amc-app .top h1{font-size:22px;font-weight:600;letter-spacing:-.025em}\n.amc-app .crumb{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}\n.amc-app .top-r{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}\n.amc-app .chip{display:inline-flex;align-items:center;gap:6px;background:var(--brand-soft);color:var(--brand);font-weight:500;font-size:12px;padding:5px 11px;border-radius:999px}\n.amc-app .burger{display:none;width:40px;height:40px;border-radius:12px;border:1px solid var(--line2);background:var(--panel);box-shadow:var(--inset);cursor:pointer;font-size:18px}\n.amc-app .scrim{display:none}\n.amc-app .who{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);font-weight:500;flex-wrap:wrap;min-width:0;max-width:100%}\n.amc-app .who select{min-height:36px;padding:6px 10px;font-size:13px;width:auto;max-width:min(260px,100%);text-overflow:ellipsis}\n.amc-app .top-r{min-width:0;max-width:100%}\n.amc-app .iconbtn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line2);background:var(--panel);box-shadow:var(--inset);cursor:pointer;display:grid;place-items:center;color:var(--ink2);transition:all .25s var(--spring)}\n.amc-app .iconbtn:hover{border-color:var(--brand);color:var(--brand)}\n.amc-app .iconbtn svg{width:17px;height:17px}\n.amc-app .banner{border:1px solid var(--line);border-left:3px solid var(--warn);background:var(--panel);border-radius:12px;padding:10px 14px;margin-bottom:16px;font-size:13px;color:var(--ink2);display:flex;gap:10px;align-items:center;flex-wrap:wrap}\n.amc-app .banner b{color:var(--ink)}\n.amc-app .banner .sp{flex:1}\n.amc-app .card{background:var(--grad-line) top/100% 2px no-repeat,var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow),var(--inset);padding:18px}\n.amc-app .card>h3{font-size:15px;margin-bottom:2px}\n.amc-app .card .sub{color:var(--muted);font-size:12.5px;margin-bottom:12px}\n.amc-app .stack{display:flex;flex-direction:column;gap:16px;min-width:0}\n.amc-app .grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}\n.amc-app .grid2>*{min-width:0}\n.amc-app .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}\n.amc-app .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}\n.amc-app .k5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:6px}\n.amc-app .lbl{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin:16px 0 8px}\n.amc-app .kpi{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow),var(--inset);padding:14px 16px;text-align:left;cursor:pointer;border-top:3px solid var(--line2);transition:transform .25s var(--spring),border-color .18s var(--ease);font:inherit;color:inherit}\n.amc-app .kpi:hover{transform:translateY(-2px);border-color:var(--brand)}\n.amc-app .kpi .l{font-weight:500;color:var(--ink2);font-size:13px}\n.amc-app .kpi .v{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:-.02em;color:var(--teal);font-size:30px;line-height:1.15;margin:2px 0}\n.amc-app .kpi .v small{font-family:var(--font);font-weight:500;font-size:12px;color:var(--muted);letter-spacing:0}\n.amc-app .kpi .s{font-size:12px;color:var(--muted);font-family:var(--mono)}\n.amc-app .kpi.ok{border-top-color:var(--ok)}\n.amc-app .kpi.ok .v{color:var(--ok)}\n.amc-app .kpi.warn{border-top-color:var(--warn)}\n.amc-app .kpi.warn .v{color:var(--warn)}\n.amc-app .kpi.bad{border-top-color:var(--bad)}\n.amc-app .kpi.bad .v{color:var(--bad)}\n.amc-app .kpi.info{border-top-color:var(--brand)}\n.amc-app .kpi.mute{border-top-color:var(--exp)}\n.amc-app .kpi.mute .v{color:var(--ink2)}\n.amc-app .shortcuts{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}\n.amc-app .btn{display:inline-flex;align-items:center;gap:7px;border-radius:999px;font-weight:500;min-height:40px;padding:8px 16px;border:1px solid var(--line2);background:var(--panel);box-shadow:var(--inset);color:var(--ink);cursor:pointer;transition:all .25s var(--spring);text-decoration:none;font-size:13.5px}\n.amc-app .btn svg{width:15px;height:15px}\n.amc-app .btn:hover:not(:disabled){transform:translateY(-1px);border-color:var(--brand);color:var(--brand)}\n.amc-app .btn.pri{background:linear-gradient(150deg,var(--brand),var(--brand-deep));border-color:transparent;color:#fff;box-shadow:var(--glow),inset 0 1px 0 rgba(255,255,255,.22)}\n.amc-app .btn.pri:hover:not(:disabled){color:#fff}\n.amc-app .btn.arm{background:var(--bad-soft);color:var(--bad);border-color:transparent}\n.amc-app .btn.dng{color:var(--bad)}\n.amc-app .btn.sm{min-height:32px;padding:4px 13px;font-size:12.5px}\n.amc-app .btn:disabled{opacity:.45;cursor:not-allowed}\n.amc-app .btn.link{border:0;background:none;box-shadow:none;padding:0;min-height:0;color:var(--brand);text-decoration:underline}\n.amc-app .seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--inset);padding:3px;gap:2px;flex-wrap:wrap}\n.amc-app .seg button{border:0;border-radius:10px;padding:6px 13px;background:none;color:var(--ink2);font-weight:500;font-size:13px;cursor:pointer;transition:all .25s var(--spring)}\n.amc-app .seg button[aria-pressed=\"true\"]{background:linear-gradient(150deg,var(--brand),var(--brand-deep));color:#fff;box-shadow:var(--glow)}\n.amc-app label{font-size:12px;font-weight:600;color:var(--muted)}\n.amc-app label .req{color:var(--bad)}\n.amc-app input,.amc-app select,.amc-app textarea{font:inherit;font-weight:450;color:var(--ink);background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:8px 11px;width:100%;box-shadow:var(--inset);min-height:38px;transition:border-color .25s var(--ease),box-shadow .25s var(--ease)}\n.amc-app textarea{min-height:70px;resize:vertical}\n.amc-app input:focus,.amc-app select:focus,.amc-app textarea:focus{outline:0;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}\n.amc-app input[readonly],.amc-app input:disabled,.amc-app select:disabled,.amc-app textarea:disabled{background:var(--bg);color:var(--ink2)}\n.amc-app input.calc,.amc-app .calcbox{background:var(--brand-soft);color:var(--brand);font-family:var(--mono);font-weight:600}\n.amc-app input[type=checkbox]{width:auto;min-height:0;box-shadow:none;accent-color:var(--brand)}\n.amc-app .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}\n.amc-app .toolbar input,.amc-app .toolbar select{width:auto;min-width:150px}\n.amc-app .toolbar .grow{flex:1;min-width:220px}\n.amc-app .toolbar .sp{flex:1}\n.amc-app .vh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}\n.amc-app .vh .sp{flex:1}\n.amc-app .dt{font-family:var(--mono);font-size:11px;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:2px 8px}\n.amc-app .b{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:500;line-height:1.2;padding:3px 9px;border-radius:999px;white-space:nowrap}\n.amc-app .b::before{content:\"\";width:5px;height:5px;border-radius:50%;background:currentColor;flex:none}\n.amc-app .b.ok{background:var(--ok-soft);color:var(--ok)}\n.amc-app .b.warn{background:var(--warn-soft);color:var(--warn)}\n.amc-app .b.bad{background:var(--bad-soft);color:var(--bad)}\n.amc-app .b.mute{background:rgba(138,147,163,.14);color:var(--ink2)}\n.amc-app .b.exp{background:var(--exp-soft);color:var(--exp)}\n.amc-app .b.info{background:var(--brand-soft);color:var(--brand)}\n.amc-app .tw{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow-x:auto}\n.amc-app .card .tw{border:0;border-radius:0;margin:0 -18px -18px;background:none}\n.amc-app table{border-collapse:collapse;width:100%;font-size:13.5px}\n.amc-app th,.amc-app td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}\n.amc-app th{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--muted);background:var(--soft);white-space:nowrap;text-transform:uppercase}\n.amc-app th[data-sort]{cursor:pointer;user-select:none}\n.amc-app th[data-sort]:hover{color:var(--brand)}\n.amc-app th.r,.amc-app td.r{text-align:right}\n.amc-app tbody tr:last-child td{border-bottom:0}\n.amc-app tbody tr[data-open]{cursor:pointer}\n.amc-app tbody tr:hover td{background:var(--hover)}\n.amc-app td.n,.amc-app .mono{font-family:var(--mono);font-size:12.5px;font-variant-numeric:tabular-nums}\n.amc-app td.n{white-space:nowrap}\n.amc-app .small{color:var(--muted);font-size:12px}\n.amc-app .nowrap{white-space:nowrap}\n.amc-app tr.row-bad td:first-child{box-shadow:inset 3px 0 0 var(--bad)}\n.amc-app tr.row-warn td:first-child{box-shadow:inset 3px 0 0 var(--warn)}\n.amc-app tr.row-ok td:first-child{box-shadow:inset 3px 0 0 var(--ok)}\n.amc-app .empty{color:var(--muted);font-size:13px;padding:14px 4px}\n.amc-app .att{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}\n.amc-app .att li{display:grid;grid-template-columns:4px 1fr auto;gap:12px;align-items:center;padding:9px 12px 9px 0;border:1px solid var(--line);border-radius:12px;cursor:pointer;background:var(--panel);overflow:hidden;transition:border-color .18s var(--ease),transform .25s var(--spring)}\n.amc-app .att li:hover{border-color:var(--brand);transform:translateX(2px)}\n.amc-app .att .bar{align-self:stretch}\n.amc-app .att .t{font-weight:500}\n.amc-app .att .m{color:var(--muted);font-size:12.5px}\n.amc-app .att .d{font-family:var(--mono);font-weight:600;font-size:15px;text-align:right;white-space:nowrap}\n.amc-app .att .d small{display:block;font:11px var(--font);color:var(--muted)}\n.amc-app .chart text{fill:var(--muted);font:11px var(--font)}\n.amc-app .chart .v{fill:var(--ink2);font:600 11px var(--mono)}\n.amc-app .chart .lb{fill:var(--ink);font:500 12px var(--font)}\n.amc-app .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}\n.amc-app .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}\n.amc-app .tl{overflow-x:auto}\n.amc-app .tl svg{display:block;min-width:720px;width:100%}\n.amc-app .tl text{fill:var(--muted);font:11.5px var(--font)}\n.amc-app .tl .lb{fill:var(--ink);font-weight:500}\n.amc-app .back{display:inline-flex;gap:6px;align-items:center;margin-bottom:10px;text-decoration:none;font-size:13px;font-weight:500}\n.amc-app .ahead{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:16px}\n.amc-app .ahead h2{font-size:26px;letter-spacing:-.025em}\n.amc-app .ahead .meta{color:var(--ink2);font-size:13px;margin-top:3px}\n.amc-app .ahead .btns{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}\n.amc-app dl.kv{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0;font-size:13px}\n.amc-app dl.kv dt{color:var(--muted)}\n.amc-app dl.kv dd{margin:0;font-family:var(--mono);font-weight:500;color:var(--teal);overflow-wrap:anywhere;font-size:12.5px}\n.amc-app dl.kv dd.t{font-family:var(--font);color:var(--ink)}\n.amc-app .big{font-family:var(--mono);font-size:22px;font-weight:600;line-height:1.2;margin:4px 0 8px;letter-spacing:-.02em}\n.amc-app .conn{display:flex;gap:10px;flex-wrap:wrap}\n.amc-app .conn .c{flex:1;min-width:160px;display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;background:var(--panel);transition:border-color .18s var(--ease)}\n.amc-app .conn .c:hover{border-color:var(--brand)}\n.amc-app .conn .c b{font-family:var(--mono);color:var(--teal)}\n.amc-app .conn .c .plus{color:var(--brand);font-weight:600;margin-left:10px}\n.amc-app .hist{list-style:none;margin:0;padding:0 0 0 20px;border-left:2px solid var(--line2);display:flex;flex-direction:column;gap:14px;margin-left:6px}\n.amc-app .hist li{position:relative}\n.amc-app .hist li::before{content:\"\";position:absolute;left:-27px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--panel);border:2px solid var(--dot,var(--brand))}\n.amc-app .hist li.future{opacity:.72}\n.amc-app .hist li.future::before{border-style:dashed}\n.amc-app .hist li[data-open]{cursor:pointer}\n.amc-app .hist li[data-open]:hover .ht{color:var(--brand)}\n.amc-app .hist .hd{font-family:var(--mono);font-size:11.5px;color:var(--muted)}\n.amc-app .hist .ht{font-weight:500}\n.amc-app .hist .hs{font-size:12.5px;color:var(--muted)}\n.amc-app .hist li.todaymark{font-size:11.5px;font-weight:700;color:var(--brand);letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:8px}\n.amc-app .hist li.todaymark::before{left:-31px;top:50%;width:20px;height:2px;border:0;border-radius:0;background:var(--brand);transform:translateY(-50%)}\n.amc-app .hist li.todaymark::after{content:\"\";flex:1;height:1px;background:linear-gradient(90deg,var(--brand),transparent)}\n.amc-app .cost{display:flex;flex-direction:column;gap:6px;font-size:13px}\n.amc-app .cost .r{display:flex;justify-content:space-between;gap:12px}\n.amc-app .cost .r span:last-child{font-family:var(--mono);color:var(--teal);font-weight:500}\n.amc-app .cost .tot{border-top:1px solid var(--line);padding-top:8px;margin-top:2px;font-weight:600}\n.amc-app .mbg{position:fixed;inset:0;background:rgba(10,13,19,.46);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);z-index:60;display:none;align-items:flex-start;justify-content:center;padding:4vh 14px;overflow-y:auto}\n.amc-app .mbg.on{display:flex}\n.amc-app .modal{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--pop),var(--inset);width:min(980px,100%);display:flex;flex-direction:column;max-height:92vh}\n.amc-app .mh{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}\n.amc-app .mh h2{flex:1;font-size:18px}\n.amc-app .mb{padding:16px 20px;overflow-y:auto;flex:1}\n.amc-app .mf{padding:12px 20px;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}\n.amc-app .mf .sp{flex:1}\n.amc-app .msg{font-size:13px;color:var(--ink2)}\n.amc-app .msg.err{color:var(--bad);font-weight:500}\n.amc-app .fs{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;background:var(--soft)}\n.amc-app .fs h4{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin:0 0 10px;font-weight:600}\n.amc-app .fg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px}\n.amc-app .f{display:flex;flex-direction:column;gap:4px;min-width:0}\n.amc-app .f.s2{grid-column:span 2}\n.amc-app .f.s4{grid-column:1/-1}\n.amc-app .ro{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--teal);padding:8px 11px;background:var(--bg);border:1px dashed var(--line2);border-radius:12px;min-height:38px;display:flex;align-items:center}\n.amc-app .ct{width:100%}\n.amc-app .ct th,.amc-app .ct td{padding:7px 8px}\n.amc-app .ct select{min-height:34px}\n.amc-app .attach{display:flex;gap:8px;flex-wrap:wrap;align-items:center}\n.amc-app .attach .file{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line2);border-radius:999px;padding:3px 10px;font-size:12px;background:var(--panel)}\n.amc-app .attach .file button{border:0;background:none;cursor:pointer;color:var(--muted);padding:0}\n.amc-app .chg{font-size:12.5px;display:flex;flex-direction:column;gap:6px}\n.amc-app .chg div{display:flex;gap:8px;flex-wrap:wrap}\n.amc-app .chg .w{color:var(--muted);font-family:var(--mono);font-size:11.5px}\n.amc-app .chg del{color:var(--bad)}\n.amc-app .chg ins{color:var(--ok);text-decoration:none}\n.amc-app .mail{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}\n.amc-app .mail .mh2{padding:10px 14px;background:var(--soft);border-bottom:1px solid var(--line);font-size:12.5px;color:var(--ink2)}\n.amc-app .mail .mb2{padding:14px;font-size:13.5px}\n.amc-app .mail ul{margin:6px 0 12px;padding-left:18px}\n.amc-app .note-list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}\n.amc-app .note-list li{color:var(--ink2)}\n.amc-app .note-list b{color:var(--ink)}\n.amc-app code{font-family:var(--mono);font-size:12px;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 6px}\n.amc-app .tick{color:var(--ok);font-weight:700}\n.amc-app .dash{color:var(--muted)}\n.amc-app .matrix td,.amc-app .matrix th{text-align:center}\n.amc-app .matrix td:first-child,.amc-app .matrix th:first-child{text-align:left}\n.amc-app select{cursor:pointer}\n.amc-app .ss{position:fixed;z-index:200;display:flex;flex-direction:column;min-width:200px;max-width:min(92vw,440px);background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--pop);overflow:hidden}\n.amc-app .ss-q{border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;min-height:40px;padding:8px 12px;font:inherit;font-size:13.5px;background:var(--panel);color:var(--ink);width:100%}\n.amc-app .ss-q:focus{outline:0;border-color:var(--line);box-shadow:none}\n.amc-app .ss-list{overflow-y:auto;max-height:268px;padding:6px}\n.amc-app .ss-o{padding:8px 10px;border-radius:10px;font-size:13.5px;color:var(--ink);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.amc-app .ss-o b{color:var(--brand);font-weight:600}\n.amc-app .ss-o.on{background:var(--hover)}\n.amc-app .ss-o.cur{background:var(--brand-soft);color:var(--brand);font-weight:500}\n.amc-app .ss-o.none{color:var(--muted);font-style:italic}\n.amc-app .ss-none{padding:14px 10px;font-size:13px;color:var(--muted);text-align:center}\n.amc-app .lk{display:flex;gap:6px;align-items:center}\n.amc-app .lk select{flex:1;min-width:0}\n.amc-app .lkopen{flex:none;width:36px;height:36px;border-radius:10px;border:1px solid var(--line2);background:var(--panel);color:var(--brand);cursor:pointer;display:grid;place-items:center;transition:border-color .18s var(--ease)}\n.amc-app .lkopen:hover{border-color:var(--brand)}\n.amc-app .lkopen svg{width:15px;height:15px}\n.amc-app .erp-link{color:var(--brand);text-decoration:none;font-weight:inherit}\n.amc-app .erp-link:hover{text-decoration:underline}\n.amc-app .ro a{color:var(--brand);font-weight:600}\n.amc-app .attn{border:1px solid var(--bad);box-shadow:inset 4px 0 0 var(--bad),var(--shadow);background:var(--panel);border-radius:16px;padding:14px 16px 14px 20px;margin-bottom:16px}\n.amc-app .attn.warn{border-color:var(--warn);box-shadow:inset 4px 0 0 var(--warn),var(--shadow)}\n.amc-app .attn h3{display:flex;align-items:center;gap:8px;font-size:15px;flex-wrap:wrap}\n.amc-app .attn h3 svg{width:17px;height:17px;color:var(--bad)}\n.amc-app .attn.warn h3 svg{color:var(--warn)}\n.amc-app .attn ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}\n.amc-app .attn li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:9px 12px;cursor:pointer;transition:border-color .18s var(--ease)}\n.amc-app .attn li:hover{border-color:var(--brand)}\n.amc-app .attn .dn{font-family:var(--mono);font-weight:700;font-size:14px;text-align:right;white-space:nowrap}\n.amc-app .bellwrap{position:relative}\n.amc-app .bell .bdg{position:absolute;top:-5px;right:-5px;background:var(--bad);color:#fff;border-radius:999px;font-size:10px;font-weight:700;padding:1px 6px;font-family:var(--mono);line-height:1.4}\n.amc-app .bellpanel{position:absolute;right:0;top:46px;width:min(380px,calc(100vw - 32px));max-height:70vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--pop);z-index:40;padding:8px}\n.amc-app .bellpanel .it{display:grid;grid-template-columns:4px minmax(0,1fr) auto;gap:10px;padding:8px 10px 8px 0;border-radius:10px;cursor:pointer;align-items:center}\n.amc-app .bellpanel .it:hover{background:var(--hover)}\n.amc-app .docs{display:flex;gap:4px;flex-wrap:wrap;max-width:260px}\n.amc-app .docs a,.amc-app .docs span{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;padding:2px 8px;border:1px solid var(--line2);border-radius:999px;color:var(--ink2);background:var(--panel);text-decoration:none;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.amc-app .docs a:hover{border-color:var(--brand);color:var(--brand)}\n.amc-app .attach .file a{color:inherit}\n.amc-app #dbg{z-index:70}\n.amc-app #dbg .modal{width:min(820px,100%)}\n.amc-app .paper{background:#fff;color:#1b1d24;border:1px solid var(--line2);border-radius:10px;padding:30px 34px;font:13.5px/1.6 var(--font)}\n.amc-app .paper .lh{font-weight:600;font-size:15px;border-bottom:2px solid #5C4DE6;padding-bottom:8px;margin-bottom:14px}\n.amc-app .paper h2{font-size:20px;margin:0 0 2px;color:#1b1d24}\n.amc-app .paper h3{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#4A3CD0;margin:16px 0 4px}\n.amc-app .paper .pm{color:#5b6070;font-size:12.5px;margin:0 0 10px}\n.amc-app .paper p{margin:8px 0;color:#1b1d24}\n.amc-app .paper table{width:100%;border-collapse:collapse;margin:6px 0 10px;font-size:13px}\n.amc-app .paper th,.amc-app .paper td{border:1px solid #d5d8e0;padding:6px 9px;text-align:left;background:#fff;color:#1b1d24;vertical-align:top}\n.amc-app .paper th{background:#f1f2f7;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#4a4f5c}\n.amc-app .paper td.k{width:32%;color:#4a4f5c;background:#fafbfc}\n.amc-app .paper .sig{display:flex;gap:40px;margin-top:38px}\n.amc-app .paper .sig div{flex:1;border-top:1px solid #1b1d24;padding-top:5px;font-size:12px;color:#4a4f5c}\n@media (max-width:560px){.amc-app .paper{padding:18px 16px}\n.amc-app .paper .sig{gap:16px}\n}\n.amc-app #toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:#1A2030;color:#fff;border-radius:12px;padding:10px 18px;font-weight:500;font-size:13.5px;opacity:0;pointer-events:none;transition:all .3s var(--spring);z-index:90;max-width:90vw}\n.amc-app #toast.on{opacity:1;transform:translate(-50%,0)}\n.amc-app #toast.bad{background:#C8475E}\n@media (max-width:1100px){.amc-app .k5{grid-template-columns:repeat(3,minmax(0,1fr))}\n.amc-app .grid2,.amc-app .grid3{grid-template-columns:1fr}\n.amc-app .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}\n.amc-app .fg{grid-template-columns:repeat(2,minmax(0,1fr))}\n.amc-app .f.s2{grid-column:1/-1}\n}\n@media (max-width:900px){.amc-app .side{transform:translateX(-100%)}\n.amc-app .side.open{transform:none;box-shadow:var(--pop)}\n.amc-app .scrim.show{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:25}\n.amc-app .main{margin-left:0;padding:16px max(16px,env(safe-area-inset-right,0px)) 70px max(16px,env(safe-area-inset-left,0px))}\n.amc-app .burger{display:block}\n.amc-app .chip{display:none}\n}\n@media (max-width:560px){.amc-app .k5{grid-template-columns:repeat(2,minmax(0,1fr))}\n.amc-app .grid4{grid-template-columns:1fr}\n.amc-app .fg{grid-template-columns:1fr}\n.amc-app .top h1{font-size:19px}\n}\n@media (prefers-reduced-motion:reduce){.amc-app *,.amc-app *::before{transition:none!important;animation:none!important}\n}\n@media print{.amc-app .side,.amc-app .top-r,.amc-app .burger,.amc-app .btn,.amc-app .toolbar{display:none!important}\n.amc-app .main{margin:0}\n}\n";
-const AMC_HTML = "<div class=\"app\" id=\"app\">\n  <aside class=\"side\" id=\"side\">\n    <div class=\"brand\">\n      <div class=\"logo\" id=\"logo\"></div>\n      <div><b>AMC Tracker</b><small>Assets · Contracts · Visits</small></div>\n    </div>\n    <nav class=\"nav\" id=\"nav\" aria-label=\"Main\"></nav>\n  </aside>\n  <div class=\"scrim\" id=\"scrim\"></div>\n  <main class=\"main\">\n    <header class=\"top\">\n      <button class=\"burger\" id=\"burger\" aria-label=\"Menu\">☰</button>\n      <div><div class=\"crumb\" id=\"crumb\"></div><h1 id=\"title\"></h1></div>\n      <div class=\"top-r\">\n        <div class=\"bellwrap\"><button class=\"iconbtn bell\" id=\"bellBtn\" type=\"button\" aria-label=\"Notifications\"></button><div class=\"bellpanel\" id=\"bellPanel\" hidden></div></div>\n        <span class=\"chip\" id=\"chip\">Prototype</span>\n        <div class=\"who\"><label for=\"roleSel\" style=\"margin:0\">View as</label>\n          <select id=\"roleSel\" autocomplete=\"off\" aria-label=\"View as role\">\n            <option value=\"AMC Manager\">AMC Manager</option>\n            <option value=\"Maintenance User\">Maintenance User</option>\n            <option value=\"Campus Viewer\">Campus Viewer</option>\n          </select>\n          <select id=\"campSel\" autocomplete=\"off\" aria-label=\"Campus for Campus Viewer\" hidden></select>\n        </div>\n        <button class=\"iconbtn\" id=\"themeBtn\" aria-label=\"Toggle light / dark\"></button>\n      </div>\n    </header>\n    <div id=\"banner\"></div>\n    <div id=\"page\"></div>\n  </main>\n</div>\n<div class=\"mbg\" id=\"mbg\" aria-hidden=\"true\">\n  <div class=\"modal\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"mTitle\">\n    <div class=\"mh\"><h2 id=\"mTitle\">Form</h2><span id=\"mBadge\"></span><button class=\"iconbtn\" id=\"mX\" aria-label=\"Close\" type=\"button\"></button></div>\n    <form class=\"mb\" id=\"mForm\" novalidate></form>\n    <div class=\"mf\" id=\"mFoot\">\n      <button type=\"button\" class=\"btn pri\" id=\"mSave\">Save</button>\n      <span id=\"mExtra\" style=\"display:contents\"></span>\n      <span class=\"msg\" id=\"mMsg\" role=\"status\"></span>\n      <span class=\"sp\"></span>\n      <button type=\"button\" class=\"btn dng\" id=\"mDel\" hidden>Delete</button>\n    </div>\n  </div>\n</div>\n<div class=\"mbg\" id=\"dbg\" aria-hidden=\"true\">\n  <div class=\"modal\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"dTitle\">\n    <div class=\"mh\"><h2 id=\"dTitle\">Document</h2><button class=\"iconbtn\" id=\"dX\" aria-label=\"Close\" type=\"button\"></button></div>\n    <div class=\"mb\" id=\"dBody\"></div>\n    <div class=\"mf\">\n      <button type=\"button\" class=\"btn pri\" id=\"dCopy\">Copy text</button>\n      <button type=\"button\" class=\"btn\" id=\"dMark\" hidden>Mark “Quotation requested”</button>\n      <span class=\"msg\">In the app this is a Print Format: Print → PDF, and an Email button.</span>\n      <span class=\"sp\"></span>\n      <button type=\"button\" class=\"btn\" id=\"dClose\">Close</button>\n    </div>\n  </div>\n</div>\n<div id=\"toast\" role=\"status\"></div>";
+const AMC_CSS = "/* The desk's own chrome is hidden only while this page is open (body.amc-active) and its markup exists. */\nbody.amc-active:has(.amc-app) .navbar,body.amc-active:has(.amc-app) .page-head,body.amc-active:has(.amc-app) .layout-side-section,\nbody.amc-active:has(.amc-app) .body-sidebar-container{display:none!important}\nbody.amc-active:has(.amc-app) .page-container,body.amc-active:has(.amc-app) .layout-main-section-wrapper,body.amc-active:has(.amc-app) .layout-main-section,\nbody.amc-active:has(.amc-app) .page-body,body.amc-active:has(.amc-app) .page-wrapper,body.amc-active:has(.amc-app) .layout-main,\nbody.amc-active:has(.amc-app) .page-content{margin:0!important;padding:0!important;max-width:none!important;width:100%!important}\n.amc-app .amc-state{padding:60px 24px;text-align:center;color:#8A93A3}\n.amc-app.amc-shell{position:fixed;inset:0;z-index:1000;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}\n.amc-app.amc-shell[hidden]{display:none!important}\nbody.amc-active:has(.amc-shell:not([hidden])){overflow:hidden}\n/* the desk's Bootstrap also styles .nav, .card, .modal and .btn: undo what this page does not want */\n.amc-app .nav{display:block;flex-wrap:nowrap;padding-left:0;margin-bottom:0}\n.amc-app .card{display:block;min-width:0;word-wrap:normal;position:static}\n.amc-app .modal{position:relative;top:auto;left:auto;z-index:auto;height:auto;overflow:visible;outline:0}\n.amc-app .btn{height:auto;white-space:nowrap;text-align:center;vertical-align:middle}\n.amc-app input[type=checkbox]{-webkit-appearance:auto;appearance:auto;background:none;border:0;box-shadow:none;width:18px;height:18px;min-height:0;padding:0;margin:0;accent-color:var(--brand);vertical-align:middle}\n.amc-app{\n  --bg:#F3F4F7;--panel:#FFFFFF;--ink:#1A2030;--ink2:#586273;--muted:#8A93A3;--line:#E7E9EE;--line2:#DCDFE6;--soft:#FAFAFC;--hover:rgba(92,77,230,.045);\n  --brand:#5C4DE6;--brand-deep:#4A3CD0;--brand-ink:#fff;--brand-soft:rgba(92,77,230,.10);--teal:#0E9C8B;--teal-soft:rgba(14,156,139,.12);\n  --nav:#FFFFFF;--nav-active:rgba(92,77,230,.10);\n  --ok:#15916A;--ok-soft:rgba(21,145,106,.10);--warn:#B0741A;--warn-soft:rgba(176,116,26,.11);--bad:#C8475E;--bad-soft:rgba(200,71,94,.09);\n  --shadow:0 6px 26px rgba(22,28,46,.07);--pop:0 10px 34px rgba(22,28,46,.10);--inset:inset 0 1px 0 rgba(255,255,255,.6);--glow:0 6px 18px rgba(109,94,246,.40);\n  --grad-line:linear-gradient(90deg,rgba(92,77,230,.6) 0%,rgba(79,159,216,.6) 55%,rgba(14,156,139,.6) 100%);\n  --ambient:radial-gradient(120% 64% at 50% -16%,rgba(92,77,230,.06),transparent 60%),radial-gradient(80% 50% at 88% 6%,rgba(14,156,139,.045),transparent 55%);\n  --font:'Geist','Geist Variable',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;\n  --spring:cubic-bezier(.22,1,.36,1);--ease:cubic-bezier(.4,0,.2,1);\n  --exp:#6B7280;--exp-soft:rgba(107,114,128,.13);\n  color-scheme:light;\n}\n@media (prefers-color-scheme:dark){html:not([data-theme=\"light\"]) .amc-app{\n    --bg:#0A0D13;--panel:#161A25;--ink:#E8EAF1;--ink2:#9AA3B7;--muted:#9AA3B7;--line:#232938;--line2:#2C3344;--soft:#141926;--hover:rgba(109,94,246,.06);\n    --brand:#6D5EF6;--brand-deep:#5B4DE0;--brand-soft:rgba(109,94,246,.14);--teal:#2DD4BF;--teal-soft:rgba(45,212,191,.14);--nav:#11151E;--nav-active:rgba(109,94,246,.14);\n    --ok:#34D39A;--ok-soft:rgba(52,211,154,.10);--warn:#E0A85C;--warn-soft:rgba(224,168,92,.11);--bad:#E8738A;--bad-soft:rgba(232,115,138,.10);\n    --shadow:0 18px 50px rgba(0,0,0,.42);--pop:0 14px 40px rgba(0,0,0,.40);--inset:inset 0 1px 0 rgba(255,255,255,.045);\n    --grad-line:linear-gradient(90deg,rgba(109,94,246,.6) 0%,rgba(79,159,216,.6) 55%,rgba(45,212,191,.6) 100%);\n    --ambient:radial-gradient(120% 70% at 50% -12%,rgba(109,94,246,.16),transparent 60%),radial-gradient(90% 60% at 88% 8%,rgba(45,212,191,.07),transparent 55%);\n    --exp:#9AA3B7;--exp-soft:rgba(154,163,183,.14);color-scheme:dark;\n  }\n}\nhtml[data-theme=\"dark\"] .amc-app{\n  --bg:#0A0D13;--panel:#161A25;--ink:#E8EAF1;--ink2:#9AA3B7;--muted:#9AA3B7;--line:#232938;--line2:#2C3344;--soft:#141926;--hover:rgba(109,94,246,.06);\n  --brand:#6D5EF6;--brand-deep:#5B4DE0;--brand-soft:rgba(109,94,246,.14);--teal:#2DD4BF;--teal-soft:rgba(45,212,191,.14);--nav:#11151E;--nav-active:rgba(109,94,246,.14);\n  --ok:#34D39A;--ok-soft:rgba(52,211,154,.10);--warn:#E0A85C;--warn-soft:rgba(224,168,92,.11);--bad:#E8738A;--bad-soft:rgba(232,115,138,.10);\n  --shadow:0 18px 50px rgba(0,0,0,.42);--pop:0 14px 40px rgba(0,0,0,.40);--inset:inset 0 1px 0 rgba(255,255,255,.045);\n  --grad-line:linear-gradient(90deg,rgba(109,94,246,.6) 0%,rgba(79,159,216,.6) 55%,rgba(45,212,191,.6) 100%);\n  --ambient:radial-gradient(120% 70% at 50% -12%,rgba(109,94,246,.16),transparent 60%),radial-gradient(90% 60% at 88% 8%,rgba(45,212,191,.07),transparent 55%);\n  --exp:#9AA3B7;--exp-soft:rgba(154,163,183,.14);color-scheme:dark;\n}\n.amc-app *{box-sizing:border-box}\n.amc-app [hidden]{display:none!important}\n.amc-app h1,.amc-app h2,.amc-app h3,.amc-app h4{margin:0;font-weight:600;letter-spacing:-.01em}\n.amc-app a{color:var(--brand)}\n.amc-app button{font:inherit;color:inherit}\n.amc-app :focus-visible{outline:2px solid var(--brand);outline-offset:2px}\n.amc-app ::selection{background:var(--brand-soft)}\n.amc-app ::-webkit-scrollbar{width:10px;height:10px}\n.amc-app ::-webkit-scrollbar-thumb{background:var(--line2);border-radius:10px;border:2px solid transparent;background-clip:content-box}\n.amc-app .app{min-height:100vh}\n.amc-app .side{position:fixed;inset:0 auto 0 0;width:248px;background:var(--nav);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:30;transition:transform .25s var(--spring)}\n.amc-app .brand{display:flex;align-items:center;gap:11px;padding:16px 16px 14px;border-bottom:1px solid var(--line)}\n.amc-app .logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(150deg,var(--brand),var(--brand-deep));box-shadow:var(--glow);display:grid;place-items:center;color:#fff;flex:none}\n.amc-app .logo svg{width:20px;height:20px}\n.amc-app .brand b{display:block;font-weight:600;letter-spacing:-.01em;font-size:15px;line-height:1.2}\n.amc-app .brand small{display:block;color:var(--muted);font-size:11.5px;margin-top:1px}\n.amc-app .nav{padding:10px 10px 20px;overflow-y:auto;flex:1}\n.amc-app .grp{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;padding:14px 10px 6px}\n.amc-app .nav a,.amc-app .nav .par{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;border-radius:12px;background:none;font-size:13.5px;font-weight:500;color:var(--ink2);text-decoration:none;text-align:left;cursor:pointer;transition:background .18s var(--ease),color .18s var(--ease),transform .25s var(--spring)}\n.amc-app .nav a:hover,.amc-app .nav .par:hover{background:var(--brand-soft);color:var(--ink)}\n.amc-app .nav a:hover{transform:translateX(3px)}\n.amc-app .nav a.on{background:var(--nav-active);color:var(--brand);font-weight:600}\n.amc-app .nav .par.on{color:var(--brand)}\n.amc-app .nav svg{width:17px;height:17px;flex:none}\n.amc-app .nav .par>svg:last-child{margin-left:auto;width:15px;height:15px;opacity:.6;transition:transform .2s var(--ease)}\n.amc-app .nav .par.open>svg:last-child{transform:rotate(180deg)}\n.amc-app .nav a.sub{padding-left:37px;position:relative}\n.amc-app .nav a.sub::before{content:\"\";position:absolute;left:19px;top:0;bottom:0;border-left:1px solid var(--line2)}\n.amc-app .nav a.sub.shut{display:none}\n.amc-app .nav .cnt{margin-left:auto;background:var(--bad);color:#fff;border-radius:999px;font-size:10.5px;font-weight:600;padding:1px 7px;font-family:var(--mono)}\n.amc-app .main{margin-left:248px;padding:20px 28px 80px;max-width:1500px}\n.amc-app .top{display:flex;align-items:center;gap:14px;margin-bottom:20px;flex-wrap:wrap}\n.amc-app .top h1{font-size:22px;font-weight:600;letter-spacing:-.025em}\n.amc-app .crumb{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}\n.amc-app .top-r{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}\n.amc-app .chip{display:inline-flex;align-items:center;gap:6px;background:var(--brand-soft);color:var(--brand);font-weight:500;font-size:12px;padding:5px 11px;border-radius:999px}\n.amc-app .burger{display:none;width:40px;height:40px;border-radius:12px;border:1px solid var(--line2);background:var(--panel);box-shadow:var(--inset);cursor:pointer;font-size:18px}\n.amc-app .scrim{display:none}\n.amc-app .who{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);font-weight:500;flex-wrap:wrap;min-width:0;max-width:100%}\n.amc-app .who select{min-height:36px;padding:6px 10px;font-size:13px;width:auto;max-width:min(260px,100%);text-overflow:ellipsis}\n.amc-app .top-r{min-width:0;max-width:100%}\n.amc-app .iconbtn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line2);background:var(--panel);box-shadow:var(--inset);cursor:pointer;display:grid;place-items:center;color:var(--ink2);transition:all .25s var(--spring)}\n.amc-app .iconbtn:hover{border-color:var(--brand);color:var(--brand)}\n.amc-app .iconbtn svg{width:17px;height:17px}\n.amc-app .banner{border:1px solid var(--line);border-left:3px solid var(--warn);background:var(--panel);border-radius:12px;padding:10px 14px;margin-bottom:16px;font-size:13px;color:var(--ink2);display:flex;gap:10px;align-items:center;flex-wrap:wrap}\n.amc-app .banner b{color:var(--ink)}\n.amc-app .banner .sp{flex:1}\n.amc-app .card{background:var(--grad-line) top/100% 2px no-repeat,var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow),var(--inset);padding:18px}\n.amc-app .card>h3{font-size:15px;margin-bottom:2px}\n.amc-app .card .sub{color:var(--muted);font-size:12.5px;margin-bottom:12px}\n.amc-app .stack{display:flex;flex-direction:column;gap:16px;min-width:0}\n.amc-app .grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}\n.amc-app .grid2>*{min-width:0}\n.amc-app .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}\n.amc-app .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}\n.amc-app .k5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:6px}\n.amc-app .lbl{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin:16px 0 8px}\n.amc-app .kpi{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow),var(--inset);padding:14px 16px;text-align:left;cursor:pointer;border-top:3px solid var(--line2);transition:transform .25s var(--spring),border-color .18s var(--ease);font:inherit;color:inherit}\n.amc-app .kpi:hover{transform:translateY(-2px);border-color:var(--brand)}\n.amc-app .kpi .l{font-weight:500;color:var(--ink2);font-size:13px}\n.amc-app .kpi .v{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:-.02em;color:var(--teal);font-size:30px;line-height:1.15;margin:2px 0}\n.amc-app .kpi .v small{font-family:var(--font);font-weight:500;font-size:12px;color:var(--muted);letter-spacing:0}\n.amc-app .kpi .s{font-size:12px;color:var(--muted);font-family:var(--mono)}\n.amc-app .kpi.ok{border-top-color:var(--ok)}\n.amc-app .kpi.ok .v{color:var(--ok)}\n.amc-app .kpi.warn{border-top-color:var(--warn)}\n.amc-app .kpi.warn .v{color:var(--warn)}\n.amc-app .kpi.bad{border-top-color:var(--bad)}\n.amc-app .kpi.bad .v{color:var(--bad)}\n.amc-app .kpi.info{border-top-color:var(--brand)}\n.amc-app .kpi.mute{border-top-color:var(--exp)}\n.amc-app .kpi.mute .v{color:var(--ink2)}\n.amc-app .shortcuts{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}\n.amc-app .btn{display:inline-flex;align-items:center;gap:7px;border-radius:999px;font-weight:500;min-height:40px;padding:8px 16px;border:1px solid var(--line2);background:var(--panel);box-shadow:var(--inset);color:var(--ink);cursor:pointer;transition:all .25s var(--spring);text-decoration:none;font-size:13.5px}\n.amc-app .btn svg{width:15px;height:15px}\n.amc-app .btn:hover:not(:disabled){transform:translateY(-1px);border-color:var(--brand);color:var(--brand)}\n.amc-app .btn.pri{background:linear-gradient(150deg,var(--brand),var(--brand-deep));border-color:transparent;color:#fff;box-shadow:var(--glow),inset 0 1px 0 rgba(255,255,255,.22)}\n.amc-app .btn.pri:hover:not(:disabled){color:#fff}\n.amc-app .btn.arm{background:var(--bad-soft);color:var(--bad);border-color:transparent}\n.amc-app .btn.dng{color:var(--bad)}\n.amc-app .btn.sm{min-height:32px;padding:4px 13px;font-size:12.5px}\n.amc-app .btn:disabled{opacity:.45;cursor:not-allowed}\n.amc-app .btn.link{border:0;background:none;box-shadow:none;padding:0;min-height:0;color:var(--brand);text-decoration:underline}\n.amc-app .seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--inset);padding:3px;gap:2px;flex-wrap:wrap}\n.amc-app .seg button{border:0;border-radius:10px;padding:6px 13px;background:none;color:var(--ink2);font-weight:500;font-size:13px;cursor:pointer;transition:all .25s var(--spring)}\n.amc-app .seg button[aria-pressed=\"true\"]{background:linear-gradient(150deg,var(--brand),var(--brand-deep));color:#fff;box-shadow:var(--glow)}\n.amc-app label{font-size:12px;font-weight:600;color:var(--muted)}\n.amc-app label .req{color:var(--bad)}\n.amc-app input,.amc-app select,.amc-app textarea{font:inherit;font-weight:450;color:var(--ink);background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:8px 11px;width:100%;box-shadow:var(--inset);min-height:38px;transition:border-color .25s var(--ease),box-shadow .25s var(--ease)}\n.amc-app textarea{min-height:70px;resize:vertical}\n.amc-app input:focus,.amc-app select:focus,.amc-app textarea:focus{outline:0;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}\n.amc-app input[readonly],.amc-app input:disabled,.amc-app select:disabled,.amc-app textarea:disabled{background:var(--bg);color:var(--ink2)}\n.amc-app input.calc,.amc-app .calcbox{background:var(--brand-soft);color:var(--brand);font-family:var(--mono);font-weight:600}\n.amc-app input[type=checkbox]{width:auto;min-height:0;box-shadow:none;accent-color:var(--brand)}\n.amc-app .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}\n.amc-app .toolbar input,.amc-app .toolbar select{width:auto;min-width:150px}\n.amc-app .toolbar input[type=\"checkbox\"]{width:16px;min-width:0;height:16px;margin:0;flex:none;accent-color:var(--brand);cursor:pointer}\n.amc-app .toolbar label{cursor:pointer;color:var(--ink2);font-size:13px;white-space:nowrap}\n.amc-app tr.gr{cursor:pointer}\n.amc-app tr.gr:hover{background:var(--hover)}\n.amc-app .cv{display:inline-block;width:14px;color:var(--muted);font-size:11px;cursor:pointer}\n.amc-app tr.gi>td{background:var(--soft);font-size:12.5px;padding-top:5px;padding-bottom:5px}\n.amc-app tr.gi>td:first-child{border-left:3px solid var(--line2)}\n.amc-app td.nag{font-variant-numeric:tabular-nums}\n.amc-app .toolbar .grow{flex:1;min-width:220px}\n.amc-app .toolbar .sp{flex:1}\n.amc-app .vh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}\n.amc-app .vh .sp{flex:1}\n.amc-app .dt{font-family:var(--mono);font-size:11px;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:2px 8px}\n.amc-app .b{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:500;line-height:1.2;padding:3px 9px;border-radius:999px;white-space:nowrap}\n.amc-app .b::before{content:\"\";width:5px;height:5px;border-radius:50%;background:currentColor;flex:none}\n.amc-app .b.ok{background:var(--ok-soft);color:var(--ok)}\n.amc-app .b.warn{background:var(--warn-soft);color:var(--warn)}\n.amc-app .b.bad{background:var(--bad-soft);color:var(--bad)}\n.amc-app .b.mute{background:rgba(138,147,163,.14);color:var(--ink2)}\n.amc-app .b.exp{background:var(--exp-soft);color:var(--exp)}\n.amc-app .b.info{background:var(--brand-soft);color:var(--brand)}\n.amc-app .tw{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow-x:auto}\n.amc-app .card .tw{border:0;border-radius:0;margin:0 -18px -18px;background:none}\n.amc-app table{border-collapse:collapse;width:100%;font-size:13.5px}\n.amc-app th,.amc-app td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}\n.amc-app th{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--muted);background:var(--soft);white-space:nowrap;text-transform:uppercase}\n.amc-app th[data-sort]{cursor:pointer;user-select:none}\n.amc-app th[data-sort]:hover{color:var(--brand)}\n.amc-app th.r,.amc-app td.r{text-align:right}\n.amc-app tbody tr:last-child td{border-bottom:0}\n.amc-app tbody tr[data-open]{cursor:pointer}\n.amc-app tbody tr:hover td{background:var(--hover)}\n.amc-app td.n,.amc-app .mono{font-family:var(--mono);font-size:12.5px;font-variant-numeric:tabular-nums}\n.amc-app td.n{white-space:nowrap}\n.amc-app .small{color:var(--muted);font-size:12px}\n.amc-app .nowrap{white-space:nowrap}\n.amc-app tr.row-bad td:first-child{box-shadow:inset 3px 0 0 var(--bad)}\n.amc-app tr.row-warn td:first-child{box-shadow:inset 3px 0 0 var(--warn)}\n.amc-app tr.row-ok td:first-child{box-shadow:inset 3px 0 0 var(--ok)}\n.amc-app .empty{color:var(--muted);font-size:13px;padding:14px 4px}\n.amc-app .att{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}\n.amc-app .att li{display:grid;grid-template-columns:4px 1fr auto;gap:12px;align-items:center;padding:9px 12px 9px 0;border:1px solid var(--line);border-radius:12px;cursor:pointer;background:var(--panel);overflow:hidden;transition:border-color .18s var(--ease),transform .25s var(--spring)}\n.amc-app .att li:hover{border-color:var(--brand);transform:translateX(2px)}\n.amc-app .att .bar{align-self:stretch}\n.amc-app .att .t{font-weight:500}\n.amc-app .att .m{color:var(--muted);font-size:12.5px}\n.amc-app .att .d{font-family:var(--mono);font-weight:600;font-size:15px;text-align:right;white-space:nowrap}\n.amc-app .att .d small{display:block;font:11px var(--font);color:var(--muted)}\n.amc-app .chart text{fill:var(--muted);font:11px var(--font)}\n.amc-app .chart .v{fill:var(--ink2);font:600 11px var(--mono)}\n.amc-app .chart .lb{fill:var(--ink);font:500 12px var(--font)}\n.amc-app .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}\n.amc-app .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}\n.amc-app .tl{overflow-x:auto}\n.amc-app .tl svg{display:block;min-width:720px;width:100%}\n.amc-app .tl text{fill:var(--muted);font:11.5px var(--font)}\n.amc-app .tl .lb{fill:var(--ink);font-weight:500}\n.amc-app .back{display:inline-flex;gap:6px;align-items:center;margin-bottom:10px;text-decoration:none;font-size:13px;font-weight:500}\n.amc-app .ahead{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:16px}\n.amc-app .ahead h2{font-size:26px;letter-spacing:-.025em}\n.amc-app .ahead .meta{color:var(--ink2);font-size:13px;margin-top:3px}\n.amc-app .ahead .btns{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}\n.amc-app dl.kv{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0;font-size:13px}\n.amc-app dl.kv dt{color:var(--muted)}\n.amc-app dl.kv dd{margin:0;font-family:var(--mono);font-weight:500;color:var(--teal);overflow-wrap:anywhere;font-size:12.5px}\n.amc-app dl.kv dd.t{font-family:var(--font);color:var(--ink)}\n.amc-app .big{font-family:var(--mono);font-size:22px;font-weight:600;line-height:1.2;margin:4px 0 8px;letter-spacing:-.02em}\n.amc-app .conn{display:flex;gap:10px;flex-wrap:wrap}\n.amc-app .conn .c{flex:1;min-width:160px;display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;background:var(--panel);transition:border-color .18s var(--ease)}\n.amc-app .conn .c:hover{border-color:var(--brand)}\n.amc-app .conn .c b{font-family:var(--mono);color:var(--teal)}\n.amc-app .conn .c .plus{color:var(--brand);font-weight:600;margin-left:10px}\n.amc-app .hist{list-style:none;margin:0;padding:0 0 0 20px;border-left:2px solid var(--line2);display:flex;flex-direction:column;gap:14px;margin-left:6px}\n.amc-app .hist li{position:relative}\n.amc-app .hist li::before{content:\"\";position:absolute;left:-27px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--panel);border:2px solid var(--dot,var(--brand))}\n.amc-app .hist li.future{opacity:.72}\n.amc-app .hist li.future::before{border-style:dashed}\n.amc-app .hist li[data-open]{cursor:pointer}\n.amc-app .hist li[data-open]:hover .ht{color:var(--brand)}\n.amc-app .hist .hd{font-family:var(--mono);font-size:11.5px;color:var(--muted)}\n.amc-app .hist .ht{font-weight:500}\n.amc-app .hist .hs{font-size:12.5px;color:var(--muted)}\n.amc-app .hist li.todaymark{font-size:11.5px;font-weight:700;color:var(--brand);letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:8px}\n.amc-app .hist li.todaymark::before{left:-31px;top:50%;width:20px;height:2px;border:0;border-radius:0;background:var(--brand);transform:translateY(-50%)}\n.amc-app .hist li.todaymark::after{content:\"\";flex:1;height:1px;background:linear-gradient(90deg,var(--brand),transparent)}\n.amc-app .cost{display:flex;flex-direction:column;gap:6px;font-size:13px}\n.amc-app .cost .r{display:flex;justify-content:space-between;gap:12px}\n.amc-app .cost .r span:last-child{font-family:var(--mono);color:var(--teal);font-weight:500}\n.amc-app .cost .tot{border-top:1px solid var(--line);padding-top:8px;margin-top:2px;font-weight:600}\n.amc-app .mbg{position:fixed;inset:0;background:rgba(10,13,19,.46);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);z-index:60;display:none;align-items:flex-start;justify-content:center;padding:4vh 14px;overflow-y:auto}\n.amc-app .mbg.on{display:flex}\n.amc-app .modal{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--pop),var(--inset);width:min(980px,100%);display:flex;flex-direction:column;max-height:92vh}\n.amc-app .mh{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}\n.amc-app .mh h2{flex:1;font-size:18px}\n.amc-app .mb{padding:16px 20px;overflow-y:auto;flex:1}\n.amc-app .mf{padding:12px 20px;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}\n.amc-app .mf .sp{flex:1}\n.amc-app .msg{font-size:13px;color:var(--ink2)}\n.amc-app .msg.err{color:var(--bad);font-weight:500}\n.amc-app .fs{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;background:var(--soft)}\n.amc-app .fs h4{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin:0 0 10px;font-weight:600}\n.amc-app .fg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px}\n.amc-app .f{display:flex;flex-direction:column;gap:4px;min-width:0}\n.amc-app .f.s2{grid-column:span 2}\n.amc-app .f.s4{grid-column:1/-1}\n.amc-app .ro{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--teal);padding:8px 11px;background:var(--bg);border:1px dashed var(--line2);border-radius:12px;min-height:38px;display:flex;align-items:center}\n.amc-app .ct{width:100%}\n.amc-app .ct th,.amc-app .ct td{padding:7px 8px}\n.amc-app .ct select{min-height:34px}\n.amc-app .attach{display:flex;gap:8px;flex-wrap:wrap;align-items:center}\n.amc-app .attach .file{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line2);border-radius:999px;padding:3px 10px;font-size:12px;background:var(--panel)}\n.amc-app .attach .file button{border:0;background:none;cursor:pointer;color:var(--muted);padding:0}\n.amc-app .chg{font-size:12.5px;display:flex;flex-direction:column;gap:6px}\n.amc-app .chg div{display:flex;gap:8px;flex-wrap:wrap}\n.amc-app .chg .w{color:var(--muted);font-family:var(--mono);font-size:11.5px}\n.amc-app .chg del{color:var(--bad)}\n.amc-app .chg ins{color:var(--ok);text-decoration:none}\n.amc-app .mail{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}\n.amc-app .mail .mh2{padding:10px 14px;background:var(--soft);border-bottom:1px solid var(--line);font-size:12.5px;color:var(--ink2)}\n.amc-app .mail .mb2{padding:14px;font-size:13.5px}\n.amc-app .mail ul{margin:6px 0 12px;padding-left:18px}\n.amc-app .note-list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}\n.amc-app .note-list li{color:var(--ink2)}\n.amc-app .note-list b{color:var(--ink)}\n.amc-app code{font-family:var(--mono);font-size:12px;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 6px}\n.amc-app .tick{color:var(--ok);font-weight:700}\n.amc-app .dash{color:var(--muted)}\n.amc-app .matrix td,.amc-app .matrix th{text-align:center}\n.amc-app .matrix td:first-child,.amc-app .matrix th:first-child{text-align:left}\n.amc-app select{cursor:pointer}\n.amc-app .ss{position:fixed;z-index:200;display:flex;flex-direction:column;min-width:200px;max-width:min(92vw,440px);background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--pop);overflow:hidden}\n.amc-app .ss-q{border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;min-height:40px;padding:8px 12px;font:inherit;font-size:13.5px;background:var(--panel);color:var(--ink);width:100%}\n.amc-app .ss-q:focus{outline:0;border-color:var(--line);box-shadow:none}\n.amc-app .ss-list{overflow-y:auto;max-height:268px;padding:6px}\n.amc-app .ss-o{padding:8px 10px;border-radius:10px;font-size:13.5px;color:var(--ink);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.amc-app .ss-o b{color:var(--brand);font-weight:600}\n.amc-app .ss-o.on{background:var(--hover)}\n.amc-app .ss-o.cur{background:var(--brand-soft);color:var(--brand);font-weight:500}\n.amc-app .ss-o.none{color:var(--muted);font-style:italic}\n.amc-app .ss-none{padding:14px 10px;font-size:13px;color:var(--muted);text-align:center}\n.amc-app .lk{display:flex;gap:6px;align-items:center}\n.amc-app .lk.ctpick{position:relative}\n.amc-app .lk.ctpick input{flex:1;min-width:0}\n.amc-app .ctcb>div{white-space:normal}\n.amc-app .ctcb .small{color:var(--muted)}\n.amc-app .lk select{flex:1;min-width:0}\n.amc-app .lkopen{flex:none;width:36px;height:36px;border-radius:10px;border:1px solid var(--line2);background:var(--panel);color:var(--brand);cursor:pointer;display:grid;place-items:center;transition:border-color .18s var(--ease)}\n.amc-app .lkopen:hover{border-color:var(--brand)}\n.amc-app .lkopen svg{width:15px;height:15px}\n.amc-app .erp-link{color:var(--brand);text-decoration:none;font-weight:inherit}\n.amc-app .erp-link:hover{text-decoration:underline}\n.amc-app .ro a{color:var(--brand);font-weight:600}\n.amc-app .attn{border:1px solid var(--bad);box-shadow:inset 4px 0 0 var(--bad),var(--shadow);background:var(--panel);border-radius:16px;padding:14px 16px 14px 20px;margin-bottom:16px}\n.amc-app .attn.warn{border-color:var(--warn);box-shadow:inset 4px 0 0 var(--warn),var(--shadow)}\n.amc-app .attn h3{display:flex;align-items:center;gap:8px;font-size:15px;flex-wrap:wrap}\n.amc-app .attn h3 svg{width:17px;height:17px;color:var(--bad)}\n.amc-app .attn.warn h3 svg{color:var(--warn)}\n.amc-app .attn ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}\n.amc-app .attn li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:9px 12px;cursor:pointer;transition:border-color .18s var(--ease)}\n.amc-app .attn li:hover{border-color:var(--brand)}\n.amc-app .attn .dn{font-family:var(--mono);font-weight:700;font-size:14px;text-align:right;white-space:nowrap}\n.amc-app .bellwrap{position:relative}\n.amc-app .bell .bdg{position:absolute;top:-5px;right:-5px;background:var(--bad);color:#fff;border-radius:999px;font-size:10px;font-weight:700;padding:1px 6px;font-family:var(--mono);line-height:1.4}\n.amc-app .bellpanel{position:absolute;right:0;top:46px;width:min(380px,calc(100vw - 32px));max-height:70vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--pop);z-index:40;padding:8px}\n.amc-app .bellpanel .it{display:grid;grid-template-columns:4px minmax(0,1fr) auto;gap:10px;padding:8px 10px 8px 0;border-radius:10px;cursor:pointer;align-items:center}\n.amc-app .bellpanel .it:hover{background:var(--hover)}\n.amc-app .cb{position:relative}\n.amc-app .cbp{position:absolute;left:0;right:0;top:calc(100% + 4px);max-height:252px;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--pop);z-index:60;padding:6px}\n.amc-app .cbp div{padding:7px 10px;border-radius:8px;cursor:pointer;font-size:13px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.amc-app .cbp div.on,.amc-app .cbp div:hover{background:var(--hover)}\n.amc-app .cbp .none{color:var(--muted);cursor:default;background:none}\n.amc-app .docs{display:flex;gap:4px;flex-wrap:wrap;max-width:260px}\n.amc-app .docs a,.amc-app .docs span{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;padding:2px 8px;border:1px solid var(--line2);border-radius:999px;color:var(--ink2);background:var(--panel);text-decoration:none;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.amc-app .docs a:hover{border-color:var(--brand);color:var(--brand)}\n.amc-app .attach .file a{color:inherit}\n.amc-app #dbg{z-index:70}\n.amc-app #dbg .modal{width:min(820px,100%)}\n.amc-app .paper{background:#fff;color:#1b1d24;border:1px solid var(--line2);border-radius:10px;padding:30px 34px;font:13.5px/1.6 var(--font)}\n.amc-app .paper .lh{font-weight:600;font-size:15px;border-bottom:2px solid #5C4DE6;padding-bottom:8px;margin-bottom:14px}\n.amc-app .paper h2{font-size:20px;margin:0 0 2px;color:#1b1d24}\n.amc-app .paper h3{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#4A3CD0;margin:16px 0 4px}\n.amc-app .paper .pm{color:#5b6070;font-size:12.5px;margin:0 0 10px}\n.amc-app .paper p{margin:8px 0;color:#1b1d24}\n.amc-app .paper table{width:100%;border-collapse:collapse;margin:6px 0 10px;font-size:13px}\n.amc-app .paper th,.amc-app .paper td{border:1px solid #d5d8e0;padding:6px 9px;text-align:left;background:#fff;color:#1b1d24;vertical-align:top}\n.amc-app .paper th{background:#f1f2f7;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#4a4f5c}\n.amc-app .paper td.k{width:32%;color:#4a4f5c;background:#fafbfc}\n.amc-app .paper .sig{display:flex;gap:40px;margin-top:38px}\n.amc-app .paper .sig div{flex:1;border-top:1px solid #1b1d24;padding-top:5px;font-size:12px;color:#4a4f5c}\n@media (max-width:560px){.amc-app .paper{padding:18px 16px}\n.amc-app .paper .sig{gap:16px}\n}\n.amc-app #toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:#1A2030;color:#fff;border-radius:12px;padding:10px 18px;font-weight:500;font-size:13.5px;opacity:0;pointer-events:none;transition:all .3s var(--spring);z-index:90;max-width:90vw}\n.amc-app #toast.on{opacity:1;transform:translate(-50%,0)}\n.amc-app #toast.bad{background:#C8475E}\n@media (max-width:1100px){.amc-app .k5{grid-template-columns:repeat(3,minmax(0,1fr))}\n.amc-app .grid2,.amc-app .grid3{grid-template-columns:1fr}\n.amc-app .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}\n.amc-app .fg{grid-template-columns:repeat(2,minmax(0,1fr))}\n.amc-app .f.s2{grid-column:1/-1}\n}\n@media (max-width:900px){.amc-app .side{transform:translateX(-100%)}\n.amc-app .side.open{transform:none;box-shadow:var(--pop)}\n.amc-app .scrim.show{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:25}\n.amc-app .main{margin-left:0;padding:16px max(16px,env(safe-area-inset-right,0px)) 70px max(16px,env(safe-area-inset-left,0px))}\n.amc-app .burger{display:block}\n.amc-app .chip{display:none}\n}\n@media (max-width:560px){.amc-app .k5{grid-template-columns:repeat(2,minmax(0,1fr))}\n.amc-app .grid4{grid-template-columns:1fr}\n.amc-app .fg{grid-template-columns:1fr}\n.amc-app .top h1{font-size:19px}\n}\n@media (prefers-reduced-motion:reduce){.amc-app *,.amc-app *::before{transition:none!important;animation:none!important}\n}\n@media print{.amc-app .side,.amc-app .top-r,.amc-app .burger,.amc-app .btn,.amc-app .toolbar{display:none!important}\n.amc-app .main{margin:0}\n}\n";
+const AMC_HTML = "<div class=\"app\" id=\"app\">\n  <aside class=\"side\" id=\"side\">\n    <div class=\"brand\">\n      <div class=\"logo\" id=\"logo\"></div>\n      <div><b>AMC Tracker</b><small>Assets · Contracts · Visits</small></div>\n    </div>\n    <nav class=\"nav\" id=\"nav\" aria-label=\"Main\"></nav>\n  </aside>\n  <div class=\"scrim\" id=\"scrim\"></div>\n  <main class=\"main\">\n    <header class=\"top\">\n      <button class=\"burger\" id=\"burger\" aria-label=\"Menu\">☰</button>\n      <div><div class=\"crumb\" id=\"crumb\"></div><h1 id=\"title\"></h1></div>\n      <div class=\"top-r\">\n        <div class=\"bellwrap\"><button class=\"iconbtn bell\" id=\"bellBtn\" type=\"button\" aria-label=\"Notifications\"></button><div class=\"bellpanel\" id=\"bellPanel\" hidden></div></div>\n        <span class=\"chip\" id=\"chip\">Prototype</span>\n        <div class=\"who\"><label for=\"roleSel\" style=\"margin:0\">View as</label>\n          <select id=\"roleSel\" autocomplete=\"off\" aria-label=\"View as role\">\n            <option value=\"AMC Manager\">AMC Manager</option>\n            <option value=\"Maintenance User\">Maintenance User</option>\n            <option value=\"Campus Viewer\">Campus Viewer</option>\n          </select>\n          <select id=\"campSel\" autocomplete=\"off\" aria-label=\"Campus for Campus Viewer\" hidden></select>\n        </div>\n        <button class=\"iconbtn\" id=\"themeBtn\" aria-label=\"Toggle light / dark\"></button>\n      </div>\n    </header>\n    <div id=\"banner\"></div>\n    <div id=\"page\"></div>\n  </main>\n</div>\n<div class=\"mbg\" id=\"mbg\" aria-hidden=\"true\">\n  <div class=\"modal\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"mTitle\">\n    <div class=\"mh\"><h2 id=\"mTitle\">Form</h2><span id=\"mBadge\"></span><button class=\"iconbtn\" id=\"mX\" aria-label=\"Close\" type=\"button\"></button></div>\n    <form class=\"mb\" id=\"mForm\" novalidate></form>\n    <div class=\"mf\" id=\"mFoot\">\n      <button type=\"button\" class=\"btn pri\" id=\"mSave\">Save</button>\n      <span id=\"mExtra\" style=\"display:contents\"></span>\n      <span class=\"msg\" id=\"mMsg\" role=\"status\"></span>\n      <span class=\"sp\"></span>\n      <button type=\"button\" class=\"btn dng\" id=\"mDel\" hidden>Delete</button>\n    </div>\n  </div>\n</div>\n<div class=\"mbg\" id=\"dbg\" aria-hidden=\"true\">\n  <div class=\"modal\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"dTitle\">\n    <div class=\"mh\"><h2 id=\"dTitle\">Document</h2><button class=\"iconbtn\" id=\"dX\" aria-label=\"Close\" type=\"button\"></button></div>\n    <div class=\"mb\" id=\"dBody\"></div>\n    <div class=\"mf\">\n      <button type=\"button\" class=\"btn pri\" id=\"dPrint\" title=\"Print\" aria-label=\"Print\"></button>\n      <button type=\"button\" class=\"btn\" id=\"dMark\" hidden>Mark “Quotation requested”</button>\n      <span class=\"msg\" id=\"dMsg\"></span>\n      <span class=\"sp\"></span>\n      <button type=\"button\" class=\"btn\" id=\"dClose\">Close</button>\n    </div>\n  </div>\n</div>\n<div id=\"toast\" role=\"status\"></div>";
 
 function amcApp(R, BOOT, API) {
 "use strict";
@@ -15,9 +15,14 @@ const CFG = { proto: false };
 const $=s=>R.querySelector(s), $$=s=>[...R.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const inr=n=>"₹"+Math.round(+n||0).toLocaleString("en-IN");
+/* form ke rupaye wale khaane: comma hata kar padho, comma laga kar dikhao */
+const unMoney=v=>String(v==null?"":v).replace(/,/g,"").trim();
+const fmtMoney=v=>{const t=unMoney(v);if(t==="")return "";const n=Number(t);
+  return isFinite(n)?n.toLocaleString("en-IN",{maximumFractionDigits:2}):String(v)};
 const parseD=s=>{if(!s||typeof s!=="string")return null;const [y,m,d]=s.split("-").map(Number);return y?new Date(y,m-1,d):null};
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-const fmtD=s=>{const d=parseD(s);return d?d.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}):"–"};
+const p2=n=>String(n).padStart(2,"0");
+const fmtD=s=>{const d=parseD(s);return d?`${p2(d.getDate())}/${p2(d.getMonth()+1)}/${d.getFullYear()}`:"–"};
 const TODAY=(()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())})();
 const TODAY_S=iso(TODAY);
 const daysTo=s=>{const d=parseD(s);return d?Math.round((d-TODAY)/864e5):null};
@@ -49,11 +54,6 @@ const PAY_TERMS=["100% advance","Half yearly","Quarterly","Monthly","On completi
 /* ============ link targets (mock of ERPNext / site records; real ones are confirmed in Step 0) ============ */
 let COMPANIES=["GHREMF Society Pune","GH Raisoni College Of Engineering And Management Nagpur"];
 let SUPPLIERS=["KONE Elevator India Pvt Ltd","Enviro India","GMMCO Limited","Delta Power Solutions","Hikvision India Pvt Ltd","Cummins India Ltd"];
-let WOS=[
- {name:"WO-GHREMFP-2026-0001-1",party:"KONE Elevator India Pvt Ltd",employer:"GHREMF Society Pune",scope:"Comprehensive AMC, lift D Building",start:"2026-01-01",end:"2026-12-31",excl:40077,status:"Active"},
- {name:"WO-GHREMFP-2026-0002-1",party:"Enviro India",employer:"GHREMF Society Pune",scope:"AMC, RO plants 500 and 1000 LPH",start:"2026-04-01",end:"2027-03-31",excl:80000,status:"Active"},
- {name:"WO-GHRCEMN-2026-0001",party:"GMMCO Limited",employer:"GH Raisoni College Of Engineering And Management Nagpur",scope:"AMC, DG set 200 KVA",start:"2026-05-03",end:"2027-05-02",excl:31250,status:"Active"}
-];
 let POS=[
  {name:"PO-2025-00418",supplier:"Hikvision India Pvt Ltd",date:iso(addDays(TODAY,-325)),total:186500},
  {name:"PO-2024-00231",supplier:"KONE Elevator India Pvt Ltd",date:"2024-02-14",total:1850000}
@@ -62,15 +62,15 @@ let PIS=[
  {name:"PINV-2025-00877",supplier:"Hikvision India Pvt Ltd",date:iso(addDays(TODAY,-318)),total:186500},
  {name:"PINV-2024-00310",supplier:"KONE Elevator India Pvt Ltd",date:"2024-03-20",total:1850000}
 ];
-let ERP_ASSETS=["AST-2024-00001","AST-2025-00007","AST-2025-00019"];
 
 /* ============ database (localStorage demo; in Frappe these are the 3 DocTypes) ============ */
 const LS="amc_proto_v2";
 let DB=null;
 
 const blankVendor=()=>({id:"",vendor_type:"Company",vendor_name:"",first_name:"",last_name:"",email_id:"",mobile_no:"",address_line_1:"",address_line_2:"",city:"",state:"",zip_code:"",country:"India",notes:""});
-const blankAsset=()=>({id:"",asset_name:"",asset_type:"",asset_type_other:"",capacity:"",make:"",model:"",serial_no:"",campus:"",site_building:"",exact_location:"",asset_status:"In use",supplier:"",purchase_order:"",purchase_order_no:"",purchase_invoice:"",purchase_invoice_no:"",purchase_date:"",installation_date:"",purchase_cost:null,expected_life_years:null,erpnext_asset:"",warranty_start:"",warranty_end:"",warranty_provider:"",warranty_terms:"",attachments:[],changes:[]});
-const blankContract=()=>({id:"",docstatus:0,work_order:"",work_order_no:"",vendor:"",vendor_contact:"",vendor_phone:"",vendor_email:"",quotation_ref:"",wo_date:"",contract_type:"",assets:[],start_date:"",end_date:"",remind_before_days:60,value_excl_gst:null,gst_percent:18,payment_terms:"",yearly_escalation_percent:null,visit_frequency:"",visits_per_year:null,extra_visit_charge:null,breakdown_response:"",scope:"",exclusions:"",notes:"",documents:[],renewal_status:"Not started",previous_contract:"",next_contract:""});
+const blankAsset=()=>({id:"",asset_name:"",asset_type:"",asset_type_other:"",capacity:"",make:"",model:"",serial_no:"",campus:"",site_building:"",exact_location:"",asset_status:"In use",supplier:"",purchase_order_no:"",purchase_invoice_no:"",purchase_date:"",installation_date:"",purchase_cost:null,expected_life_years:null,warranty_start:"",warranty_end:"",warranty_provider:"",warranty_terms:"",remarks:"",attachments:[],changes:[]});
+const blankContract=()=>({id:"",docstatus:0,work_order_no:"",vendor:"",vendor_contact:"",vendor_phone:"",vendor_email:"",quotation_ref:"",wo_date:"",contract_type:"",assets:[],start_date:"",end_date:"",remind_before_days:60,value_excl_gst:null,gst_percent:18,payment_terms:"",yearly_escalation_percent:null,visit_frequency:"",visits_per_year:null,extra_visit_charge:null,breakdown_response:"",scope:"",exclusions:"",notes:"",documents:[],renewal_status:"Not started",previous_contract:"",next_contract:""});
+const blankAssetType=()=>({id:"",type_name:"",id_prefix:"",disabled:0,description:""});
 const blankVisit=()=>({id:"",asset:"",amc_contract:"",visit_type:"Preventive",visit_type_other:"",status:"Planned",planned_date:"",done_date:"",engineer:"",hours_on_site:null,work_done:"",parts_replaced:"",readings_remarks:"",next_action:"",extra_charge:null,service_report:""});
 
 
@@ -91,10 +91,25 @@ function warrantyStatus(a){
 const isOverdue=v=>v.status==="Planned"&&!!v.planned_date&&v.planned_date<TODAY_S;
 const submitted=()=>DB.contracts.filter(c=>c.docstatus===1);
 const contractsFor=id=>submitted().filter(c=>(c.assets||[]).some(r=>r.asset===id));
-const assetById=id=>DB.assets.find(a=>a.id===id);
+let _aix=null,_aixFor=null,_asx=null;
+function assetIdx(){if(_aixFor!==DB.assets){_aix=new Map(DB.assets.map(a=>[a.id,a]));_asx=DB.assets.map(a=>[a,[a.id,a.asset_name,a.serial_no,a.campus,a.site_building,a.exact_location,a.make,a.model].filter(Boolean).join(" ").toLowerCase()]);_aixFor=DB.assets}return _aix}
+const assetById=id=>assetIdx().get(id);
+function assetSearch(q,lim){assetIdx();const t=(q||"").trim().toLowerCase(),out=[];
+  for(const pair of _asx){if(t&&!pair[1].includes(t))continue;out.push(pair[0]);if(out.length>=(lim||50))break}
+  return out}
 const contractById=id=>DB.contracts.find(c=>c.id===id);
 const visitsFor=id=>DB.visits.filter(v=>v.asset===id);
+/* ERP Purchase Orders (repair / service) that tag this asset, newest first. When a PO tags N assets, each asset's share is total / N */
+const workFor=id=>WORK.filter(w=>w.asset===id).sort((x,y)=>(y.date||"").localeCompare(x.date||"")||String(y.po).localeCompare(String(x.po)));
+const workUnits=w=>Math.max(1,+w.n_assets||1);
+const workShare=w=>r2((+w.po_total||0)/workUnits(w));
+const workInvShare=w=>r2((+w.invoiced||0)/workUnits(w));
+const workState=w=>(+w.per_billed||0)>=99.99?"Invoiced":(+w.per_billed||0)>0?"Part invoiced":"Invoice pending";
+const workPill=w=>{const s=workState(w);return pill(s==="Invoiced"?"ok":s==="Part invoiced"?"warn":"info",s)};
 const total_incl=c=>r2((+c.value_excl_gst||0)*(1+(+c.gst_percent||0)/100));
+/* ek contract kai asset par ho to ek unit ka hissa */
+const unitCount=c=>Math.max(1,(c.assets||[]).length);
+const perUnit=c=>r2((+c.total_incl_gst||0)/unitCount(c));
 
 function assetAmcState(a){
   const list=contractsFor(a.id).slice().sort((x,y)=>(parseD(y.end_date)||0)-(parseD(x.end_date)||0));
@@ -167,6 +182,7 @@ const IC={
  open:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>',
  bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>',
  clip:'<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 11-9 9a5 5 0 0 1-7-7l9-9a3.5 3.5 0 0 1 5 5l-9 9a2 2 0 0 1-3-3l8-8"/></svg>',
+ print:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg>',
  csv:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg>'
 };
 
@@ -187,6 +203,9 @@ const warPill=a=>{
 const VISIT_STATUS_SHOWN={Planned:"Upcoming"};
 const visitStatusText=s=>VISIT_STATUS_SHOWN[s]||s||"";
 
+const AP_CLS={"Approved":"ok","Rejected":"bad"};
+const apPill=v=>{const st=v.approval_status||"Pending approval";return pill(AP_CLS[st]||"warn",st)};
+const needsApproval=v=>(v.approval_status||"Pending approval")==="Pending approval";
 const visitPill=v=>{
   if(v.status==="Done")return pill("ok","Done");
   if(v.status==="Missed")return pill("bad","Missed");
@@ -198,18 +217,24 @@ const bandOf=d=>d==null?"":d<0||d<=30?"bad":d<=90?"warn":"ok";   // report row c
 
 
 /* ============ app back end: every change goes to amc_tracker.api and the answer carries fresh data ============ */
-const KINDS={asset:"AMC Asset",contract:"AMC Contract",visit:"AMC Visit",vendor:"AMC Vendor"};
+const KINDS={asset:"AMC Asset",contract:"AMC Contract",visit:"AMC Visit",vendor:"AMC Vendor",assettype:"AMC Asset Type"};
 let VENDORS=[];
+let CAN_APPROVE=false;   // Admin Office AO (ya System Manager)
+let ATYPES=[];           // AMC Asset Type master ki rows
+let WORK=[];             // ERP Purchase Orders that tag an asset (asset page "Work done")
+const assetTypeById=id=>ATYPES.find(t=>t.id===id||t.name===id);
 function applyBoot(b){
   DB={assets:b.assets||[],contracts:b.contracts||[],visits:b.visits||[],vendors:b.vendors||[]};
   const m=b.masters||{};
-  COMPANIES=m.companies||[];SUPPLIERS=m.suppliers||[];VENDORS=m.vendors||[];WOS=m.work_orders||[];
+  COMPANIES=m.companies||[];SUPPLIERS=m.suppliers||[];VENDORS=m.vendors||[];
   POS=(m.purchase_orders||[]).map(n=>({name:n}));PIS=(m.purchase_invoices||[]).map(n=>({name:n}));
-  ERP_ASSETS=m.erp_assets||[];
-  if(m.asset_types&&m.asset_types.length)ASSET_TYPES=m.asset_types;
+  if(m.asset_types&&m.asset_types.length&&!(m.asset_types.length===1&&m.asset_types[0]==="AMC Asset Type"))ASSET_TYPES=m.asset_types;
   Object.assign(PREFIX,b.series||{});
   PERMS=b.perms||{};
-  if(b.after_submit&&b.after_submit.length)AFTER_SUBMIT=b.after_submit;
+  AFTER_SUBMIT=b.after_submit||[];
+  CAN_APPROVE=!!b.can_approve;
+  ATYPES=b.asset_types||(b.masters||{}).asset_type_rows||[];
+  WORK=b.work||[];
 }
 const BE={
   async _call(method,args){
@@ -235,6 +260,10 @@ const BE={
   async generateSchedule(name){const r=await BE._call("generate_schedule",{name});return {created:r.created,skipped:r.skipped}},
   async createRenewal(name){const r=await BE._call("create_renewal",{name});return r.name},
   async submitContract(name){await BE._call("submit_contract",{name})},
+  async cancelContract(name){await BE._call("cancel_contract",{name})},
+  async submitRecord(kind,name){await BE._call("submit_record",{kind,name})},
+  async cancelRecord(kind,name){await BE._call("cancel_record",{kind,name})},
+  async setVisitApproval(name,status,remarks){await BE._call("set_visit_approval",{name,status,remarks:remarks||""})},
   async setRenewalStatus(name,status){await BE._call("set_renewal_status",{name,status})},
   async exportXlsx(title,data){
     const b64=await API.xlsx({title,rows:JSON.stringify(data)});
@@ -258,20 +287,23 @@ const BE={
 
 /* ============ state + routing ============ */
 const ST={
-  f:{assets:{q:"",type:"",campus:"",s:""},contracts:{q:"",campus:"",s:""},visits:{seg:"overdue",asset:"",campus:""},vendors:{q:"",type:""}},
+  f:{assets:{q:"",type:"",campus:"",s:"",grp:true},contracts:{q:"",campus:"",s:"",grp:true},visits:{seg:"overdue",asset:"",campus:""},vendors:{q:"",type:""}},
   sort:{assets:{k:"id",d:1},contracts:{k:"days_left",d:1},vendors:{k:"vendor_name",d:1}},
-  pg:{assets:{n:1,size:25},contracts:{n:1,size:25},visits:{n:1,size:25},vendors:{n:1,size:25}},
+  pg:{assets:{n:1,size:25},contracts:{n:1,size:25},visits:{n:1,size:25},vendors:{n:1,size:25},assettypes:{n:1,size:25},coverage:{n:1,size:25},renewals:{n:1,size:25},vsched:{n:1,size:25}},
   rep:{coverage:{campus:"",type:""},renewals:{campus:"",type:"",days:90,expired:false},vsched:{campus:"",type:"",days:30}},
   
-  open:{reports:false}
+  open:{reports:false},
+  gopen:{},         // kaun se group khule hue hain
+  connOpen:false    // asset page par Connections khula hai ya nahi
 };
 const NAV=[
  {g:"Overview",items:[{id:"dashboard",t:"Dashboard",ic:"dash"}]},
- {g:"Register",items:[{id:"assets",t:"Assets",ic:"asset"},{id:"contracts",t:"AMC Contracts",ic:"contract"},{id:"visits",t:"Service Visits",ic:"visit",cnt:true},{id:"vendors",t:"Vendor / Supplier",ic:"vendor"}]},
+ {g:"Register",items:[{id:"assets",t:"Assets",ic:"asset"},{id:"contracts",t:"AMC Contracts",ic:"contract"},{id:"visits",t:"Service Visits",ic:"visit",cnt:true}]},
  {g:"Planning",items:[{par:"reports",t:"Reports",ic:"report",sub:[{id:"coverage",t:"Asset Coverage"},{id:"renewals",t:"Renewals Due"},{id:"vsched",t:"Visit Schedule"}]}]},
+ {g:"Setup",items:[{id:"vendors",t:"Vendor / Supplier",ic:"vendor"},{id:"assettypes",t:"Asset Types",ic:"asset"}]},
  {g:"Admin",items:[{id:"daily",t:"Daily Job",ic:"job"},{id:"roles",t:"Roles & Access",ic:"roles"},{id:"notes",t:"Build Notes",ic:"notes"}]}
 ];
-const TITLES={dashboard:["Overview","Dashboard"],assets:["Register","Assets"],asset:["Register","Asset"],contracts:["Register","AMC Contracts"],visits:["Register","Service Visits"],vendors:["Register","Vendor / Supplier"],coverage:["Reports","Asset Coverage"],renewals:["Reports","Renewals Due"],vsched:["Reports","Visit Schedule"],daily:["Admin","Daily Job"],roles:["Admin","Roles & Access"],notes:["Admin","Build Notes"]};
+const TITLES={dashboard:["Overview","Dashboard"],assets:["Register","Assets"],asset:["Register","Asset"],contracts:["Register","AMC Contracts"],visits:["Register","Service Visits"],vendors:["Setup","Vendor / Supplier"],assettypes:["Setup","Asset Types"],coverage:["Reports","Asset Coverage"],renewals:["Reports","Renewals Due"],vsched:["Reports","Visit Schedule"],daily:["Admin","Daily Job"],roles:["Admin","Roles & Access"],notes:["Admin","Build Notes"]};
 if(!CFG.proto){NAV.pop();["daily","roles","notes"].forEach(k=>delete TITLES[k])}   // Admin pages exist only in the prototype
 let route={id:"dashboard",arg:""},curHash="dashboard";
 function parseRoute(){
@@ -304,9 +336,11 @@ function render(){
   const [crumb,title]=TITLES[route.id];
   $("#crumb").textContent=crumb;
   $("#title").textContent=route.id==="asset"?(assetById(route.arg)?.asset_name||"Asset"):title;
+  // asset page ka apna bada naam hai, upar dobara mat dikhao
+  $("#title").parentElement.hidden=(route.id==="asset");
   renderNav();
   if(CFG.proto)renderBanner();
-  const PAGES={dashboard:()=>pDashboard(),assets:()=>pAssets(),asset:()=>pAsset(),contracts:()=>pContracts(),visits:()=>pVisits(),vendors:()=>pVendors(),coverage:()=>pReport("coverage"),renewals:()=>pReport("renewals"),vsched:()=>pReport("vsched"),daily:()=>pDaily(),roles:()=>pRoles(),notes:()=>pNotes()};
+  const PAGES={dashboard:()=>pDashboard(),assets:()=>pAssets(),asset:()=>pAsset(),contracts:()=>pContracts(),visits:()=>pVisits(),vendors:()=>pVendors(),assettypes:()=>pAssetTypes(),coverage:()=>pReport("coverage"),renewals:()=>pReport("renewals"),vsched:()=>pReport("vsched"),daily:()=>pDaily(),roles:()=>pRoles(),notes:()=>pNotes()};
   $("#page").innerHTML=PAGES[route.id]();
   const after={assets:()=>bindAssets(),contracts:()=>bindContracts(),visits:()=>bindVisits(),vendors:()=>bindVendors(),coverage:()=>bindReport("coverage"),renewals:()=>bindReport("renewals"),vsched:()=>bindReport("vsched"),daily:()=>bindDaily(),roles:()=>bindRoles()}[route.id];
   if(after)after();
@@ -504,42 +538,107 @@ function bindPager(){
 }
 function pAssets(){
   const f=ST.f.assets,rows=filteredAssets().map(a=>Object.assign({},a,{_amcd:a.amc_days_left==null?99999:a.amc_days_left,_v:vendorOf(a)}));
-  sortRows(rows,ST.sort.assets);
-  const pg=pageOf("assets",rows.length),page=rows.slice(pg.from,pg.to);
-  return `<div class="vh"><span class="dt">AMC Asset</span><span class="sp"></span>${can("asset","c")?`<button class="btn pri" data-new="asset">${IC.plus}Add asset</button>`:""}</div>
+  const bar=`<div class="vh"><span class="sp"></span>${can("asset","c")?`<button class="btn pri" data-new="asset">${IC.plus}Add asset</button>`:""}</div>
   <div class="toolbar">
    <input class="grow" type="search" id="aq" placeholder="Search name, code, serial no., make" value="${esc(f.q)}" aria-label="Search assets">
-   ${sel("a-type",ASSET_TYPES,f.type,"All asset types")}${sel("a-campus",campusesOf(A()),f.campus,"All campuses")}
-   ${sel("a-s",[["amc-ok","AMC active"],["amc-due","AMC ending in 90 days"],["amc-exp","AMC expired"],["amc-none","No AMC"],["war-ok","Under warranty"],["war-exp","Warranty expired"]],f.s,"All AMC and warranty statuses")}
-  </div>
-  <div class="tw"><table><thead><tr>${th("Code","id","assets")}${th("Asset","asset_name","assets")}${th("Campus / site","campus","assets")}${th("AMC","_amcd","assets")}${th("Warranty","warranty_end","assets")}${th("Last visit","last_visit_date","assets")}${th("Next visit","next_visit_date","assets")}${th("Status","asset_status","assets")}<th>Documents</th></tr></thead><tbody>
-  ${page.length?page.map(a=>`<tr data-open="asset:${esc(a.id)}" tabindex="0"><td class="n">${esc(a.id)}</td>
-   <td><b>${esc(a.asset_name)}</b><div class="small">${esc([typeText(a),a.capacity,a.make].filter(Boolean).join(" · "))}</div></td>
+   ${sel("a-type",ASSET_TYPES,f.type,"All asset types")}${sel("a-campus",campusesOf(A()),f.campus,"All campus")}
+   ${sel("a-s",[["amc-ok","AMC active"],["amc-due","AMC ending in 90 days"],["amc-exp","AMC expired"],["amc-none","No AMC"],["war-ok","Under warranty"],["war-exp","Warranty expired"]],f.s,"All AMC and warranty status")}
+   <label><input type="checkbox" id="a-grp" ${f.grp?"checked":""}> Group same assets</label>
+  </div>`;
+  if(f.grp)return bar+groupedAssetsHTML(rows);
+  sortRows(rows,ST.sort.assets);
+  const pg=pageOf("assets",rows.length),page=rows.slice(pg.from,pg.to);
+  return bar+`
+  <div class="tw"><table><thead><tr><th class="r" style="width:48px">#</th>${th("Code","id","assets")}${th("Asset","asset_name","assets")}${th("Campus / site","campus","assets")}${th("AMC","_amcd","assets")}${th("Warranty","warranty_end","assets")}${th("Last visit","last_visit_date","assets")}${th("Next visit","next_visit_date","assets")}${th("Status","asset_status","assets")}<th>Documents</th></tr></thead><tbody>
+  ${page.length?page.map((a,i)=>`<tr data-open="asset:${esc(a.id)}" tabindex="0"><td class="n small">${pg.from+i+1}</td><td class="n">${esc(a.id)}</td>
+   <td><b>${esc(a.asset_name)}</b><div class="small">${esc([typeText(a),a.capacity,a.make].filter(Boolean).join(" \u00b7 "))}</div></td>
    <td>${esc(a.campus)}<div class="small">${esc(a.site_building||"")}</div></td>
    <td>${amcPill(a.amc_status,a.amc_days_left)}${a._v?`<div class="small">${esc(a._v)}</div>`:""}</td>
    <td>${warPill(a)}</td><td class="n">${a.last_visit_date?fmtD(a.last_visit_date):"<span class='small'>None yet</span>"}</td>
    <td class="n">${a.next_visit_date?fmtD(a.next_visit_date)+(a.next_visit_date<TODAY_S?` <span class="b bad">overdue</span>`:""):"<span class='small'>None upcoming</span>"}</td>
-   <td>${esc(a.asset_status)}</td><td>${docsHTML("asset",a)}</td></tr>`).join(""):`<tr><td colspan="9" class="empty">No assets match.</td></tr>`}
+   <td>${esc(a.asset_status)}</td><td>${docsHTML("asset",a)}</td></tr>`).join(""):`<tr><td colspan="10" class="empty">No assets match.</td></tr>`}
   </tbody></table></div>${pager("assets",rows.length,"assets")}`;
+}
+/* ek hi cheez ke kai nag: naam + make + model se group */
+const gkeyOf=a=>[a.asset_name,a.make,a.model].map(x=>String(x==null?"":x).trim().toLowerCase().replace(/\s+/g," ")).join("|");
+function assetGroups(rows){
+  const m=new Map();
+  rows.forEach(a=>{const k=gkeyOf(a);let g=m.get(k);
+    if(!g){g={k,name:a.asset_name,make:a.make||"",model:a.model||"",type:typeText(a),cap:a.capacity||"",items:[]};m.set(k,g)}
+    g.items.push(a)});
+  const only=arr=>{const u=[...new Set(arr)];return u.length===1?u[0]:null};
+  return [...m.values()].map(g=>{
+    g.n=g.items.length;
+    g.amc=only(g.items.map(x=>x.amc_status||"No AMC"));
+    g.war=only(g.items.map(x=>x.warranty_status||"Not recorded"));
+    g.campuses=[...new Set(g.items.map(x=>x.campus).filter(Boolean))];
+    g.vendors=[...new Set(g.items.map(x=>x._v).filter(Boolean))];
+    g.items.sort((x,y)=>String(x.id).localeCompare(String(y.id)));
+    return g;
+  }).sort((x,y)=>y.n-x.n||String(x.name||"").localeCompare(String(y.name||"")));
+}
+function groupedAssetsHTML(rows){
+  const gs=assetGroups(rows);
+  const pg=pageOf("assets",gs.length),page=gs.slice(pg.from,pg.to);
+  const mixed=`<span class="small">Mixed</span>`;
+  const body=page.map((g,i)=>{
+    const open=!!ST.gopen[g.k];
+    const sub=[g.type,g.cap,g.make,g.model].filter(Boolean).join(" \u00b7 ");
+    const camp=g.campuses.length===1?esc(g.campuses[0]):`<span class="small">${g.campuses.length} campus</span>`;
+    if(g.n===1){const a=g.items[0];
+      return `<tr data-open="asset:${esc(a.id)}" tabindex="0">
+      <td class="n small">${pg.from+i+1}</td>
+      <td><span class="cv"></span><b>${esc(a.asset_name)}</b><div class="small" style="padding-left:14px">${esc([a.id,sub].filter(Boolean).join(" \u00b7 "))}</div></td>
+      <td>${esc(a.campus||"")}${a.site_building?`<div class="small">${esc(a.site_building)}</div>`:""}</td>
+      <td>${amcPill(a.amc_status,a.amc_days_left)}</td>
+      <td>${warPill(a)}</td>
+      <td class="r nag">1</td></tr>`}
+    const head=`<tr class="gr" data-grp="${esc(g.k)}" tabindex="0">
+      <td class="n small">${pg.from+i+1}</td>
+      <td><span class="cv">${open?"\u25be":"\u25b8"}</span><b>${esc(g.name)}</b>${sub?`<div class="small" style="padding-left:14px">${esc(sub)}</div>`:""}</td>
+      <td>${camp}</td>
+      <td>${g.amc?pill(AMC_CLS[g.amc]||"mute",g.amc):mixed}${g.vendors.length===1?`<div class="small">${esc(g.vendors[0])}</div>`:""}</td>
+      <td>${g.war?pill(WAR_CLS[g.war]||"mute",g.war):mixed}</td>
+      <td class="r nag">${g.n}</td></tr>`;
+    if(!open)return head;
+    return head+g.items.map(a=>`<tr class="gi" data-open="asset:${esc(a.id)}" tabindex="0">
+      <td></td>
+      <td style="padding-left:30px"><span class="n">${esc(a.id)}</span>${a.serial_no?` <span class="small">${esc(a.serial_no)}</span>`:""}</td>
+      <td>${esc(a.site_building||a.campus||"")}${a.exact_location?`<div class="small">${esc(a.exact_location)}</div>`:""}</td>
+      <td>${amcPill(a.amc_status,a.amc_days_left)}</td>
+      <td>${warPill(a)}</td>
+      <td class="r">${esc(a.asset_status||"")}</td></tr>`).join("");
+  }).join("");
+  return `<div class="tw"><table><thead><tr><th class="r" style="width:48px">#</th><th>Asset</th><th>Campus / site</th><th>AMC</th><th>Warranty</th><th class="r" style="width:70px">Units</th></tr></thead><tbody>
+  ${body||`<tr><td colspan="6" class="empty">No assets match.</td></tr>`}
+  </tbody></table></div>${pager("assets",gs.length,"groups")}
+  <div class="small" style="margin-top:-6px">${gs.length} group \u00b7 ${rows.length} asset</div>`;
 }
 function bindAssets(){
   [["#aq","q"],["#a-type","type"],["#a-campus","campus"],["#a-s","s"]].forEach(([s,k])=>$(s).addEventListener("input",e=>{ST.f.assets[k]=e.target.value;ST.pg.assets.n=1;const pos=e.target.selectionStart;render();if(s==="#aq"){const el=$("#aq");el.focus();el.setSelectionRange(pos,pos)}}));
+  const gc=$("#a-grp");
+  if(gc)gc.addEventListener("change",e=>{ST.f.assets.grp=e.target.checked;ST.pg.assets.n=1;render()});
+  $$("[data-grp]").forEach(el=>el.addEventListener("click",()=>{const k=el.dataset.grp;ST.gopen[k]=!ST.gopen[k];render()}));
 }
 
 /* ============ asset page + history ============ */
 function historyEvents(a){
   const ev=[],cs=contractsFor(a.id),vs=visitsFor(a.id);
-  if(a.purchase_date)ev.push({d:a.purchase_date,dot:"var(--brand)",t:"Purchased",s:[a.supplier&&`from ${a.supplier}`,a.purchase_cost&&inr(a.purchase_cost),(a.purchase_order_no||a.purchase_order)&&`PO ${a.purchase_order_no||a.purchase_order}`,(a.purchase_invoice_no||a.purchase_invoice)&&`Invoice ${a.purchase_invoice_no||a.purchase_invoice}`].filter(Boolean).join(" · "),open:"erp:"+(a.purchase_order||a.purchase_invoice||"")});
+  if(a.purchase_date)ev.push({d:a.purchase_date,dot:"var(--brand)",t:"Purchased",s:[a.supplier&&`from ${a.supplier}`,a.purchase_cost&&inr(a.purchase_cost),a.purchase_order_no&&`PO ${a.purchase_order_no}`,a.purchase_invoice_no&&`Invoice ${a.purchase_invoice_no}`].filter(Boolean).join(" · ")});
   if(a.installation_date)ev.push({d:a.installation_date,dot:"var(--brand)",t:"Installed",s:[a.site_building,a.exact_location].filter(Boolean).join(" · "),open:"edit:"+a.id});
   if(a.warranty_start)ev.push({d:a.warranty_start,dot:"var(--brand)",t:"Warranty started",s:a.warranty_provider||"",open:"edit:"+a.id});
   if(a.warranty_end){const d=daysTo(a.warranty_end);ev.push({d:a.warranty_end,dot:`var(--${d<0?"exp":d<=60?"warn":"ok"})`,t:d<0?"Warranty ended":"Warranty ends",s:a.warranty_provider||"",open:"edit:"+a.id})}
   cs.forEach(c=>{
-    ev.push({d:c.start_date,dot:"var(--ok)",t:`AMC started · ${c.vendor}`,s:[c.work_order_no||c.work_order,inr(c.total_incl_gst)+" incl. GST",c.visit_frequency&&`${c.visit_frequency} visits`].filter(Boolean).join(" · "),open:"contract:"+c.id});
+    ev.push({d:c.start_date,dot:"var(--ok)",t:`AMC started · ${c.vendor}`,s:[c.work_order_no,inr(c.total_incl_gst)+" incl. GST",c.visit_frequency&&`${c.visit_frequency} visits`].filter(Boolean).join(" · "),open:"contract:"+c.id});
     const d=daysTo(c.end_date);ev.push({d:c.end_date,dot:`var(--${d<0?"exp":bandOf(d)==="ok"?"ok":bandOf(d)==="warn"?"warn":"bad"})`,t:`${d<0?"AMC ended":"AMC ends"} · ${c.vendor}`,s:`${c.id} · renewal: ${c.renewal_status}`,open:"contract:"+c.id});
   });
   vs.forEach(v=>{if(v.status==="Cancelled")return;
     const dot=v.status==="Done"?"var(--ok)":v.status==="Missed"||v.is_overdue?"var(--bad)":"var(--brand)";
     ev.push({d:v.status==="Done"?(v.done_date||v.planned_date):v.planned_date,dot,t:`${visitTypeText(v)} · ${v.status==="Planned"&&v.is_overdue?"Overdue":visitStatusText(v.status)}`,s:[v.engineer,v.work_done,v.parts_replaced&&`Parts: ${v.parts_replaced}`,v.extra_charge&&inr(v.extra_charge)].filter(Boolean).join(" · "),open:"visit:"+v.id});
+  });
+  workFor(a.id).forEach(w=>{
+    if(w.date)ev.push({d:w.date,dot:"var(--brand)",t:`PO raised · ${w.supplier||""}`,s:[w.po,w.work,inr(workShare(w))].filter(Boolean).join(" · "),open:"po:"+w.po});
+    (w.invoices||[]).forEach(i=>{if(i.date)ev.push({d:i.date,dot:"var(--ok)",t:"Invoice booked",s:[i.name,w.po].filter(Boolean).join(" · "),open:"pi:"+i.name})});
   });
   ev.forEach(e=>e.future=e.d>TODAY_S);
   ev.sort((x,y)=>y.d.localeCompare(x.d));
@@ -556,6 +655,14 @@ function historyHTML(a){
   if(!marked)h+=`<li class="todaymark">Today · ${fmtD(TODAY_S)}</li>`;
   return `<ul class="hist">${h}</ul>`;
 }
+function workCard(a,wk){
+  const tot=wk.reduce((s,w)=>s+workShare(w),0),inv=wk.reduce((s,w)=>s+workInvShare(w),0);
+  const rows=wk.map(w=>`<tr><td class="n">${fmtD(w.date)}</td><td class="n">${erpLink("Purchase Order",w.po)}</td><td>${esc(w.supplier||"")}</td><td>${esc(w.work||"")}</td><td class="n">${(w.invoices||[]).length?w.invoices.map(i=>erpLink("Purchase Invoice",i.name)).join("<br>"):"–"}</td><td>${workPill(w)}</td><td class="r n">${inr(workShare(w))}${workUnits(w)>1?`<div class="small">of ${inr(w.po_total)} · ${workUnits(w)} assets</div>`:""}</td></tr>`).join("");
+  return `<div class="card" id="amcWork" style="margin-bottom:16px"><h3>Work done</h3><div class="sub">Submitted ERP Purchase Orders (repair / service) tagged to this asset. Click a PO number to open it in ERP.</div>
+    ${wk.length?`<div class="small" style="margin-top:6px">${wk.length} ${wk.length===1?"PO":"POs"} · total ${inr(tot)} · invoiced ${inr(inv)} · invoice pending ${inr(r2(tot-inv))}</div>`:""}
+    <div class="tw"><table><thead><tr><th>Date</th><th>Purchase Order</th><th>Supplier</th><th>Work</th><th>Invoice</th><th>Status</th><th class="r">Amount</th></tr></thead><tbody>
+     ${rows||`<tr><td colspan="7" class="empty">No Purchase Orders for this asset yet. Tag this asset with “Choose Asset” when creating a PO in ERP.</td></tr>`}</tbody></table></div></div>`;
+}
 function pAsset(){
   const a=assetById(route.arg);
   if(!a||(scoped()&&a.campus!==VIEW_CAMPUS))return `<a class="back btn link" href="#assets">${IC.back}All assets</a><div class="card empty">This asset was not found, or is outside your campus.</div>`;
@@ -565,33 +672,35 @@ function pAsset(){
   const wd=a.warranty_end?daysTo(a.warranty_end):null,wcol=wd==null?"var(--muted)":wd<0?"var(--exp)":wd<=60?"var(--warn)":"var(--ok)";
   const acol={"Active":"var(--ok)","Expiring":"var(--warn)","Expired":"var(--bad)","Upcoming":"var(--brand)"}[a.amc_status]||"var(--muted)";
   const multi=cs.some(c=>(c.assets||[]).length>1);
+  const wk=workFor(a.id);
   return `<a class="back btn link" href="#assets">${IC.back}All assets</a>
   <div class="ahead"><div><div class="mono small">${esc(a.id)}</div><h2>${esc(a.asset_name)}</h2>
     <div class="meta">${[typeText(a),a.capacity,[a.make,a.model].filter(Boolean).join(" "),a.serial_no&&`S/N ${a.serial_no}`].filter(Boolean).map(esc).join(" · ")}</div>
     <div class="meta">${[a.campus,a.site_building,a.exact_location].filter(Boolean).map(esc).join(" · ")} · ${pill("info",a.asset_status)}</div></div>
-    <div class="btns">${can("asset","u")?`<button class="btn" data-edit="asset:${esc(a.id)}">Edit asset</button>`:""}${can("contract","c")?`<button class="btn" data-newwith="contract:${esc(a.id)}">${IC.plus}AMC contract</button>`:""}${can("visit","c")?`<button class="btn pri" data-newwith="visit:${esc(a.id)}">${IC.plus}Log visit</button>`:""}</div></div>
+    <div class="btns"><button class="btn" data-conntoggle aria-expanded="${ST.connOpen?"true":"false"}">Connections</button>${can("asset","u")?`<button class="btn" data-edit="asset:${esc(a.id)}">Edit asset</button>`:""}${can("contract","c")?`<button class="btn" data-newwith="contract:${esc(a.id)}">${IC.plus}AMC contract</button>`:""}${can("visit","c")?`<button class="btn pri" data-newwith="visit:${esc(a.id)}">${IC.plus}Log visit</button>`:""}</div></div>
+  ${ST.connOpen?`
   <div class="card" style="margin-bottom:16px"><h3>Connections</h3><div class="sub" style="margin-bottom:10px">Linked documents</div>
     <div class="conn"><div class="c" data-conn="contracts:${esc(a.id)}"><span>AMC Contracts</span><span><b>${cs.length}</b>${can("contract","c")?`<span class="plus" data-newwith="contract:${esc(a.id)}" title="New AMC Contract">+</span>`:""}</span></div>
-    <div class="c" data-conn="visits:${esc(a.id)}"><span>AMC Visits</span><span><b>${vs.length}</b>${can("visit","c")?`<span class="plus" data-newwith="visit:${esc(a.id)}" title="Log visit">+</span>`:""}</span></div></div></div>
+    <div class="c" data-conn="visits:${esc(a.id)}"><span>AMC Visits</span><span><b>${vs.length}</b>${can("visit","c")?`<span class="plus" data-newwith="visit:${esc(a.id)}" title="Log visit">+</span>`:""}</span></div>
+    <div class="c" data-conn="pos:${esc(a.id)}"><span>Purchase Orders</span><span><b>${wk.length}</b></span></div></div></div>
+  `:""}
   <div class="grid4" style="margin-bottom:16px">
    <div class="card"><h3>Purchase</h3><div class="big" style="color:var(--teal)">${a.purchase_cost?inr(a.purchase_cost):"–"}</div>
-    <dl class="kv"><dt>From</dt><dd class="t">${esc(a.supplier||"–")}</dd><dt>Date</dt><dd>${fmtD(a.purchase_date)}</dd><dt>PO</dt><dd>${refText("Purchase Order",a.purchase_order,a.purchase_order_no)}</dd><dt>Invoice</dt><dd>${refText("Purchase Invoice",a.purchase_invoice,a.purchase_invoice_no)}</dd><dt>Age</dt><dd>${age!=null?age.toFixed(1)+" yrs":"–"}${a.expected_life_years?` of ${a.expected_life_years}`:""}</dd></dl></div>
+    <dl class="kv"><dt>From</dt><dd class="t">${esc(a.supplier||"–")}</dd><dt>Date</dt><dd>${fmtD(a.purchase_date)}</dd><dt>PO</dt><dd>${a.purchase_order_no?esc(a.purchase_order_no):"–"}</dd><dt>Invoice</dt><dd>${a.purchase_invoice_no?esc(a.purchase_invoice_no):"–"}</dd><dt>Age</dt><dd>${age!=null?age.toFixed(1)+" yrs":"–"}${a.expected_life_years?` of ${a.expected_life_years}`:""}</dd></dl></div>
    <div class="card"><h3>Warranty</h3><div class="big" style="color:${wcol}">${a.warranty_status==="Not recorded"?"Not recorded":a.warranty_status==="Expired"?"Ended":dtext(wd)+" left"}</div>
-    <dl class="kv"><dt>Start</dt><dd>${fmtD(a.warranty_start)}</dd><dt>End</dt><dd>${fmtD(a.warranty_end)}</dd><dt>By</dt><dd class="t">${esc(a.warranty_provider||"–")}</dd></dl>${a.warranty_terms?`<div class="small" style="margin-top:6px">${esc(a.warranty_terms)}</div>`:""}</div>
+    <dl class="kv"><dt>Start</dt><dd>${fmtD(a.warranty_start)}</dd><dt>End</dt><dd>${fmtD(a.warranty_end)}</dd><dt>By</dt><dd class="t">${esc(a.warranty_provider||"–")}</dd></dl>${a.warranty_terms?`<div class="small" style="margin-top:6px">${esc(a.warranty_terms)}</div>`:""}</div>${a.remarks?`<div class="card" style="margin-top:0"><h3>Remarks</h3><div class="small" style="white-space:pre-wrap;color:var(--ink)">${esc(a.remarks)}</div></div>`:""}
    <div class="card"><h3>Current AMC</h3><div class="big" style="color:${acol}">${a.amc_status==="Active"||a.amc_status==="Expiring"?dtext(a.amc_days_left)+" left":a.amc_status}</div>
-    ${cur?`<dl class="kv"><dt>Contract</dt><dd>${contractLink(cur.id)}</dd><dt>Vendor</dt><dd class="t">${esc(cur.vendor||"–")}</dd><dt>Period</dt><dd>${fmtD(cur.start_date)} → ${fmtD(cur.end_date)}</dd><dt>Value</dt><dd>${inr(cur.total_incl_gst)}</dd><dt>Renewal</dt><dd class="t">${esc(cur.renewal_status)}</dd></dl>`:`<div class="small">No AMC linked.</div>`}</div>
+    ${cur?`<dl class="kv"><dt>Contract</dt><dd>${contractLink(cur.id)}</dd><dt>Vendor</dt><dd class="t">${esc(cur.vendor||"–")}</dd><dt>Period</dt><dd>${fmtD(cur.start_date)} → ${fmtD(cur.end_date)}</dd><dt>${unitCount(cur)>1?"Share":"Value"}</dt><dd>${inr(perUnit(cur))}${unitCount(cur)>1?`<div class="small">of ${inr(cur.total_incl_gst)} · ${unitCount(cur)} units</div>`:""}</dd><dt>Renewal</dt><dd class="t">${esc(cur.renewal_status)}</dd></dl>`:`<div class="small">No AMC linked.</div>`}</div>
    <div class="card"><h3>Visits</h3><div class="big" style="color:var(--teal)">${done} done</div>
     <dl class="kv"><dt>Upcoming</dt><dd>${planned}</dd><dt>Overdue</dt><dd style="color:${over?"var(--bad)":"var(--teal)"}">${over}</dd><dt>Last</dt><dd>${a.last_visit_date?fmtD(a.last_visit_date):"–"}</dd><dt>Next</dt><dd>${a.next_visit_date?fmtD(a.next_visit_date):"–"}</dd></dl></div>
   </div>
+  ${workCard(a,wk)}
   <div class="grid2"><div class="stack">
     <div class="card"><h3>Visit log</h3><div class="sub">Upcoming and completed visits for this asset.</div><div class="tw"><table><thead><tr><th>Date</th><th>Type</th><th>Status</th><th>Engineer</th><th>Work done</th><th class="r">Charge</th></tr></thead><tbody>
      ${vs.length?vs.slice().sort((x,y)=>(y.done_date||y.planned_date).localeCompare(x.done_date||x.planned_date)).map(v=>`<tr data-open="visit:${v.id}" tabindex="0"><td class="n">${fmtD(v.status==="Done"?(v.done_date||v.planned_date):v.planned_date)}</td><td>${esc(visitTypeText(v))}${v.amc_contract?"":`<div class="small">Paid, no AMC</div>`}</td><td>${visitPill(v)}</td><td>${esc(v.engineer||"")}</td><td>${esc(v.work_done||"")}</td><td class="r n">${v.extra_charge?inr(v.extra_charge):""}</td></tr>`).join(""):`<tr><td colspan="6" class="empty">No visits yet.</td></tr>`}</tbody></table></div></div>
-    <div class="card"><h3>AMC contracts</h3><div class="sub">All approved contracts that covered this asset.</div><div class="tw"><table><thead><tr><th>Contract</th><th>Vendor</th><th>Work Order</th><th>Period</th><th>Status</th><th class="r">Value incl. GST</th></tr></thead><tbody>
-     ${cs.length?cs.map(c=>`<tr data-open="contract:${c.id}" tabindex="0"><td class="n">${esc(c.id)}</td><td>${esc(c.vendor)}</td><td class="n">${esc(c.work_order_no||c.work_order||"–")}</td><td class="n">${fmtD(c.start_date)} → ${fmtD(c.end_date)}</td><td>${amcPill(c.contract_status,c.days_left)}</td><td class="r n">${inr(c.total_incl_gst)}</td></tr>`).join(""):`<tr><td colspan="6" class="empty">No AMC yet.</td></tr>`}</tbody></table></div></div>
+    <div class="card"><h3>AMC contracts</h3><div class="sub">All approved contracts that covered this asset.</div><div class="tw"><table><thead><tr><th>Contract</th><th>Vendor</th><th>Work Order</th><th>Period</th><th>Status</th><th class="r">This asset’s share</th></tr></thead><tbody>
+     ${cs.length?cs.map(c=>`<tr data-open="contract:${c.id}" tabindex="0"><td class="n">${esc(c.id)}</td><td>${esc(c.vendor)}</td><td class="n">${esc(c.work_order_no||"–")}</td><td class="n">${fmtD(c.start_date)} → ${fmtD(c.end_date)}</td><td>${amcPill(c.contract_status,c.days_left)}</td><td class="r n">${inr(perUnit(c))}${unitCount(c)>1?`<div class="small">of ${inr(c.total_incl_gst)} · ${unitCount(c)} units</div>`:""}</td></tr>`).join(""):`<tr><td colspan="6" class="empty">No AMC yet.</td></tr>`}</tbody></table></div></div>
   </div><div class="stack">
-    <div class="card"><h3>Cost of ownership</h3><div class="sub">Purchase + AMC share + visit charges</div><div class="big" style="color:var(--teal)">${inr(coo.total)}</div>
-     <div class="cost"><div class="r"><span>Purchase</span><span>${inr(coo.purchase)}</span></div><div class="r"><span>AMC share (${cs.length}${multi?"*":""})</span><span>${inr(coo.amc)}</span></div><div class="r"><span>Visit charges</span><span>${inr(coo.visits)}</span></div><div class="r tot"><span>Total</span><span>${inr(coo.total)}</span></div></div>
-     ${multi?`<div class="small" style="margin-top:8px">* A contract covering several assets is split equally between them.</div>`:""}</div>
     <div class="card"><h3>History</h3><div class="sub">Newest first. Click an entry to open it.</div>${historyHTML(a)}</div>
     ${a.changes&&a.changes.length?`<div class="card"><h3>Activity</h3><div class="sub">Track changes</div><div class="chg">${a.changes.slice().reverse().slice(0,8).map(c=>`<div><span class="w">${esc(c.when)}</span>${c.items.map(i=>`<span>${esc(i.f)}: <del>${esc(i.o||"∅")}</del> → <ins>${esc(i.n||"∅")}</ins></span>`).join("")}</div>`).join("")}</div></div>`:""}
     ${docsOf("asset",a).length?`<div class="card"><h3>Documents</h3><div style="margin-top:8px">${docsHTML("asset",a)}</div></div>`:""}
@@ -610,11 +719,11 @@ function pVendors(){
     .map(v=>Object.assign({},v,{_c:contractsOfVendor(v.id).length,_a:assetsOfVendor(v.id).length}));
   sortRows(rows,ST.sort.vendors);
   const pg=pageOf("vendors",rows.length),page=rows.slice(pg.from,pg.to);
-  return `<div class="vh"><span class="dt">Vendor / Supplier</span><span class="sp"></span>${can("vendor","c")?`<button class="btn pri" data-new="vendor">${IC.plus}New Vendor</button>`:""}</div>
+  return `<div class="vh"><span class="sp"></span>${can("vendor","c")?`<button class="btn pri" data-new="vendor">${IC.plus}New Vendor</button>`:""}</div>
   <div class="toolbar"><input class="grow" type="search" id="vq" placeholder="Search name, contact, phone, city" value="${esc(f.q)}" aria-label="Search vendors">
    ${sel("v-type",["Company","Individual"],f.type,"All types")}</div>
-  <div class="tw"><table><thead><tr>${th("Vendor / Supplier","vendor_name","vendors")}${th("Type","vendor_type","vendors")}<th>Contact</th><th>Phone</th><th>Email</th><th>City</th>${th("Contracts","_c","vendors","r")}${th("Assets","_a","vendors","r")}</tr></thead><tbody>
-  ${page.length?page.map(v=>`<tr data-open="vendor:${esc(v.id)}" tabindex="0">
+  <div class="tw"><table><thead><tr><th class="r" style="width:48px">#</th>${th("Vendor / Supplier","vendor_name","vendors")}${th("Type","vendor_type","vendors")}<th>Contact</th><th>Phone</th><th>Email</th><th>City</th>${th("Contracts","_c","vendors","r")}${th("Assets","_a","vendors","r")}</tr></thead><tbody>
+  ${page.length?page.map((v,i)=>`<tr data-open="vendor:${esc(v.id)}" tabindex="0"><td class="n small">${pg.from+i+1}</td>
    <td><b>${esc(v.vendor_name||v.id)}</b></td>
    <td class="small">${esc(v.vendor_type||"")}</td>
    <td>${esc([v.first_name,v.last_name].filter(Boolean).join(" ")||"\u2013")}</td>
@@ -622,7 +731,7 @@ function pVendors(){
    <td class="small">${esc(v.email_id||"\u2013")}</td>
    <td>${esc(v.city||"\u2013")}</td>
    <td class="r n">${v._c||0}</td><td class="r n">${v._a||0}</td></tr>`).join(""):
-   `<tr><td colspan="8" class="empty">No vendor yet.</td></tr>`}
+   `<tr><td colspan="9" class="empty">No vendor yet.</td></tr>`}
   </tbody></table></div>${pager("vendors",rows.length,"vendors")}`;
 }
 function bindVendors(){
@@ -636,7 +745,7 @@ function bindVendors(){
 function filteredContracts(){
   const f=ST.f.contracts,q=f.q.trim().toLowerCase();
   return C().filter(c=>(!f.campus||(c.assets||[]).some(r=>assetById(r.asset)?.campus===f.campus))&&
-    (!q||[c.id,c.vendor,c.work_order,c.work_order_no,c.quotation_ref,...(c.assets||[]).map(r=>r.asset),...assetNames(c)].join(" ").toLowerCase().includes(q))&&
+    (!q||[c.id,c.vendor,c.work_order_no,c.quotation_ref,...(c.assets||[]).map(r=>r.asset),...assetNames(c)].join(" ").toLowerCase().includes(q))&&
     (!f.s||(f.s==="Draft"?c.docstatus===0:(c.docstatus===1&&c.contract_status===f.s))));
 }
 function assetsCell(c){
@@ -657,22 +766,24 @@ function pContracts(){
     if(!as.length){flat.push(Object.assign({},c,{_a:null}));return}
     as.forEach(r=>flat.push(Object.assign({},c,{_a:assetById(r.asset)||{id:r.asset,asset_name:r.asset}})));
   });
-  const pg=pageOf("contracts",flat.length),page=flat.slice(pg.from,pg.to);
-  return `<div class="vh"><span class="dt">AMC Contract</span><span class="sp"></span>${can("contract","c")?`<button class="btn pri" data-new="contract">${IC.plus}New AMC</button>`:""}</div>
+  const pg=pageOf("contracts",f.grp?rows.length:flat.length),page=(f.grp?rows:flat).slice(pg.from,pg.to);
+  return `<div class="vh"><span class="sp"></span>${can("contract","c")?`<button class="btn pri" data-new="contract">${IC.plus}New AMC</button>`:""}</div>
   <div class="toolbar"><input class="grow" type="search" id="cq" placeholder="Search vendor, WO no., asset" value="${esc(f.q)}" aria-label="Search contracts">
-   ${sel("c-campus",campusesOf(A()),f.campus,"All campuses")}
-   ${sel("c-s",[["Active","Active"],["Expiring","Expiring"],["Expired","Expired"],["Upcoming","Upcoming"]],f.s,"All contracts")}</div>
-  <div class="tw"><table><thead><tr>${th("Contract ID","id","contracts")}${th("Vendor","vendor","contracts")}<th>Asset</th>${th("Work order","work_order","contracts")}${th("Period","start_date","contracts")}${th("Days left","days_left","contracts","r")}${th("Value incl. GST","total_incl_gst","contracts","r")}<th>Visits</th>${th("Renewal","renewal_status","contracts")}<th>Documents</th></tr></thead><tbody>
-  ${page.length?page.map(c=>`<tr data-open="contract:${esc(c.id)}" tabindex="0"><td class="n">${esc(c.id)}${c.docstatus?"":`<div>${pill("warn","Draft")}</div>`}</td>
+   ${sel("c-campus",campusesOf(A()),f.campus,"All campus")}
+   ${sel("c-s",[["Active","Active"],["Expiring","Expiring"],["Expired","Expired"],["Upcoming","Upcoming"]],f.s,"All contracts")}<label><input type="checkbox" id="c-grp" ${f.grp?"checked":""}> Group by contract</label></div>
+  <div class="tw"><table><thead><tr><th class="r" style="width:48px">#</th>${th("Contract ID","id","contracts")}${th("Vendor","vendor","contracts")}<th>Asset</th>${th("Work order","work_order","contracts")}${th("Period","start_date","contracts")}${th("Days left","days_left","contracts","r")}${th(f.grp?"Value incl. GST":"This asset’s share","total_incl_gst","contracts","r")}<th>Visits</th>${th("Renewal","renewal_status","contracts")}<th>Documents</th></tr></thead><tbody>
+  ${page.length?page.map((c,i)=>`<tr data-open="contract:${esc(c.id)}" tabindex="0"><td class="n small">${pg.from+i+1}</td><td class="n">${esc(c.id)}${c.docstatus?"":`<div>${pill("warn","Draft")}</div>`}</td>
    <td><b>${esc(c.vendor||"–")}</b><div class="small">${esc(c.contract_type||"")}</div></td>
-   <td>${c._a?`<a href="#asset/${esc(c._a.id)}" data-stop>${esc(c._a.asset_name||c._a.id)}</a>`:"<span class='small'>No asset</span>"}</td>
-   <td class="n">${refText("Work Order Contract",c.work_order,c.work_order_no)}</td><td class="n">${fmtD(c.start_date)}<div class="small">→ ${fmtD(c.end_date)}</div></td>
+   <td>${f.grp?((c.assets||[]).length  ?`${(c.assets||[]).length} asset${(c.assets||[]).length===1?"":"s"}`  :"<span class='small'>No asset</span>"):(c._a?`<a href="#asset/${esc(c._a.id)}" data-stop>${esc(c._a.asset_name||c._a.id)}</a>`:"<span class='small'>No asset</span>")}</td>
+   <td class="n">${esc(c.work_order_no||"–")}</td><td class="n">${fmtD(c.start_date)}<div class="small">→ ${fmtD(c.end_date)}</div></td>
    <td class="r">${c.docstatus?amcPill(c.contract_status,c.days_left).replace(/ · .* left/,"")+`<div class="small n">${c.contract_status==="Upcoming"?"starts "+fmtD(c.start_date):dtext(c.days_left)}</div>`:"<span class='small'>–</span>"}</td>
-   <td class="r n">${inr(c.total_incl_gst)}<div class="small">${esc(c.payment_terms||"")}</div></td>
-   <td class="nowrap n">${c._vd} done / ${c._vp}<div class="small">${esc(c.visit_frequency||"")}</div></td><td>${pill("info",c.renewal_status)}</td><td>${docsHTML("contract",c)}</td></tr>`).join(""):`<tr><td colspan="10" class="empty">No contracts match.</td></tr>`}
-  </tbody></table></div>${pager("contracts",flat.length,"rows")}<p class="small">${rows.length} of ${C().length} contracts</p>`;
+   <td class="r n">${f.grp?inr(c.total_incl_gst):inr(perUnit(c))}<div class="small">${!f.grp&&unitCount(c)>1?`of ${inr(c.total_incl_gst)} · ${unitCount(c)} units<br>`:""}${esc(c.payment_terms||"")}</div></td>
+   <td class="nowrap n">${c._vd} done / ${c._vp}<div class="small">${esc(c.visit_frequency||"")}</div></td><td>${pill("info",c.renewal_status)}</td><td>${docsHTML("contract",c)}</td></tr>`).join(""):`<tr><td colspan="11" class="empty">No contracts match.</td></tr>`}
+  </tbody></table></div>${pager("contracts",f.grp?rows.length:flat.length,f.grp?"contracts":"rows")}<p class="small">${rows.length} of ${C().length} contracts${f.grp?"":` \u00b7 ${flat.length} rows`}</p>`;
 }
 function bindContracts(){
+  const cg=$("#c-grp");
+  if(cg)cg.addEventListener("change",e=>{ST.f.contracts.grp=e.target.checked;ST.pg.contracts.n=1;render()});
   [["#cq","q"],["#c-campus","campus"],["#c-s","s"]].forEach(([s,k])=>$(s).addEventListener("input",e=>{ST.f.contracts[k]=e.target.value;ST.pg.contracts.n=1;const pos=e.target.selectionStart;render();if(s==="#cq"){const el=$("#cq");el.focus();el.setSelectionRange(pos,pos)}}));
 }
 
@@ -680,20 +791,31 @@ function bindContracts(){
 function pVisits(){
   const f=ST.f.visits;
   let rows=V().filter(v=>(!f.asset||v.asset===f.asset)&&(!f.campus||assetById(v.asset)?.campus===f.campus)&&
-    (!f.seg||(f.seg==="overdue"?v.is_overdue:f.seg==="upcoming"?(v.status==="Planned"&&!v.is_overdue&&daysTo(v.planned_date)<=UPCOMING_DAYS):f.seg==="done"?v.status==="Done":true)));
+    (!f.seg||(f.seg==="overdue"?v.is_overdue:f.seg==="upcoming"?(v.status==="Planned"&&!v.is_overdue&&daysTo(v.planned_date)<=UPCOMING_DAYS):f.seg==="done"?v.status==="Done":f.seg==="toapprove"?needsApproval(v):true)));
   const dir=f.seg==="done"||f.seg===""?-1:1;
 
   const later=f.seg==="upcoming"?V().filter(v=>(!f.asset||v.asset===f.asset)&&(!f.campus||assetById(v.asset)?.campus===f.campus)&&v.status==="Planned"&&!v.is_overdue&&daysTo(v.planned_date)>UPCOMING_DAYS).length:0;
   rows.sort((x,y)=>((x.status==="Done"?(x.done_date||x.planned_date):x.planned_date).localeCompare(y.status==="Done"?(y.done_date||y.planned_date):y.planned_date))*dir);
   const pg=pageOf("visits",rows.length),page=rows.slice(pg.from,pg.to);
-  return `<div class="vh"><span class="dt">AMC Visit</span><span class="sp"></span>${can("visit","c")?`<button class="btn pri" data-new="visit">${IC.plus}Log visit</button>`:""}</div>
-  <div class="toolbar"><div class="seg" id="v-seg" role="group" aria-label="Visit status">${[["overdue","Overdue"],["upcoming","Upcoming"],["done","Done"],["","All"]].map(([k,l])=>`<button data-v="${k}" aria-pressed="${f.seg===k}">${l}</button>`).join("")}</div>
-   ${sel("v-asset",A().slice().sort((a,b)=>a.asset_name.localeCompare(b.asset_name)).map(a=>[a.id,`${a.id} · ${a.asset_name}`]),f.asset,"All assets")}${sel("v-campus",campusesOf(A()),f.campus,"All campuses")}</div>
-  <div class="tw"><table><thead><tr><th>Date</th><th>Visit</th><th>Asset</th><th>Type</th><th>AMC / vendor</th><th>Status</th><th>Engineer</th><th>Work done / readings</th><th class="r">Charge</th></tr></thead><tbody>
-  ${page.length?page.map(v=>{const a=assetById(v.asset);return `<tr data-open="visit:${esc(v.id)}" tabindex="0"><td class="n">${fmtD(v.status==="Done"?(v.done_date||v.planned_date):v.planned_date)}${v.status==="Done"&&v.done_date!==v.planned_date?`<div class="small">planned ${fmtD(v.planned_date)}</div>`:""}</td><td class="n">${esc(v.id)}</td>
+  return `<div class="vh"><span class="sp"></span>${can("visit","c")?`<button class="btn pri" data-new="visit">${IC.plus}Log visit</button>`:""}</div>
+  <div class="toolbar"><div class="seg" id="v-seg" role="group" aria-label="Visit status">${[["overdue","Overdue"],["upcoming","Upcoming"],["done","Done"],["toapprove","Awaiting approval"],["","All"]].map(([k,l])=>`<button data-v="${k}" aria-pressed="${f.seg===k}">${l}</button>`).join("")}</div>
+   ${sel("v-asset",[...new Set(V().map(v=>v.asset))].map(id=>assetById(id)).filter(Boolean).sort((a,b)=>a.asset_name.localeCompare(b.asset_name)).map(a=>[a.id,`${a.id} · ${a.asset_name}`]),f.asset,"All assets")}${sel("v-campus",campusesOf(A()),f.campus,"All campus")}</div>
+  <div class="tw"><table><thead><tr><th class="r" style="width:48px">#</th><th>Date</th><th>Visit</th><th>Asset</th><th>Type</th><th>AMC / vendor</th><th>Status</th><th>Approval</th><th>Engineer</th><th>Work done / readings</th><th class="r">Charge</th></tr></thead><tbody>
+  ${page.length?page.map((v,i)=>{const a=assetById(v.asset);return `<tr data-open="visit:${esc(v.id)}" tabindex="0"><td class="n small">${pg.from+i+1}</td><td class="n">${fmtD(v.status==="Done"?(v.done_date||v.planned_date):v.planned_date)}${v.status==="Done"&&v.done_date!==v.planned_date?`<div class="small">planned ${fmtD(v.planned_date)}</div>`:""}</td><td class="n">${esc(v.id)}</td>
    <td>${a?`<a href="#asset/${esc(a.id)}" data-stop>${esc(a.asset_name)}</a><div class="small">${esc(a.campus)}</div>`:"–"}</td><td>${esc(visitTypeText(v))}</td><td>${v.amc_contract?`${esc(contractById(v.amc_contract)?.vendor||v.amc_contract)}<div class="small n">${esc(v.amc_contract)}</div>`:"<span class='small'>No AMC</span>"}</td>
-   <td>${visitPill(v)}</td><td>${esc(v.engineer||"")}</td><td>${esc(v.work_done||"")}${v.readings_remarks?`<div class="small">${esc(v.readings_remarks)}</div>`:""}</td><td class="r n">${v.extra_charge?inr(v.extra_charge):""}</td></tr>`}).join(""):`<tr><td colspan="9" class="empty">No visits here.</td></tr>`}
+   <td>${visitPill(v)}</td><td>${apPill(v)}</td><td>${esc(v.engineer||"")}</td><td>${esc(v.work_done||"")}${v.readings_remarks?`<div class="small">${esc(v.readings_remarks)}</div>`:""}</td><td class="r n">${v.extra_charge?inr(v.extra_charge):""}</td></tr>`}).join(""):`<tr><td colspan="11" class="empty">No visits here.</td></tr>`}
   </tbody></table></div>${pager("visits",rows.length,"visits")}${later?`<p class="small">${later} more planned after ${UPCOMING_DAYS} days — see All</p>`:""}`;
+}
+function pAssetTypes(){
+  const rows=ATYPES.slice(),all=A();
+  const pg=pageOf("assettypes",rows.length),page=rows.slice(pg.from,pg.to);
+  return `<div class="vh"><span class="sp"></span>${can("assettype","c")?`<button class="btn pri" data-new="assettype">${IC.plus}New Asset Type</button>`:""}</div>
+  <div class="tw"><table><thead><tr><th class="r" style="width:48px">#</th><th>Asset type</th><th>ID prefix</th><th class="r">Assets</th><th>Status</th><th>Description</th></tr></thead><tbody>
+  ${page.length?page.map((t,i)=>`<tr data-open="assettype:${esc(t.id||t.name)}" tabindex="0"><td class="n small">${pg.from+i+1}</td><td><b>${esc(t.name)}</b></td><td class="n">${esc(t.id_prefix||"")}</td>
+   <td class="r n">${all.filter(a=>a.asset_type===t.name).length}</td>
+   <td>${t.disabled?pill("mute","Disabled"):pill("ok","Active")}</td>
+   <td class="small">${esc(t.description||"")}</td></tr>`).join(""):`<tr><td colspan="6" class="empty">No asset types yet.</td></tr>`}
+  </tbody></table></div>${pager("assettypes",rows.length,"types")}`;
 }
 function bindVisits(){
   $$("#v-seg button").forEach(b=>b.addEventListener("click",()=>{ST.f.visits.seg=b.dataset.v;ST.pg.visits.n=1;render()}));
@@ -726,26 +848,27 @@ function reportRows(kind){
   });
 }
 const REPORTS={
-  coverage:{t:"Asset Coverage",cols:["Asset ID","Asset","Type","Campus","AMC","Vendor","AMC ends","Warranty","Last visit","Next visit"],note:"red = expired or ≤ 30 days · amber = 31–90 days · green = active (more than 90 days)"},
-  renewals:{t:"Renewals Due",cols:["Type","Reference","Asset(s)","Campus","Vendor / provider","Ends on","Days left","Renewal status","Value incl. GST"],note:"AMC contracts and warranties ending in the next N days"},
-  vsched:{t:"Visit Schedule",cols:["Planned date","Visit","Asset","Campus","Type","Vendor","Status","Engineer"],note:"overdue visits and visits planned in the next N days"}
+  coverage:{t:"Asset Coverage",cols:["Asset ID","Asset","Type","Campus","AMC","Vendor","AMC ends","Warranty","Last visit","Next visit"]},
+  renewals:{t:"Renewals Due",cols:["Type","Reference","Asset(s)","Campus","Vendor / provider","Ends on","Days left","Renewal status","Value incl. GST"]},
+  vsched:{t:"Visit Schedule",cols:["Planned date","Visit","Asset","Campus","Type","Vendor","Status","Engineer"]}
 };
 function pReport(kind){
   const f=ST.rep[kind],R=REPORTS[kind],rows=reportRows(kind);
+  const pg=pageOf(kind,rows.length),page=rows.slice(pg.from,pg.to);
   const extra=kind==="renewals"?`${sel("r-days",[30,60,90,180,365].map(n=>[String(n),`Next ${n} days`]),String(f.days))}<label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="r-exp" ${f.expired?"checked":""}> Include already ended</label>`
     :kind==="vsched"?sel("r-days",[7,15,30,60,90].map(n=>[String(n),`Upcoming ${n} days`]),String(f.days)):"";
-  return `<div class="vh"><span class="dt">Script Report</span><span class="sp"></span><button class="btn sm" id="r-xls">${IC.csv}${CFG.proto?"Copy for Excel":"Download Excel"}</button></div>
-  <div class="toolbar">${sel("r-campus",campusesOf(A()),f.campus,"All campuses")}${sel("r-type",ASSET_TYPES,f.type,"All asset types")}${extra}</div>
-  <p class="small" style="margin:-4px 0 10px">${esc(R.note)}</p>
-  <div class="tw"><table><thead><tr>${R.cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>
-  ${rows.length?rows.map(r=>`<tr class="${r.cls?"row-"+r.cls:""}">${r.cells.map((c,i)=>`<td class="${/^\d|₹/.test(String(c).replace(/<[^>]*>/g,""))&&!/[A-Za-z]{4,}/.test(String(c).replace(/<[^>]*>/g,""))?"n":""}">${c}</td>`).join("")}</tr>`).join(""):`<tr><td colspan="${R.cols.length}" class="empty">Nothing to show for these filters.</td></tr>`}
-  </tbody></table></div><p class="small">${rows.length} row(s)</p>`;
+  return `<div class="vh"><span class="sp"></span><button class="btn sm" id="r-xls">${IC.csv}${CFG.proto?"Copy for Excel":"Download Excel"}</button></div>
+  <div class="toolbar">${sel("r-campus",campusesOf(A()),f.campus,"All campus")}${sel("r-type",ASSET_TYPES,f.type,"All asset types")}${extra}</div>
+  <div class="tw"><table><thead><tr><th class="r" style="width:48px">#</th>${R.cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>
+  ${page.length?page.map((r,ri)=>`<tr class="${r.cls?"row-"+r.cls:""}"><td class="n small">${pg.from+ri+1}</td>${r.cells.map((c,i)=>`<td class="${/^\d|₹/.test(String(c).replace(/<[^>]*>/g,""))&&!/[A-Za-z]{4,}/.test(String(c).replace(/<[^>]*>/g,""))?"n":""}">${c}</td>`).join("")}</tr>`).join(""):`<tr><td colspan="${R.cols.length+1}" class="empty">Nothing to show for these filters.</td></tr>`}
+  </tbody></table></div>${pager(kind,rows.length,"rows")}`;
 }
 function bindReport(kind){
   const f=ST.rep[kind];
-  $("#r-campus").addEventListener("input",e=>{f.campus=e.target.value;render()});
-  $("#r-type").addEventListener("input",e=>{f.type=e.target.value;render()});
-  const d=$("#r-days");if(d)d.addEventListener("input",e=>{f.days=+e.target.value;render()});
+  const back1=()=>{ST.pg[kind].n=1};
+  $("#r-campus").addEventListener("input",e=>{f.campus=e.target.value;back1();render()});
+  $("#r-type").addEventListener("input",e=>{f.type=e.target.value;back1();render()});
+  const d=$("#r-days");if(d)d.addEventListener("input",e=>{f.days=+e.target.value;back1();render()});
   const x=$("#r-exp");if(x)x.addEventListener("input",e=>{f.expired=e.target.checked;render()});
   $("#r-xls").addEventListener("click",async()=>{
     const rows=reportRows(kind),data=[REPORTS[kind].cols,...rows.map(r=>r.csv.map(v=>v==null?"":v))];
@@ -758,7 +881,7 @@ function bindReport(kind){
 /* ============ forms ============ */
 const FORMS={
  vendor:{name:"Vendor",perm:"vendor",sections:[
-  {t:"Vendor",f:[{k:"vendor_type",l:"Vendor type",t:"select",req:1,opts:["Company","Individual"]},{k:"vendor_name",l:"Vendor / Supplier name",t:"text",req:1,span:2,ph:"e.g. Ion Exchange"}]},
+  {t:"Vendor",f:[{k:"vendor_type",l:"Vendor type",t:"select",req:1,opts:["Company","Individual"]},{k:"vendor_name",l:"Vendor / Supplier name",t:"text",req:1,span:2,ph:"e.g. Ion Exchange",dl:()=>SUPPLIERS}]},
   {t:"Primary Contact Details",f:[{k:"first_name",l:"First name",t:"text"},{k:"last_name",l:"Last name",t:"text"},{k:"email_id",l:"Email id",t:"text",ph:"name@company.com"},{k:"mobile_no",l:"Mobile number",t:"text",ph:"10 digits"}]},
   {t:"Primary Address Details",f:[{k:"address_line_1",l:"Address line 1",t:"text",span:2},{k:"address_line_2",l:"Address line 2",t:"text",span:2},{k:"city",l:"City",t:"text"},{k:"state",l:"State / Province",t:"text"},{k:"zip_code",l:"ZIP code",t:"text"},{k:"country",l:"Country",t:"text"}]},
   {t:"Notes",f:[{k:"notes",l:"Notes",t:"textarea",span:2}]}
@@ -766,22 +889,30 @@ const FORMS={
  asset:{name:"Asset",perm:"asset",sections:[
   {t:"Identity",f:[{k:"id",l:"Asset code",t:"ro"},{k:"asset_name",l:"Asset name",t:"text",req:1,span:2,ph:"e.g. Lift – D Building"},{k:"asset_type",l:"Asset type",t:"select",req:1,opts:()=>ASSET_TYPES},{k:"asset_type_other",l:"Please specify the type",t:"text",span:2,otherFor:"asset_type",ph:"e.g. Chiller plant"},{k:"capacity",l:"Capacity",t:"text",ph:"884 kg, 200 KVA"},{k:"make",l:"Make",t:"text"},{k:"model",l:"Model",t:"text"},{k:"serial_no",l:"Serial no.",t:"text"},{k:"asset_status",l:"Asset status",t:"select",opts:["In use","Standby","Under repair","Retired"]}]},
   {t:"Location",f:[{k:"campus",l:"Campus (Company)",t:"link",req:1,span:2,opts:()=>COMPANIES},{k:"site_building",l:"Site / building",t:"text"},{k:"exact_location",l:"Exact location",t:"text",ph:"Machine room, terrace"}]},
-  {t:"Purchase",hint:"Choosing a Purchase Order or Purchase Invoice fills supplier, date and cost, only where they are still empty.",f:[{k:"purchase_order",l:"Purchase Order",t:"link",opts:()=>POS.map(p=>p.name)},{k:"purchase_invoice",l:"Purchase Invoice",t:"link",opts:()=>PIS.map(p=>p.name)},{k:"purchase_order_no",l:"PO no. (as per records)",t:"text"},{k:"purchase_invoice_no",l:"Invoice no. (as per records)",t:"text"},{k:"supplier",l:"Supplier / Vendor",t:"link",span:2,opts:()=>VENDORS},{k:"purchase_date",l:"Purchase date",t:"date"},{k:"installation_date",l:"Installation date",t:"date"},{k:"purchase_cost",l:"Purchase cost (₹)",t:"number"},{k:"expected_life_years",l:"Expected life (years)",t:"number"},{k:"erpnext_asset",l:"ERPNext Asset (optional)",t:"link",span:2,opts:()=>ERP_ASSETS}]},
-  {t:"Warranty",f:[{k:"warranty_start",l:"Warranty start",t:"date"},{k:"warranty_end",l:"Warranty end",t:"date"},{k:"warranty_provider",l:"Warranty provider",t:"text",span:2},{k:"warranty_terms",l:"Warranty terms",t:"textarea",span:4}]},
-  {t:"Attachments",hint:"Invoice, manual, warranty card or any other paper for this asset.",f:[{k:"attachments",l:"Files",t:"attach",multi:1,span:4}]},
-  {t:"Computed",only:"existing",f:[{k:"warranty_status",l:"Warranty status",t:"ro"},{k:"current_amc",l:"Current AMC",t:"ro"},{k:"amc_status",l:"AMC status",t:"ro"},{k:"amc_days_left",l:"AMC days left",t:"ro"},{k:"last_visit_date",l:"Last visit date",t:"ro"},{k:"next_visit_date",l:"Next visit date",t:"ro"},{k:"total_cost_of_ownership",l:"Total cost of ownership",t:"ro"}]}
+  {t:"Purchase",f:[{k:"purchase_order_no",l:"Purchase Order no.",t:"text",span:2,ph:"e.g. GHREMF/PUNE/PO/26-27-0094"},{k:"purchase_invoice_no",l:"Purchase Invoice no.",t:"text",span:2,ph:"e.g. 00864"},{k:"supplier",l:"Supplier / Vendor",t:"link",span:2,opts:()=>VENDORS},{k:"purchase_date",l:"Purchase date",t:"date"},{k:"installation_date",l:"Installation date",t:"date"},{k:"purchase_cost",l:"Purchase cost (₹)",t:"number",money:1},{k:"expected_life_years",l:"Expected life (years)",t:"number"}]},
+  {t:"Warranty",f:[{k:"warranty_start",l:"Warranty start",t:"date"},{k:"warranty_end",l:"Warranty end",t:"date"},{k:"warranty_provider",l:"Warranty provider",t:"text",span:2},{k:"warranty_terms",l:"Warranty terms",t:"textarea",span:4},{k:"remarks",l:"Remarks",t:"textarea",span:4,ph:"Anything worth noting about this asset"}]},
+  {t:"Attachments",f:[{k:"attachments",l:"Files",t:"attach",multi:1,span:4}]},
+  {t:"Computed",only:"existing",f:[{k:"warranty_status",l:"Warranty status",t:"ro"},{k:"current_amc",l:"Current AMC",t:"ro"},{k:"amc_status",l:"AMC status",t:"ro"},{k:"amc_days_left",l:"AMC days left",t:"ro"},{k:"last_visit_date",l:"Last visit date",t:"ro"},{k:"next_visit_date",l:"Next visit date",t:"ro"}]}
  ]},
  contract:{name:"AMC Contract",perm:"contract",sections:[
-  {t:"Work order and vendor",f:[{k:"work_order",l:"Work Order Contract",t:"link",span:2,opts:()=>WOS.map(w=>w.name)},{k:"vendor",l:"Vendor",t:"link",req:1,span:2,opts:()=>VENDORS},{k:"work_order_no",l:"WO no. (as per records)",t:"text",span:2},{k:"vendor_contact",l:"Vendor contact",t:"text"},{k:"vendor_phone",l:"Vendor phone",t:"text"},{k:"vendor_email",l:"Vendor email",t:"text"},{k:"quotation_ref",l:"Quotation ref.",t:"text"},{k:"wo_date",l:"WO date",t:"date"},{k:"contract_type",l:"Contract type",t:"select",opts:["Comprehensive","Non-comprehensive","Labour only"],blank:1}]},
+  {t:"Work order and vendor",f:[{k:"vendor",l:"Vendor",t:"link",req:1,span:2,opts:()=>VENDORS},{k:"work_order_no",l:"Work Order no.",t:"text",span:2,ph:"e.g. GHREMF/PUNE/STR/25-26/61"},{k:"vendor_contact",l:"Vendor contact",t:"text"},{k:"vendor_phone",l:"Vendor phone",t:"text"},{k:"vendor_email",l:"Vendor email",t:"text"},{k:"quotation_ref",l:"Quotation ref.",t:"text"},{k:"wo_date",l:"WO date",t:"date"},{k:"contract_type",l:"Contract type",t:"select",opts:["Comprehensive","Non-comprehensive","Labour only"],blank:1}]},
   {t:"Assets covered",f:[{k:"assets",l:"Assets (child table: AMC Contract Asset)",t:"table",span:4}]},
-  {t:"Period and value",f:[{k:"start_date",l:"Start date",t:"date",req:1},{k:"end_date",l:"End date",t:"date",req:1},{k:"remind_before_days",l:"Remind before (days)",t:"number"},{k:"yearly_escalation_percent",l:"Yearly escalation %",t:"number"},{k:"value_excl_gst",l:"Value excl. GST (₹)",t:"number",req:1},{k:"gst_percent",l:"GST %",t:"number"},{k:"total_incl_gst",l:"Total incl. GST",t:"ro"},{k:"payment_terms",l:"Payment terms",t:"select",opts:PAY_TERMS,blank:1}]},
-  {t:"Service terms",f:[{k:"visit_frequency",l:"Visit frequency",t:"select",opts:["Monthly","Quarterly","Half yearly","Yearly","On call"],blank:1},{k:"visits_per_year",l:"Visits per year",t:"number"},{k:"extra_visit_charge",l:"Extra visit charge (₹)",t:"number"},{k:"breakdown_response",l:"Breakdown response",t:"text",ph:"within 8 hrs"},{k:"scope",l:"Scope",t:"textarea",span:2},{k:"exclusions",l:"Exclusions",t:"textarea",span:2},{k:"notes",l:"Notes",t:"textarea",span:4}]},
-  {t:"Documents",hint:"Scans of the signed work order, agreement, quotation or insurance papers. The printable contract sheet and renewal letter are the buttons at the bottom of a saved contract.",f:[{k:"documents",l:"Attached documents",t:"attach",multi:1,span:4}]},
+  {t:"Period and value",f:[{k:"start_date",l:"Start date",t:"date",req:1},{k:"end_date",l:"End date",t:"date",req:1},{k:"remind_before_days",l:"Remind before (days)",t:"number"},{k:"yearly_escalation_percent",l:"Yearly escalation %",t:"number"},{k:"value_excl_gst",l:"Value excl. GST (₹)",t:"number",req:1,money:1},{k:"gst_percent",l:"GST %",t:"number"},{k:"total_incl_gst",l:"Total incl. GST",t:"ro"},{k:"payment_terms",l:"Payment terms",t:"select",opts:PAY_TERMS,blank:1}]},
+  {t:"Service terms",f:[{k:"visit_frequency",l:"Visit frequency",t:"select",opts:["Monthly","Quarterly","Half yearly","Yearly","On call"],blank:1},{k:"visits_per_year",l:"Visits per year",t:"number"},{k:"extra_visit_charge",l:"Extra visit charge (₹)",t:"number",money:1},{k:"breakdown_response",l:"Breakdown response",t:"text",ph:"within 8 hrs"},{k:"scope",l:"Scope",t:"textarea",span:2},{k:"exclusions",l:"Exclusions",t:"textarea",span:2},{k:"notes",l:"Notes",t:"textarea",span:4}]},
+  {t:"Documents",f:[{k:"documents",l:"Attached documents",t:"attach",multi:1,span:4}]},
   {t:"Renewal and status",f:[{k:"renewal_status",l:"Renewal status",t:"select",opts:RENEWAL},{k:"previous_contract",l:"Previous contract",t:"link",opts:()=>DB.contracts.map(c=>c.id)},{k:"next_contract",l:"Next contract",t:"ro"},{k:"contract_status",l:"Contract status",t:"ro"},{k:"days_left",l:"Days left",t:"ro"}]}
+ ]},
+ assettype:{name:"Asset Type",perm:"assettype",sections:[
+  {t:"Asset type",f:[
+   {k:"type_name",l:"Asset type",t:"text",req:1,span:2,ph:"e.g. Solar / Rooftop"},
+   {k:"id_prefix",l:"ID prefix",t:"text",req:1,ph:"e.g. SOL"},
+   {k:"disabled",l:"Disabled",t:"select",opts:[["0","No"],["1","Yes"]]},
+   {k:"description",l:"Description",t:"textarea",span:4}]}
  ]},
  visit:{name:"AMC Visit",perm:"visit",sections:[
   {t:"Visit",f:[{k:"asset",l:"Asset",t:"link",req:1,span:2,opts:()=>A().slice().sort((a,b)=>a.asset_name.localeCompare(b.asset_name)).map(a=>[a.id,`${a.id} · ${a.asset_name}`])},{k:"amc_contract",l:"AMC Contract (covering this asset)",t:"link",span:2,opts:()=>[]},{k:"visit_type",l:"Visit type",t:"select",opts:VISIT_TYPES},{k:"visit_type_other",l:"Please specify the visit type",t:"text",span:2,otherFor:"visit_type",ph:"e.g. Water tank cleaning"},{k:"status",l:"Status",t:"select",opts:[["Planned","Upcoming"],"Done","Missed","Cancelled"]},{k:"planned_date",l:"Planned date",t:"date",req:1},{k:"done_date",l:"Done date",t:"date"},{k:"is_overdue",l:"Overdue",t:"ro"}]},
-  {t:"Work record",f:[{k:"engineer",l:"Engineer",t:"text",span:2},{k:"hours_on_site",l:"Hours on site",t:"number"},{k:"extra_charge",l:"Extra charge (₹)",t:"number"},{k:"work_done",l:"Work done",t:"textarea",span:2},{k:"parts_replaced",l:"Parts replaced",t:"textarea",span:2},{k:"readings_remarks",l:"Readings / remarks",t:"textarea",span:2,ph:"TDS, pH, hour meter"},{k:"next_action",l:"Next action",t:"textarea",span:2},{k:"service_report",l:"Service report",t:"attach",span:4}]}
+  {t:"Work record",f:[{k:"engineer",l:"Engineer",t:"text",span:2},{k:"hours_on_site",l:"Hours on site",t:"number"},{k:"extra_charge",l:"Extra charge (₹)",t:"number",money:1},{k:"work_done",l:"Work done",t:"textarea",span:2},{k:"parts_replaced",l:"Parts replaced",t:"textarea",span:2},{k:"readings_remarks",l:"Readings / remarks",t:"textarea",span:2,ph:"TDS, pH, hour meter"},{k:"next_action",l:"Next action",t:"textarea",span:2},{k:"service_report",l:"Service report",t:"attach",span:4}]},
+  {t:"Approval",only:"existing",f:[{k:"approval_status",l:"Approval status",t:"ro"},{k:"approved_by",l:"Approved by",t:"ro"},{k:"approved_on",l:"Approved on",t:"ro"},{k:"approval_remarks",l:"Approval remarks",t:"textarea",span:4}]}
  ]}
 };
 const allF=k=>FORMS[k].sections.flatMap(s=>s.f);
@@ -818,7 +949,13 @@ function fieldHTML(kind,f,rec){
   else if(f.t==="textarea")inp=`<textarea id="${id}" placeholder="${esc(f.ph||"")}"></textarea>`;
   else if(f.t==="table")inp=`<div id="f_ct"></div>`;
   else if(f.t==="attach")inp=`<div class="attach" id="${id}"></div><div><button type="button" class="btn sm" data-attach="${f.k}">${IC.plus}Attach file</button><input type="file" id="file_${f.k}" ${f.multi?"multiple":""} hidden></div>`;
-  else inp=`<input id="${id}" type="${f.t==="number"?"number":f.t==="date"?"date":"text"}" ${f.t==="number"?'step="any" min="0"':""} placeholder="${esc(f.ph||"")}">`;
+  else{
+    const dl=f.dl?(typeof f.dl==="function"?f.dl():f.dl):null;
+    const sugg=dl&&dl.length;
+    if(sugg)CB[f.k]=dl;
+    inp=`<input id="${id}" type="${f.money?"text":f.t==="number"?"number":f.t==="date"?"date":"text"}" ${f.money?'inputmode="decimal" data-money="1"':f.t==="number"?'step="any" min="0"':""} placeholder="${esc(f.ph||"")}"${sugg?` data-cb="${f.k}" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list"`:""}>`;
+    if(sugg)inp=`<div class="cb">${inp}<div class="cbp" id="cb_${f.k}" role="listbox" hidden></div></div>`;
+  }
   return `<div class="f${span}"${f.otherFor?` data-other-for="${f.otherFor}" hidden`:""}><label for="${id}">${esc(f.l)}${req}</label>${inp}</div>`;
 }
 function renderAttach(k){
@@ -829,10 +966,35 @@ function renderAttach(k){
 function renderCT(){
   const el=$("#f_ct");if(!el)return;
   const dis=FM.ro||FM.ctLocked?"disabled":"";
-  const opts=DB.assets.slice().sort((a,b)=>a.asset_name.localeCompare(b.asset_name));
   el.innerHTML=`<table class="ct"><thead><tr><th style="width:36px">#</th><th>Asset</th><th>Asset name</th><th>Campus</th><th style="width:44px"></th></tr></thead><tbody>
-   ${FM.ct.map((id,i)=>{const a=assetById(id);return `<tr><td class="n">${i+1}</td><td><div class="lk"><select data-ctsel="${i}" aria-label="Asset" ${dis}><option value="">Select asset…</option>${opts.map(o=>`<option value="${esc(o.id)}" ${o.id===id?"selected":""}>${esc(o.id)}</option>`).join("")}</select>${id?`<button type="button" class="lkopen" data-ctopen="${i}" title="Open asset" aria-label="Open asset ${esc(id)}">${IC.open}</button>`:""}</div></td><td>${a?esc(a.asset_name):"<span class='small'>–</span>"}</td><td>${a?esc(a.campus):"<span class='small'>–</span>"}</td><td>${dis?"":`<button type="button" class="iconbtn" data-ctdel="${i}" aria-label="Remove row" style="width:32px;height:32px">${IC.x}</button>`}</td></tr>`}).join("")||`<tr><td colspan="5" class="empty">No assets yet.</td></tr>`}
+   ${FM.ct.map((id,i)=>{const a=assetById(id);return `<tr><td class="n">${i+1}</td><td><div class="lk ctpick"><input type="text" data-ctq="${i}" autocomplete="off" aria-label="Asset" placeholder="Type code, name or serial" value="${esc(id||"")}" ${dis}><div class="cbp ctcb" id="ctcb_${i}" role="listbox" hidden></div>${id?`<button type="button" class="lkopen" data-ctopen="${i}" title="Open asset" aria-label="Open asset ${esc(id)}">${IC.open}</button>`:""}</div></td><td>${a?esc(a.asset_name):"<span class='small'>–</span>"}</td><td>${a?esc(a.campus):"<span class='small'>–</span>"}</td><td>${dis?"":`<button type="button" class="iconbtn" data-ctdel="${i}" aria-label="Remove row" style="width:32px;height:32px">${IC.x}</button>`}</td></tr>`}).join("")||`<tr><td colspan="5" class="empty">No assets yet.</td></tr>`}
    </tbody></table>${dis?"":`<div style="margin-top:8px"><button type="button" class="btn sm" id="ctAdd">${IC.plus}Add row</button></div>`}`;
+}
+function ctShow(i,q){
+  const box=$("#ctcb_"+i);if(!box)return;
+  const list=assetSearch(q,50);
+  box.innerHTML=list.length?list.map((a,k)=>`<div data-ctv="${i}|${esc(a.id)}" role="option" class="${k===0?"on":""}"><b>${esc(a.id)}</b> · ${esc(a.asset_name)}<span class="small"> — ${esc([a.campus,a.site_building,a.serial_no].filter(Boolean).join(" · "))}</span></div>`).join("")
+    :`<div class="none">No asset matches.</div>`;
+  box.hidden=false;box.scrollTop=0;
+}
+function ctHide(){$$(".ctcb").forEach(b=>{b.hidden=true})}
+/* app ki apni suggestion list — browser ka datalist theme nahi leta tha */
+const CB={};
+function cbShow(k,q){
+  const box=$("#cb_"+k),el=$("#f_"+k);if(!box)return;
+  const t=(q||"").trim().toLowerCase();
+  const all=CB[k]||[];
+  const list=(t?all.filter(o=>o.toLowerCase().includes(t)):all).slice(0,60);
+  box.innerHTML=list.length
+    ?list.map((o,i)=>`<div data-cbv="${esc(o)}" role="option" class="${i===0?"on":""}">${esc(o)}</div>`).join("")
+    :`<div class="none">No match — type any name you like.</div>`;
+  box.hidden=false;box.scrollTop=0;if(el)el.setAttribute("aria-expanded","true");
+}
+function cbHide(){$$(".cbp").forEach(b=>{if(!b.hidden){b.hidden=true;const el=$("#f_"+b.id.slice(3));if(el)el.setAttribute("aria-expanded","false")}})}
+function cbPick(el){
+  const box=el.parentElement,k=box.id.slice(3),inp=$("#f_"+k);
+  if(inp){inp.value=el.dataset.cbv;inp.dispatchEvent(new Event("change",{bubbles:true}))}
+  cbHide();if(inp)inp.focus();
 }
 function amcOptionsForAsset(assetId,cur){
   const s=$("#f_amc_contract");if(!s)return;
@@ -849,45 +1011,53 @@ function initialAttach(kind,f,rec){
 }
 
 function openForm(kind,id,defaults){
-  const src=id?(kind==="asset"?assetById(id):kind==="contract"?contractById(id):kind==="vendor"?vendorById(id):DB.visits.find(v=>v.id===id)):null;
+  const src=id?(kind==="asset"?assetById(id):kind==="contract"?contractById(id):kind==="vendor"?vendorById(id):kind==="assettype"?assetTypeById(id):DB.visits.find(v=>v.id===id)):null;
   if(id&&!src)return;
-  const rec=src?JSON.parse(JSON.stringify(src)):Object.assign(kind==="asset"?blankAsset():kind==="contract"?blankContract():kind==="vendor"?blankVendor():blankVisit(),defaults||{});
+  const rec=src?JSON.parse(JSON.stringify(src)):Object.assign(kind==="asset"?blankAsset():kind==="contract"?blankContract():kind==="vendor"?blankVendor():kind==="assettype"?blankAssetType():blankVisit(),defaults||{});
   const ro=!(id?can(FORMS[kind].perm,"u"):can(FORMS[kind].perm,"c"));
   const submittedContract=kind==="contract"&&rec.docstatus===1;
-  FM={kind,id:id||"",rec,ro,att:{},rm:[],ct:kind==="contract"?(rec.assets||[]).map(r=>r.asset):[],armed:false,ctLocked:submittedContract,noattach:ro&&!(kind==="contract"&&can("contract","u"))};
+  FM={kind,id:id||"",rec,ro,att:{},rm:[],ct:kind==="contract"?(rec.assets||[]).map(r=>r.asset):[],
+    armed:false,ctLocked:submittedContract,
+    noattach:ro&&!(kind==="contract"&&can("contract","u"))};
   const F=FORMS[kind];
-  $("#mTitle").textContent=id?(kind==="asset"?`${rec.asset_name}`:kind==="vendor"?`${rec.vendor_name||rec.id}`:kind==="contract"?`${rec.id} · ${rec.vendor||""}`:`${rec.id} · ${assetById(rec.asset)?.asset_name||""}`):`New ${F.name}`;
-  $("#mBadge").innerHTML=kind==="contract"?(rec.docstatus?"":pill("warn",id?"Draft":"Not saved")):id?`<span class="dt">${esc(id)}</span>`:"";
-  $("#mForm").innerHTML=F.sections.filter(s=>s.only!=="existing"||id).map(s=>`<div class="fs"><h4>${esc(s.t)}</h4>${s.hint?`<p class="small" style="margin:-4px 0 10px">${esc(s.hint)}</p>`:""}<div class="fg">${s.f.map(f=>fieldHTML(kind,f,rec)).join("")}</div></div>`).join("");
+  $("#mTitle").textContent=id?(kind==="asset"?`${rec.asset_name}`:kind==="vendor"?`${rec.vendor_name||rec.id}`:kind==="contract"?`${rec.id} · ${rec.vendor||""}`:kind==="assettype"?`${rec.type_name||rec.id}`:`${rec.id} · ${assetById(rec.asset)?.asset_name||""}`):`New ${F.name}`;
+  $("#mBadge").innerHTML=kind==="contract"?(rec.docstatus?(id?`<span class="dt">${esc(id)}</span>`:""):pill("warn",id?"Draft":"Not saved")):id?`<span class="dt">${esc(id)}</span>`:"";
+  $("#mForm").innerHTML=F.sections.filter(s=>s.only!=="existing"||id).map(s=>`<div class="fs"><h4>${esc(s.t)}</h4><div class="fg">${s.f.map(f=>fieldHTML(kind,f,rec)).join("")}</div></div>`).join("");
   allF(kind).forEach(f=>{
     if(["ro","table","attach"].includes(f.t)){if(f.t==="attach"){FM.att[f.k]=initialAttach(kind,f,rec);renderAttach(f.k)}return}
     const el=$("#f_"+f.k);if(!el)return;const v=rec[f.k]==null?"":rec[f.k];
     if(el.tagName==="SELECT"&&v!==""&&![...el.options].some(o=>o.value===String(v)))el.add(new Option(String(v),String(v)));
-    el.value=v;
+    el.value=f.money?fmtMoney(v):v;
   });
   syncLinkBtns();syncOther();
   if(kind==="contract")renderCT();
   if(kind==="visit"){amcOptionsForAsset(rec.asset,rec.amc_contract)}
   const ex=$("#mExtra");ex.innerHTML="";
   const btn=(idn,l,cls)=>`<button type="button" class="btn ${cls||""}" id="${idn}">${l}</button>`;
-  if(kind==="contract"&&id){ex.innerHTML=(can("contract","u")?btn("xGen","Generate Visit Schedule"):"")+(can("contract","c")?btn("xRen","Create Renewal"):"")+btn("xSheet","Contract sheet")+btn("xLetter","Renewal letter")+(!rec.docstatus&&can("contract","s")?btn("xSub","Submit","pri"):"")}
-  if(kind==="visit"&&id&&rec.status!=="Done"&&!ro)ex.innerHTML=btn("xDone","Mark done today");
+  if(kind==="contract"&&id){ex.innerHTML=(can("contract","u")?btn("xGen","Generate Visit Schedule"):"")+(can("contract","c")?btn("xRen","Create Renewal"):"")+btn("xSheet","Contract sheet")+btn("xLetter","Renewal letter")+(!rec.docstatus&&can("contract","s")?btn("xSub","Approve &amp; Submit","pri"):"")+(rec.docstatus===1&&can("contract","x")?btn("xCan","Cancel contract"):"")}
+  if(kind==="visit"&&id){const parts=[];
+    if(rec.status!=="Done"&&!ro)parts.push(btn("xDone","Mark done today"));
+    if(CAN_APPROVE&&rec.approval_status!=="Approved"&&rec.done_date)parts.push(btn("xVOk","Approve visit","pri"));
+    if(CAN_APPROVE&&rec.approval_status!=="Rejected")parts.push(btn("xVNo","Reject visit"));
+    ex.innerHTML=parts.join("");}
   $("#mDel").hidden=!id||!can(F.perm,"d");$("#mDel").textContent="Delete";
   $("#mSave").textContent=id?"Save":"Save "+F.name;
   $("#mSave").disabled=ro;
   setMsg(ro?"View only. Your role cannot change this record.":"");
   if(ro)$$("#mForm input,#mForm select,#mForm textarea,#mForm button:not(.lkopen)").forEach(e=>{e.disabled=true});
   if(submittedContract&&!ro){
-    // a submitted contract keeps most fields locked; only the "allow on submit" fields stay editable
+    // approved contract: sab kuch lock. badalna ho to Cancel karke Amend.
     allF("contract").forEach(f=>{if(AFTER_SUBMIT.includes(f.k)||["ro","table","attach"].includes(f.t))return;const el=$("#f_"+f.k);if(el)el.disabled=true});
-    setMsg("Approved contract: only the contact, remind-before, renewal status and notes can change.");
+    if(!AFTER_SUBMIT.length)$("#mSave").disabled=true;
   }
+  if(kind==="contract"&&id&&!rec.docstatus&&!can("contract","s"))
+    setMsg("Draft. Only the Admin Office AO can approve and submit this contract.");
   if(kind==="contract")liveContract();
   $("#mbg").classList.add("on");$("#mbg").setAttribute("aria-hidden","false");
   const first=$("#mForm input:not([disabled]),#mForm select:not([disabled])");if(first&&!ro)setTimeout(()=>first.focus(),30);
 }
 function closeForm(){$("#mbg").classList.remove("on");$("#mbg").setAttribute("aria-hidden","true");FM=null}
-function liveContract(){const v=+($("#f_value_excl_gst").value||0),g=+($("#f_gst_percent").value||0);$("#f_total_incl_gst").textContent=inr(v*(1+g/100))}
+function liveContract(){const v=+unMoney($("#f_value_excl_gst").value)||0,g=+unMoney($("#f_gst_percent").value)||0;$("#f_total_incl_gst").textContent=inr(v*(1+g/100))}
 
 function readForm(){
   const o={};
@@ -895,7 +1065,7 @@ function readForm(){
     if(f.t==="ro"||f.t==="attach")return;
     if(f.t==="table"){o.assets=FM.ct.filter(Boolean).map(a=>({asset:a}));return}
     const el=$("#f_"+f.k);if(!el||el.disabled&&FM.kind==="contract"&&FM.ctLocked&&!AFTER_SUBMIT.includes(f.k))return;
-    o[f.k]=f.t==="number"?(el.value===""?null:Number(el.value)):el.value.trim();
+    o[f.k]=f.t==="number"?(unMoney(el.value)===""?null:Number(unMoney(el.value))):el.value.trim();
   });
   return o;
 }
@@ -906,6 +1076,8 @@ function validate(kind,o){
   const miss=allF(kind).filter(f=>f.req&&(o[f.k]==null||o[f.k]==="")).map(f=>f.l);
   if(kind==="contract"&&!(o.assets||[]).length)miss.push("Assets covered (at least one row)");
   if(miss.length)return "Please fill: "+miss.join(", ");
+  const nan=allF(kind).filter(f=>f.t==="number"&&o[f.k]!=null&&!isFinite(o[f.k])).map(f=>f.l);
+  if(nan.length)return "Enter a number in: "+nan.join(", ");
   const neg=allF(kind).filter(f=>f.t==="number"&&o[f.k]!=null&&o[f.k]<0).map(f=>f.l);
   if(neg.length)return neg.join(", ")+" cannot be negative.";
   if(kind==="asset"&&o.warranty_start&&o.warranty_end&&o.warranty_end<o.warranty_start)return "Warranty end cannot be before warranty start.";
@@ -922,18 +1094,6 @@ function validate(kind,o){
 async function fetchLinks(e){
   const t=e.target.id,get=k=>$("#f_"+k),fill=(k,v)=>{const el=get(k);if(el&&!el.value&&v!=null&&v!=="")el.value=v};
   const val=e.target.value;
-  if(FM.kind==="asset"&&(t==="f_purchase_order"||t==="f_purchase_invoice")&&val){
-    const dt=t==="f_purchase_order"?"Purchase Order":"Purchase Invoice";
-    try{const i=await BE.linkInfo(dt,val);fill("supplier",i.supplier);fill("purchase_date",i.transaction_date||i.posting_date);fill("purchase_cost",i.grand_total)}catch(err){setMsg(err.message,true)}
-  }
-  if(FM.kind==="contract"&&t==="f_work_order"&&val){
-    try{
-      const w=await BE.linkInfo("Work Order Contract",val);
-      get("vendor").value=w.supplier||"";get("start_date").value=w.scheduled_start_date||"";get("end_date").value=w.scheduled_completion_date||"";get("value_excl_gst").value=w.total_amount||"";
-      if(w.total_amount&&w.total_tax_amount)get("gst_percent").value=Math.round(w.total_tax_amount/w.total_amount*10000)/100;
-      liveContract();syncLinkBtns();setMsg(`Fetched from ${val}: contractor, dates and amount (still editable).`);
-    }catch(err){setMsg(err.message,true)}
-  }
   if(FM.kind==="visit"){
     if(t==="f_asset")amcOptionsForAsset(val,"");
     if(t==="f_status"&&val==="Done"&&!get("done_date").value)get("done_date").value=TODAY_S;
@@ -966,7 +1126,7 @@ function sheetHTML(c){
   return `<div class="paper" id="paperDoc"><div class="lh">${esc(campuses.join(" / ")||"AMC Tracker")}</div>
    <h2>AMC contract sheet</h2><p class="pm">${esc(c.id)} · ${c.docstatus?"Approved":"Draft"} · printed ${fmtD(TODAY_S)}</p>
    <h3>Vendor</h3><table>${kv("Vendor",dash_(c.vendor))}${kv("Contact person",dash_(c.vendor_contact))}${kv("Phone",dash_(c.vendor_phone))}${kv("Email",dash_(c.vendor_email))}</table>
-   <h3>Work order</h3><table>${kv("Work order no.",dash_(c.work_order_no||c.work_order))}${kv("WO date",c.wo_date?fmtD(c.wo_date):"–")}${kv("Quotation ref.",dash_(c.quotation_ref))}${kv("Contract type",dash_(c.contract_type))}</table>
+   <h3>Work order</h3><table>${kv("Work order no.",dash_(c.work_order_no))}${kv("WO date",c.wo_date?fmtD(c.wo_date):"–")}${kv("Quotation ref.",dash_(c.quotation_ref))}${kv("Contract type",dash_(c.contract_type))}</table>
    <h3>Period</h3><table>${kv("Start date",fmtD(c.start_date))}${kv("End date",fmtD(c.end_date))}${kv("Previous contract",dash_(c.previous_contract))}</table>
    <h3>Commercials</h3><table>${kv("Value excl. GST",inr(c.value_excl_gst))}${kv("GST ("+(+c.gst_percent||0)+"%)",inr(gst))}${kv("Total incl. GST","<b>"+inr(total_incl(c))+"</b>")}${kv("Payment terms",dash_(c.payment_terms))}${kv("Yearly escalation",c.yearly_escalation_percent!=null?c.yearly_escalation_percent+"%":"–")}</table>
    <h3>Service terms</h3><table>${kv("Visit frequency",dash_(c.visit_frequency))}${kv("Visits per year",dash_(c.visits_per_year))}${kv("Extra visit charge",c.extra_visit_charge?inr(c.extra_visit_charge):"–")}${kv("Breakdown response",dash_(c.breakdown_response))}</table>
@@ -977,7 +1137,7 @@ function sheetHTML(c){
 function letterHTML(c){
   const {rows,campuses,names}=docCommon(c),ns=c.start_date?iso(addYears(parseD(c.start_date),1)):"",ne=c.end_date?iso(addYears(parseD(c.end_date),1)):"";
   return `<div class="paper" id="paperDoc"><div class="lh">${esc(campuses.join(" / ")||"")}</div>
-   <p>Date: ${fmtD(TODAY_S)}<br>Ref: ${esc(c.id)}${c.work_order?` · ${esc(c.work_order)}`:""}</p>
+   <p>Date: ${fmtD(TODAY_S)}<br>Ref: ${esc(c.id)}${c.work_order_no?` · ${esc(c.work_order_no)}`:""}</p>
    <p>To,<br><b>${esc(c.vendor)}</b>${c.vendor_contact?`<br>Attn: ${esc(c.vendor_contact)}`:""}${c.vendor_email?`<br>${esc(c.vendor_email)}`:""}</p>
    <p><b>Subject: Request for renewal quotation, annual maintenance contract for ${esc(names.join(", ")||"the equipment")}</b></p>
    <p>Dear Sir / Madam,</p>
@@ -994,6 +1154,7 @@ function openDoc(kind,id){
   DOC={kind,id};
   $("#dTitle").textContent=(kind==="sheet"?"AMC contract sheet":"Renewal request letter")+" · "+c.id;
   $("#dBody").innerHTML=kind==="sheet"?sheetHTML(c):letterHTML(c);
+  $("#dPrint").innerHTML=IC.print;
   $("#dMark").hidden=!(kind==="letter"&&c.renewal_status==="Not started"&&can("contract","u"));
   $("#dbg").classList.add("on");$("#dbg").setAttribute("aria-hidden","false");
 }
@@ -1025,7 +1186,10 @@ function openThing(s){
   else if(k==="contract")openForm("contract",id);
   else if(k==="visit")openForm("visit",id);
   else if(k==="vendor")openForm("vendor",id);
+  else if(k==="assettype")openForm("assettype",id);
   else if(k==="edit")openForm("asset",id);
+  else if(k==="po")window.open("/app/purchase-order/"+encodeURIComponent(id),"_blank","noopener");
+  else if(k==="pi")window.open("/app/purchase-invoice/"+encodeURIComponent(id),"_blank","noopener");
   else if(k==="erp")toast(id?`Would open ${id} in ERPNext`:"Linked ERPNext document");
 }
 R.addEventListener("click",e=>{
@@ -1049,7 +1213,8 @@ R.addEventListener("click",e=>{
     else{const a=assetById(aid),am=a&&a.amc_status!=="Expired"&&a.amc_status!=="No AMC"?a.current_amc:"";openForm("visit",null,{asset:aid,amc_contract:am,planned_date:TODAY_S,visit_type:"Preventive"})}
     return}
   const cn=t.closest("[data-conn]");
-  if(cn){const [k,aid]=cn.dataset.conn.split(":");if(k==="contracts"){ST.f.contracts={q:aid,campus:"",s:""};go("#contracts")}else{ST.f.visits={seg:"",asset:aid,campus:""};go("#visits")}return}
+  if(cn){const [k,aid]=cn.dataset.conn.split(":");if(k==="pos"){const w=$("#amcWork");if(w)w.scrollIntoView({behavior:"smooth",block:"start"});return}if(k==="contracts"){ST.f.contracts={q:aid,campus:"",s:"",grp:true};go("#contracts")}else{ST.f.visits={seg:"",asset:aid,campus:""};go("#visits")}return}
+  const ctg=t.closest("[data-conntoggle]");if(ctg){ST.connOpen=!ST.connOpen;render();return}
   const ed=t.closest("[data-edit]");if(ed){openForm("asset",ed.dataset.edit.split(":")[1]);return}
   const nn=t.closest("[data-new]");
   if(nn){const k=nn.dataset.new;openForm(k,null,k==="visit"?{planned_date:TODAY_S,visit_type:"Preventive"}:{});return}
@@ -1076,6 +1241,29 @@ $("#mForm").addEventListener("input",e=>{
   if(!FM)return;
   if(FM.kind==="contract"&&(e.target.id==="f_value_excl_gst"||e.target.id==="f_gst_percent"))liveContract();
 });
+$("#mForm").addEventListener("input",e=>{
+  const k=e.target.dataset&&e.target.dataset.cb;
+  if(k)cbShow(k,e.target.value);
+});
+$("#mForm").addEventListener("focusin",e=>{
+  const k=e.target.dataset&&e.target.dataset.cb;
+  if(k)cbShow(k,"");else cbHide();
+});
+$("#mForm").addEventListener("keydown",e=>{
+  const k=e.target.dataset&&e.target.dataset.cb;if(!k)return;
+  const box=$("#cb_"+k);if(!box)return;
+  if(box.hidden){if(e.key==="ArrowDown")cbShow(k,e.target.value);return}
+  const items=[...box.querySelectorAll("[data-cbv]")];
+  if(e.key==="Escape"){cbHide();return}
+  if(!items.length)return;
+  let i=items.findIndex(x=>x.classList.contains("on"));
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+    e.preventDefault();
+    i=e.key==="ArrowDown"?Math.min(i+1,items.length-1):Math.max(i-1,0);
+    items.forEach(x=>x.classList.remove("on"));items[i].classList.add("on");
+    items[i].scrollIntoView({block:"nearest"});
+  }else if(e.key==="Enter"&&i>=0){e.preventDefault();cbPick(items[i])}
+});
 $("#mForm").addEventListener("change",e=>{
   if(!FM)return;
   fetchLinks(e);syncLinkBtns();syncOther(e.target.id&&e.target.id.slice(2));
@@ -1091,6 +1279,9 @@ $("#mForm").addEventListener("change",e=>{
 $("#mForm").addEventListener("click",e=>{
   if(!FM)return;
   const t=e.target,at=t.closest("[data-attach]");
+  const cv=t.closest("[data-cbv]");
+  if(cv){cbPick(cv);return}
+  if(!t.dataset||!t.dataset.cb)cbHide();
   if(at){$("#file_"+at.dataset.attach).click();return}
   const lk=t.closest(".lkopen[data-lk]");if(lk){const s=$("#f_"+lk.dataset.lk);openLink(lk.dataset.lk,s&&s.value);return}
   const co=t.closest("[data-ctopen]");if(co){openLink("asset",FM.ct[+co.dataset.ctopen]);return}
@@ -1098,6 +1289,32 @@ $("#mForm").addEventListener("click",e=>{
   if(rm){const [k,i]=rm.dataset.rmatt.split(":"),it=FM.att[k].splice(+i,1)[0];if(it&&it.id)FM.rm.push(it.id);renderAttach(k);return}
   if(t.closest("#ctAdd")){FM.ct.push("");renderCT();return}
   const cd=t.closest("[data-ctdel]");if(cd){FM.ct.splice(+cd.dataset.ctdel,1);renderCT();return}
+});
+$("#mForm").addEventListener("focusin",e=>{
+  if(!FM)return;const el=e.target;
+  if(el.dataset&&el.dataset.money)el.value=unMoney(el.value);
+});
+$("#mForm").addEventListener("focusout",e=>{
+  if(!FM)return;const el=e.target;
+  if(el.dataset&&el.dataset.money)el.value=fmtMoney(el.value);
+});
+$("#mForm").addEventListener("input",e=>{
+  if(!FM)return;const q=e.target.dataset&&e.target.dataset.ctq;
+  if(q!=null)ctShow(+q,e.target.value);
+});
+$("#mForm").addEventListener("focusin",e=>{
+  if(!FM)return;const q=e.target.dataset&&e.target.dataset.ctq;
+  if(q!=null)ctShow(+q,e.target.value);
+});
+$("#mForm").addEventListener("focusout",e=>{
+  if(!FM)return;const q=e.target.dataset&&e.target.dataset.ctq;if(q==null)return;
+  setTimeout(()=>{const el=$(`[data-ctq="${q}"]`);if(el&&el.value!==(FM.ct[+q]||""))el.value=FM.ct[+q]||""},200);
+});
+$("#mForm").addEventListener("click",e=>{
+  if(!FM)return;
+  const p=e.target.closest&&e.target.closest("[data-ctv]");
+  if(p){const w=p.dataset.ctv.split("|");FM.ct[+w[0]]=w[1];ctHide();renderCT();return}
+  if(!(e.target.dataset&&e.target.dataset.ctq!=null))ctHide();
 });
 $("#mSave").addEventListener("click",async()=>{
   if(!FM)return;
@@ -1136,6 +1353,30 @@ $("#mFoot").addEventListener("click",async e=>{
       setMsg("Draft renewal: dates moved one year ahead and the value raised by the yearly escalation. Check and Submit.");
     }catch(err){setMsg(err.message,true)}
   }
+  if(id==="xCan"){
+    const name=FM.id;if(!name)return;
+    if(!window.confirm("Cancel this approved contract? It stays in the records as Cancelled and its assets stop being covered."))return;
+    try{await BE.cancelContract(name);closeForm();render();toast(`${name} cancelled`)}
+    catch(err){setMsg(err.message,true)}
+  }
+  if(id==="xVOk"||id==="xVNo"){
+    const st=id==="xVOk"?"Approved":"Rejected";
+    const dd=$("#f_done_date");
+    if(st==="Approved"&&!(dd&&dd.value)){
+      setMsg("Fill the Done date first — a visit is approved only after it has been done.",true);
+      if(dd){dd.scrollIntoView({block:"center"});dd.focus()}
+      return;
+    }
+    const rm=$("#f_approval_remarks"),why=rm?rm.value.trim():"";
+    if(st==="Rejected"&&!why){
+      setMsg("Write why you are rejecting this visit in Approval remarks, then press Reject again.",true);
+      if(rm){rm.scrollIntoView({block:"center"});rm.focus()}
+      return;
+    }
+    const name=await saveForm();if(!name)return;
+    try{await BE.setVisitApproval(name,st,why);closeForm();render();toast(`${name} ${st.toLowerCase()}`)}
+    catch(err){setMsg(err.message,true)}
+  }
   if(id==="xSub"){
     const name=await saveForm();if(!name)return;
     try{const prev=contractById(name)?.previous_contract;await BE.submitContract(name);closeForm();render();toast(`${name} approved`+(prev?`; ${prev} marked Renewed`:""))}
@@ -1145,11 +1386,35 @@ $("#mFoot").addEventListener("click",async e=>{
 $("#dX").innerHTML=IC.x;
 $("#dX").addEventListener("click",closeDoc);$("#dClose").addEventListener("click",closeDoc);
 $("#dbg").addEventListener("mousedown",e=>{if(e.target.id==="dbg")closeDoc()});
-$("#dCopy").addEventListener("click",async()=>{
-  const el=$("#paperDoc");if(!el)return;let ok=false;
-  try{await navigator.clipboard.writeText(el.innerText);ok=true}catch(e){}
-  if(ok){toast("Copied the text")}
-  else{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);toast("Press Ctrl+C to copy the selected text")}
+/* sirf kaagaz chhapta hai, poora page nahi: ek chhupi iframe me rakh kar print */
+const PAPER_CSS=`@page{size:A4;margin:14mm}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font:13.5px/1.6 ui-sans-serif,system-ui,"Segoe UI",Roboto,Arial,sans-serif;color:#1b1d24}
+.paper{padding:0}
+.paper .lh{font-weight:600;font-size:15px;border-bottom:2px solid #5C4DE6;padding-bottom:8px;margin-bottom:14px}
+.paper h2{font-size:20px;margin:0 0 2px}
+.paper h3{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#4A3CD0;margin:16px 0 4px}
+.paper .pm{color:#5b6070;font-size:12.5px;margin:0 0 10px}
+.paper p{margin:8px 0}
+.paper table{width:100%;border-collapse:collapse;margin:6px 0 10px;font-size:13px}
+.paper th,.paper td{border:1px solid #d5d8e0;padding:6px 9px;text-align:left;vertical-align:top}
+.paper th{background:#f1f2f7;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#4a4f5c}
+.paper td.k{width:32%;color:#4a4f5c;background:#fafbfc}
+.paper tr{break-inside:avoid}
+.paper .sig{display:flex;gap:40px;margin-top:38px;break-inside:avoid}
+.paper .sig div{flex:1;border-top:1px solid #1b1d24;padding-top:5px;font-size:12px;color:#4a4f5c}`;
+$("#dPrint").addEventListener("click",()=>{
+  const el=$("#paperDoc");if(!el)return;
+  const f=document.createElement("iframe");
+  f.setAttribute("aria-hidden","true");
+  f.style.cssText="position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden";
+  document.body.appendChild(f);
+  const d=f.contentWindow.document;
+  d.open();
+  d.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc($("#dTitle").textContent)}</title><style>${PAPER_CSS}</style></head><body>${el.outerHTML}</body></html>`);
+  d.close();
+  setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){toast("Could not open the print window",true)}
+    setTimeout(()=>f.remove(),3000)},300);
 });
 $("#dMark").addEventListener("click",async()=>{
   if(!DOC)return;
@@ -1253,8 +1518,7 @@ window.addEventListener("resize",()=>{if(ssBox)ssClose()});
    or company in the desk (new tab). */
 const LINK_TARGET={
   asset:{k:"asset"},amc_contract:{k:"contract"},previous_contract:{k:"contract"},
-  work_order:{dt:"Work Order Contract"},vendor:{k:"vendor"},supplier:{k:"vendor"},purchase_order:{dt:"Purchase Order"},
-  purchase_invoice:{dt:"Purchase Invoice"},erpnext_asset:{dt:"Asset"},campus:{dt:"Company"}
+  vendor:{k:"vendor"},supplier:{k:"vendor"},campus:{dt:"Company"}
 };
 function openLink(key,val){
   const t=LINK_TARGET[key];if(!t||!val)return;

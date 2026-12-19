@@ -21,22 +21,20 @@
   "asset_status",
   "purchase_section",
   "supplier",
-  "purchase_order",
   "purchase_order_no",
-  "purchase_invoice",
   "purchase_invoice_no",
   "purchase_col",
   "purchase_date",
   "installation_date",
   "purchase_cost",
   "expected_life_years",
-  "erpnext_asset",
   "warranty_section",
   "warranty_start",
   "warranty_end",
   "warranty_col",
   "warranty_provider",
   "warranty_terms",
+  "remarks",
   "computed_section",
   "warranty_status",
   "current_amc",
@@ -62,11 +60,11 @@
   },
   {
    "fieldname": "asset_type",
-   "fieldtype": "Select",
+   "fieldtype": "Link",
    "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Asset type",
-   "options": "Lift / Elevator\nRO / Water Treatment\nDG Set\nHVAC / AC\nFire Fighting\nCCTV / Security\nElectrical / Transformer\nUPS / Inverter\nPumps\nIT / Networking\nLab Equipment\nOther",
+   "options": "AMC Asset Type",
    "reqd": 1
   },
   {
@@ -140,21 +138,9 @@
    "options": "AMC Vendor"
   },
   {
-   "fieldname": "purchase_order",
-   "fieldtype": "Link",
-   "label": "Purchase Order",
-   "options": "Purchase Order"
-  },
-  {
    "fieldname": "purchase_order_no",
    "fieldtype": "Data",
    "label": "Purchase Order No. (as per records)"
-  },
-  {
-   "fieldname": "purchase_invoice",
-   "fieldtype": "Link",
-   "label": "Purchase Invoice",
-   "options": "Purchase Invoice"
   },
   {
    "fieldname": "purchase_invoice_no",
@@ -186,13 +172,6 @@
    "label": "Expected life (years)"
   },
   {
-   "description": "Optional link to the Asset record in ERPNext",
-   "fieldname": "erpnext_asset",
-   "fieldtype": "Link",
-   "label": "ERPNext Asset",
-   "options": "Asset"
-  },
-  {
    "fieldname": "warranty_section",
    "fieldtype": "Section Break",
    "label": "Warranty"
@@ -220,6 +199,11 @@
    "fieldname": "warranty_terms",
    "fieldtype": "Small Text",
    "label": "Warranty terms"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
   },
   {
    "fieldname": "computed_section",
