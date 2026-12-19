@@ -222,6 +222,7 @@ let VENDORS=[];
 let CAN_APPROVE=false;   // Admin Office AO (ya System Manager)
 let ATYPES=[];           // AMC Asset Type master ki rows
 let WORK=[];             // ERP Purchase Orders that tag an asset (asset page "Work done")
+let WORK_ON=false;       // the server sends "work" only when the Purchase Order link is switched on (api._boot)
 const assetTypeById=id=>ATYPES.find(t=>t.id===id||t.name===id);
 function applyBoot(b){
   DB={assets:b.assets||[],contracts:b.contracts||[],visits:b.visits||[],vendors:b.vendors||[]};
@@ -234,6 +235,7 @@ function applyBoot(b){
   AFTER_SUBMIT=b.after_submit||[];
   CAN_APPROVE=!!b.can_approve;
   ATYPES=b.asset_types||(b.masters||{}).asset_type_rows||[];
+  WORK_ON=Array.isArray(b.work);
   WORK=b.work||[];
 }
 const BE={
@@ -682,7 +684,7 @@ function pAsset(){
   <div class="card" style="margin-bottom:16px"><h3>Connections</h3><div class="sub" style="margin-bottom:10px">Linked documents</div>
     <div class="conn"><div class="c" data-conn="contracts:${esc(a.id)}"><span>AMC Contracts</span><span><b>${cs.length}</b>${can("contract","c")?`<span class="plus" data-newwith="contract:${esc(a.id)}" title="New AMC Contract">+</span>`:""}</span></div>
     <div class="c" data-conn="visits:${esc(a.id)}"><span>AMC Visits</span><span><b>${vs.length}</b>${can("visit","c")?`<span class="plus" data-newwith="visit:${esc(a.id)}" title="Log visit">+</span>`:""}</span></div>
-    <div class="c" data-conn="pos:${esc(a.id)}"><span>Purchase Orders</span><span><b>${wk.length}</b></span></div></div></div>
+    ${WORK_ON?`<div class="c" data-conn="pos:${esc(a.id)}"><span>Purchase Orders</span><span><b>${wk.length}</b></span></div>`:""}</div></div>
   `:""}
   <div class="grid4" style="margin-bottom:16px">
    <div class="card"><h3>Purchase</h3><div class="big" style="color:var(--teal)">${a.purchase_cost?inr(a.purchase_cost):"–"}</div>
@@ -694,7 +696,7 @@ function pAsset(){
    <div class="card"><h3>Visits</h3><div class="big" style="color:var(--teal)">${done} done</div>
     <dl class="kv"><dt>Upcoming</dt><dd>${planned}</dd><dt>Overdue</dt><dd style="color:${over?"var(--bad)":"var(--teal)"}">${over}</dd><dt>Last</dt><dd>${a.last_visit_date?fmtD(a.last_visit_date):"–"}</dd><dt>Next</dt><dd>${a.next_visit_date?fmtD(a.next_visit_date):"–"}</dd></dl></div>
   </div>
-  ${workCard(a,wk)}
+  ${WORK_ON?workCard(a,wk):""}
   <div class="grid2"><div class="stack">
     <div class="card"><h3>Visit log</h3><div class="sub">Upcoming and completed visits for this asset.</div><div class="tw"><table><thead><tr><th>Date</th><th>Type</th><th>Status</th><th>Engineer</th><th>Work done</th><th class="r">Charge</th></tr></thead><tbody>
      ${vs.length?vs.slice().sort((x,y)=>(y.done_date||y.planned_date).localeCompare(x.done_date||x.planned_date)).map(v=>`<tr data-open="visit:${v.id}" tabindex="0"><td class="n">${fmtD(v.status==="Done"?(v.done_date||v.planned_date):v.planned_date)}</td><td>${esc(visitTypeText(v))}${v.amc_contract?"":`<div class="small">Paid, no AMC</div>`}</td><td>${visitPill(v)}</td><td>${esc(v.engineer||"")}</td><td>${esc(v.work_done||"")}</td><td class="r n">${v.extra_charge?inr(v.extra_charge):""}</td></tr>`).join(""):`<tr><td colspan="6" class="empty">No visits yet.</td></tr>`}</tbody></table></div></div>
